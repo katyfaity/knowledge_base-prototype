@@ -1177,8 +1177,8 @@ kbd{font:inherit;background:#fff;border:1px solid var(--border);border-radius:4p
   <section class="pg fold" id="feedStartSec">
    <div class="ph exp" id="feedStartExp">Начало ленты<svg class="expch" width="10" height="6" viewBox="0 0 10 6" fill="none"><path d="M1 1l4 4 4-4" stroke="#8991A9" stroke-width="1.2"/></svg></div>
    <div class="pb" id="feedStartOptions">
-    <div class="rad" data-feed-start="none">Без отступа</div>
     <div class="rad on" data-feed-start="indent">С отступом</div>
+    <div class="rad" data-feed-start="none">Без отступа</div>
    </div>
   </section>
   <section class="pg fold" id="folderDisplaySec">
@@ -1691,8 +1691,17 @@ let lockSpy=false;
 function scrollToCard(id, smooth){
   const c = elFor(id); if(!c) return;
   lockSpy = true;
-  scroller.scrollTo({top:(c.getBoundingClientRect().top - scroller.getBoundingClientRect().top)/currentScale() + scroller.scrollTop - (c.matches('.frow') ? 34 : (S.histAt==='sbar'?($('#sbar').offsetHeight-2):0)), behavior:smooth?'smooth':'auto'});
-  clearTimeout(scrollToCard.t); scrollToCard.t=setTimeout(()=>{lockSpy=false; onScroll();}, smooth?600:50);
+  if(id==='root'){
+    // Возврат к первому пункту показывает шапку с самого верха, без липкой тени.
+    scroller.scrollTo({top:0,behavior:'auto'});
+  }else{
+    // Любая выбранная статья или папка начинается сразу под закрепленной шапкой.
+    const stickyHeight=$('#sbar').offsetHeight||($('#work').classList.contains('hpage')?50:34);
+    const stickyOffset=Math.max(0,stickyHeight-2);
+    const top=(c.getBoundingClientRect().top-scroller.getBoundingClientRect().top)/currentScale()+scroller.scrollTop-stickyOffset;
+    scroller.scrollTo({top:Math.max(0,top),behavior:smooth?'smooth':'auto'});
+  }
+  clearTimeout(scrollToCard.t); scrollToCard.t=setTimeout(()=>{lockSpy=false; onScroll();}, smooth&&id!=='root'?600:50);
 }
 function go(id, o={}){
   if(!BY[id]) return;
