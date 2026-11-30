@@ -48,6 +48,7 @@ svg{display:block}
 .pg.fold>.chips{display:none}
 .ph{height:24px;display:flex;align-items:center;padding-left:6px;font-size:13px;text-transform:uppercase;color:#000;margin-bottom:2px}
 .pb{background:#fff;border-radius:8px;padding:6px 12px 6px 6px;position:relative}
+.pb#kbHeaderOptions{display:flex;align-items:center;gap:12px}
 .rad{display:flex;align-items:flex-start;height:24px;font-size:14px;line-height:1.4;cursor:pointer;color:#8991a9;white-space:nowrap}
 .rad:before{content:"";width:12px;height:12px;margin:0 4px;border-radius:50%;border:1px solid #d2d6da;background:#fff;flex:none;box-sizing:border-box}
 .rad{padding-top:0}
@@ -1185,6 +1186,7 @@ kbd{font:inherit;background:#fff;border:1px solid var(--border);border-radius:4p
    <div class="pb"><div class="rad" data-dst="first">Первый вход</div><div class="rad on" data-dst="typ">Типовое</div><div class="rad ro" data-dst="max">Максимальное</div></div>
    <div class="pb"><div class="rad" data-dscr="reg">Реестр базы знаний</div><div class="rad on" data-dscr="kb">База знаний</div></div>
    <div class="pb"><div class="check on" id="startPublishedToggle" role="checkbox" aria-checked="true" tabindex="0"><span class="check-glyph" aria-hidden="true"><svg class="checked" width="20" height="24" viewBox="0 0 20 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M12.666 5.5415H8.33268C6.2386 5.5415 4.54102 7.23909 4.54102 9.33317V13.6665C4.54102 15.7606 6.2386 17.4582 8.33268 17.4582H12.666C14.7601 17.4582 16.4577 15.7606 16.4577 13.6665V9.33317C16.4577 7.23909 14.7601 5.5415 12.666 5.5415Z" fill="white"/><path d="M12.6667 5.54167C12.6667 5.24251 12.4242 5 12.125 5H8.33333C5.9401 5 4 6.9401 4 9.33333V13.6667C4 16.0599 5.9401 18 8.33333 18H12.6667C15.0599 18 17 16.0599 17 13.6667V13.125C17 12.8258 16.7574 12.5833 16.4583 12.5833C16.1592 12.5833 15.9167 12.8258 15.9167 13.125V13.6667C15.9167 15.4616 14.4616 16.9167 12.6667 16.9167H8.33333C6.53841 16.9167 5.08333 15.4616 5.08333 13.6667V9.33333C5.08333 7.53841 6.53841 6.08333 8.33333 6.08333H12.125C12.4242 6.08333 12.6667 5.84082 12.6667 5.54167Z" fill-rule="evenodd" clip-rule="evenodd" fill="#D2D6DA"/><path d="M15.3049 6.60791C15.5494 6.30827 15.9916 6.26329 16.2918 6.50732C16.5919 6.75144 16.6369 7.19294 16.3925 7.49267L10.5072 14.7095C10.1934 15.094 9.60804 15.1039 9.28159 14.73L7.17276 12.314C6.91832 12.0225 6.94836 11.5797 7.24025 11.3257C7.53214 11.0718 7.97474 11.1027 8.22913 11.394L9.86944 13.2729L15.3049 6.60791Z" fill="#CC3D00"/></svg><svg class="unchecked" width="20" height="24" viewBox="0 0 20 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M12.666 5.5415H8.33268C6.2386 5.5415 4.54102 7.23909 4.54102 9.33317V13.6665C4.54102 15.7606 6.2386 17.4582 8.33268 17.4582H12.666C14.7601 17.4582 16.4577 15.7606 16.4577 13.6665V9.33317C16.4577 7.23909 14.7601 5.5415 12.666 5.5415Z" fill="white"/><path d="M4 9.33333C4 6.9401 5.9401 5 8.33333 5H12.6667C15.0599 5 17 6.9401 17 9.33333V13.6667C17 16.0599 15.0599 18 12.6667 18H8.33333C5.9401 18 4 16.0599 4 13.6667V9.33333ZM5.08333 9.33333C5.08333 7.53841 6.53841 6.08333 8.33333 6.08333H12.6667C14.4616 6.08333 15.9167 7.53841 15.9167 9.33333V13.6667C15.9167 15.4616 14.4616 16.9167 12.6667 16.9167H8.33333C6.53841 16.9167 5.08333 15.4616 5.08333 13.6667V9.33333Z" fill-rule="evenodd" clip-rule="evenodd" fill="#D2D6DA"/></svg></span>Стартовая опубликована</div></div>
+   <div class="pb" id="kbHeaderOptions"><div class="check on" id="kbLogoToggle" role="checkbox" aria-checked="true" tabindex="0"><span class="check-glyph" aria-hidden="true"></span>Логотип</div><div class="check on" id="kbBackgroundToggle" role="checkbox" aria-checked="true" tabindex="0"><span class="check-glyph" aria-hidden="true"></span>Фон</div></div>
    <div class="pb reg-only"><div class="rad on" data-dsc="kbcreate">Создание базы знаний</div><div class="rad ro">Создание папки</div></div>
   </section>
 
@@ -1815,6 +1817,29 @@ function toggleStartPublished(){
 }
 startPublishedToggle.onclick=toggleStartPublished;
 startPublishedToggle.onkeydown=e=>{if(e.key===' '||e.key==='Enter'){e.preventDefault();toggleStartPublished();}};
+const kbLogoToggle=$('#kbLogoToggle'), kbBackgroundToggle=$('#kbBackgroundToggle');
+function syncHeaderOption(el,on){
+  el.classList.toggle('on',on);
+  el.setAttribute('aria-checked',String(on));
+  el.querySelector('.check-glyph').innerHTML=startPublishedToggle.querySelector('.check-glyph').innerHTML;
+}
+function updateHeaderLook(key,el){
+  const look=kbLook();
+  look[key]=!look[key];
+  syncHeaderOption(el,look[key]);
+  const current=S.current;
+  renderToc();
+  renderContent();
+  if(S.mode==='feed') scrollToCard(current,false);
+  highlightToc(true); updateSticky();
+}
+function toggleHeaderOption(el,key){updateHeaderLook(key,el);}
+[kbLogoToggle,kbBackgroundToggle].forEach((el,i)=>{
+  syncHeaderOption(el,i===0?kbLook().logo!==false:kbLook().head!==false);
+  const key=i===0?'logo':'head';
+  el.onclick=()=>toggleHeaderOption(el,key);
+  el.onkeydown=e=>{if(e.key===' '||e.key==='Enter'){e.preventDefault();toggleHeaderOption(el,key);}};
+});
 document.querySelectorAll('[data-feed-start]').forEach(r=>r.onclick=()=>{
   S.feedStartIndent=r.dataset.feedStart==='indent';
   document.querySelectorAll('[data-feed-start]').forEach(option=>option.classList.toggle('on',option===r));
