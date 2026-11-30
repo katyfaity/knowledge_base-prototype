@@ -41,9 +41,11 @@ svg{display:block}
 .rad.wrap:before{margin-top:4px}
 .rad.sub{padding-left:16px}
 .ph.exp{cursor:pointer;gap:6px;user-select:none}.ph.exp:hover{color:#313e78}
+.ph .in-work{font-size:12px;color:#8991a9;text-transform:none}
 .ph .expch{transition:transform .15s}
 .pg.fold .ph .expch{transform:rotate(-90deg)}
 .pg.fold>.pb{display:none}
+.pg.fold>.chips{display:none}
 .ph{height:24px;display:flex;align-items:center;padding-left:6px;font-size:13px;text-transform:uppercase;color:#000;margin-bottom:2px}
 .pb{background:#fff;border-radius:8px;padding:6px 12px 6px 6px;position:relative}
 .rad{display:flex;align-items:flex-start;height:24px;font-size:14px;line-height:1.4;cursor:pointer;color:#8991a9;white-space:nowrap}
@@ -159,6 +161,8 @@ svg{display:block}
 .trow.mkm-anchor .tact{display:flex}
 .trow.root .tact{display:flex;background:transparent}
 .trow.root:not(:hover):not(.mkm-anchor) .tact span[title="Создать"]{visibility:hidden}
+.trow.root .tact span[title="Действия"]>svg{visibility:hidden}
+.trow.root:hover .tact span[title="Действия"]>svg{visibility:visible}
 .trow.root:hover .tact,.trow.root.mkm-anchor .tact{background:#ebf4ff}
 .tact span{display:grid;place-items:center;height:24px;cursor:pointer}
 .tact span[title="Действия"]{width:16px;height:16px;box-sizing:border-box;padding-right:8px;margin-right:-8px;justify-items:end;flex:none}
@@ -188,10 +192,11 @@ svg{display:block}
 /* ===== контент ===== */
 .content{flex:1;min-width:0;min-height:0;position:relative;display:flex;flex-direction:column}
 #scroll{flex:1;overflow:auto;padding:0 8px 80px 4px}
+.content.feed-start-indent #scroll>.card[data-id="root"]{margin-top:32px}
 .content.docmode #scroll{display:flex;flex-direction:column;padding-bottom:6px}
 .content.docmode .card{flex:1 0 auto;margin-bottom:0}
 .card{background:#fff;border-radius:12px;margin:0 0 6px;position:relative;box-shadow:0 0 8px rgba(0,0,0,.06)}
-.card.is-article:not([data-id="root"]) .copts{top:8px}
+.card.is-article .copts{top:10px;right:6px}
 .card.is-article .crumbs-top{transform:translateY(-6px)}
 
 .card .sh-old{position:sticky;top:0;z-index:5;height:48px;margin-bottom:-48px;display:flex;align-items:center;gap:8px;padding:0 24px;background:var(--bg-app);opacity:0;pointer-events:none;transition:opacity .15s}
@@ -315,12 +320,21 @@ table.vt{border-collapse:collapse;width:100%;font-size:14px;margin:8px 0 20px}
 .sbar.attop:after{display:none}
 .content.hfix .sbar.attop{background:transparent}
 .copts{position:absolute;right:0;top:6px;height:32px;display:flex;gap:4px;align-items:center;opacity:0;transition:opacity .12s;z-index:2}
-.card:not([data-id="root"]) .copts{top:14px}
-/* стартовая статья: опций по ховеру нет, они в тулбаре справа */
-.card[data-id="root"] .copts{display:none!important}
+.card:not([data-id="root"]) .copts{top:10px;right:6px}
+/* Для стартовой статьи действия находятся в своей области шапки и контента. */
+.card[data-id="root"]>.copts{display:none!important}
+.card[data-id="root"] .root-body-zone{position:relative;max-width:none;padding-top:0}
+.card[data-id="root"] .khead{padding-top:56px;padding-bottom:24px;margin-bottom:16px}
+.card[data-id="root"] .root-body-actions{top:-6px;right:calc(6px - var(--pad));opacity:0}
+.card[data-id="root"]:hover .root-body-actions{opacity:0}
+.card[data-id="root"] .root-body-zone:hover .root-body-actions{opacity:1}
+.root-head-settings{position:absolute;top:6px;right:12px;width:24px;height:24px;display:grid;place-items:center;color:#656c87;opacity:0;transition:opacity .12s;z-index:3}
+.root-head-settings svg{width:24px;height:24px}
+.khead:hover .root-head-settings{opacity:1}
 .copts button{width:32px;height:32px;display:grid;place-items:center;color:#656c87;transition:color .1s}
 .copts button:hover{color:#1e5391}
 .card:hover .copts{opacity:1}
+.card.is-folder .cfoot{display:none}
 .card.undersbar .copts{display:none}
 .content.hfix.attop .card:first-child .copts{display:none}
 .sbar.attop .st{visibility:hidden}
@@ -446,6 +460,7 @@ kbd{font:inherit;background:#fff;border:1px solid var(--border);border-radius:4p
 /* папки-ярлыки стопкой (внахлест по вертикали) */
 .flabels{display:flex;flex-direction:column;margin:6px 0 -10px;position:relative}
 .flabels + .card{z-index:2}
+.flabels + .card .crumbs-top{display:none}
 .flab{display:flex;align-items:center;gap:4px;height:44px;padding:0 120px 8px var(--fpad);margin-bottom:-8px;border-radius:12px 12px 0 0;font-size:15px;color:#656c87;background:#fff;box-shadow:0 0 8px rgba(0,0,0,.06)}
 .flab:last-child{margin-bottom:0;height:46px;padding-bottom:10px}
 .flab .ftx{display:block;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
@@ -669,7 +684,7 @@ kbd{font:inherit;background:#fff;border:1px solid var(--border);border-radius:4p
 .rban.dsn h2{z-index:1;left:15px;bottom:14px;right:15px;color:#fff;letter-spacing:-.3948px;line-height:normal}
 .rban h2{position:absolute;left:12px;bottom:12px;margin:0;font-size:28px;font-weight:600;letter-spacing:-.02em}
 .rtiles{display:flex;flex-wrap:wrap;gap:12px;margin-top:18px}
-#tileSec,#regLinkSec{display:none!important}.lnksec{margin-top:auto}#tileSec+.lnksec{margin-top:auto}#proto.p-reg #panel .pmain>section#tileSec#tileSec,#proto.p-reg #panel .pmain>section#regLinkSec#regLinkSec{display:flex!important}
+#tileSec,#regLinkSec{display:none!important}.lnksec{margin-top:auto}#figmaLinksSec{margin-top:auto}#figmaLinksSec+#kbLinkSec{margin-top:0}#tileSec+.lnksec{margin-top:auto}#proto.p-reg #panel .pmain>section#tileSec#tileSec,#proto.p-reg #panel .pmain>section#regLinkSec#regLinkSec{display:flex!important}
 /* новый стиль плитки БЗ (Figma "Стартовая БЗ", 2588:46084) */
 .ntiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:6px;padding-top:16px}
 .ntile{position:relative;height:104px;box-sizing:border-box;border:1px solid #e5e7eb;border-radius:12px;overflow:hidden;background:#fff;box-shadow:0 0 8px rgba(0,0,0,.06);cursor:pointer;display:flex;flex-direction:column;justify-content:flex-start;transition:box-shadow .12s}
@@ -796,10 +811,10 @@ kbd{font:inherit;background:#fff;border:1px solid var(--border);border-radius:4p
 .nrow.add:hover{color:#313e78}
 .ncol{flex:1;min-width:0;display:flex;flex-direction:column}
 .ncard{flex:1;background:#fff;border-radius:12px 12px 0 0;margin-right:8px;padding:0 72px 20px;display:flex;flex-direction:column}
-.khead{margin:0 -72px 32px;padding:48px 72px 16px;background:#ebf4ff;border-radius:12px 12px 0 0;display:flex;flex-direction:column;gap:10px}
+.khead{position:relative;margin:0 -72px 32px;padding:48px 72px 16px;background:#ebf4ff;border-radius:12px 12px 0 0;display:flex;flex-direction:column;gap:10px}
 .khead.plain{background:none;padding-bottom:0;margin-bottom:20px}
 .khead img{width:72px;height:72px;border-radius:8px}
-.khead .kt{font-size:36px;font-weight:600;line-height:44px;height:44px;letter-spacing:-.5076px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.khead .kt{font-size:40px;font-weight:600;line-height:48px;height:48px;letter-spacing:-.5076px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .ncard h1{font-size:36px;font-weight:600;margin:0 0 28px;letter-spacing:-.02em}
 .ncard h3{font-size:20px;font-weight:600;margin:0 0 12px}
 .ncard .ph3{font-size:16px;line-height:33px;color:#b5b9c6}
@@ -1157,29 +1172,25 @@ kbd{font:inherit;background:#fff;border:1px solid var(--border);border-radius:4p
    <div class="pb"><div class="rad" data-dscr="reg">Реестр базы знаний</div><div class="rad on" data-dscr="kb">База знаний</div></div>
    <div class="pb reg-only"><div class="rad on" data-dsc="kbcreate">Создание базы знаний</div><div class="rad ro">Создание папки</div></div>
   </section>
-  <section class="pg">
-   <div class="pb"><div class="rad on">Просмотр</div>
-    <span class="modes">
-     <button data-mode="feed" title="Режим ленты"><svg width="16" height="12" viewBox="0 0 16 12" fill="none" xmlns="http://www.w3.org/2000/svg">
-<path d="M0 1H16V0H0V1ZM0 3H16V2H0V3ZM0 4H16V12H0V4ZM1 11H15V5H1V11Z" fill="#8991A9"/>
-</svg></button>
-     <button data-mode="doc" title="Режим документа"><svg width="12" height="16" viewBox="0 0 12 16" fill="none" xmlns="http://www.w3.org/2000/svg">
-<path d="M11 0C11.2708 0 11.5 0.104167 11.6875 0.3125C11.8958 0.5 12 0.729167 12 1V15C12 15.2708 11.8958 15.5 11.6875 15.6875C11.5 15.8958 11.2708 16 11 16H1C0.729167 16 0.489583 15.8958 0.28125 15.6875C0.09375 15.5 0 15.2708 0 15V3L3 0H11ZM1 3H3V1L1 3ZM11 1H4V4H1V15H11V1Z" fill="#8991A9"/>
-</svg></button>
-    </span>
+
+  <section class="pg fold" id="feedStartSec">
+   <div class="ph exp" id="feedStartExp">Начало ленты<svg class="expch" width="10" height="6" viewBox="0 0 10 6" fill="none"><path d="M1 1l4 4 4-4" stroke="#8991A9" stroke-width="1.2"/></svg></div>
+   <div class="pb" id="feedStartOptions">
+    <div class="rad" data-feed-start="none">Без отступа</div>
+    <div class="rad on" data-feed-start="indent">С отступом</div>
    </div>
   </section>
-  <section class="pg" id="kbSettingsSec">
-   <div class="ph">Настройки базы знаний</div>
+  <section class="pg fold" id="folderDisplaySec">
+   <div class="ph exp" id="folderDisplayExp">Отображение папок<svg class="expch" width="10" height="6" viewBox="0 0 10 6" fill="none"><path d="M1 1l4 4 4-4" stroke="#8991A9" stroke-width="1.2"/></svg><span class="in-work">(в работе)</span></div>
+  </section>
+  <section class="pg fold" id="kbSettingsSec">
+   <div class="ph exp" id="kbSettingsExp">Настройки базы знаний<svg class="expch" width="10" height="6" viewBox="0 0 10 6" fill="none"><path d="M1 1l4 4 4-4" stroke="#8991A9" stroke-width="1.2"/></svg></div>
    <div class="pb" id="kbSettingsPlacement">
     <div class="rad" data-kb-settings="toolbar">В тулбаре</div>
     <div class="rad" data-kb-settings="master">В меню корня мастера</div>
    </div>
   </section>
-  <section class="pg">
-   <div class="pb lnks"><a class="lnk" href="https://www.figma.com/proto/3zVSPRtGWbSklfdbQiQilA/%D0%A1%D1%82%D0%B0%D1%80%D1%82%D0%BE%D0%B2%D0%B0%D1%8F-%D0%91%D0%97?node-id=1067-179443&amp;viewport=-2066%2C-463%2C0.41&amp;t=Tvk6wAjitEAHbwyi-8&amp;scaling=contain&amp;content-scaling=responsive&amp;starting-point-node-id=1067%3A178941&amp;page-id=1067%3A178940&amp;hide-ui=1" target="_blank" rel="noopener">Заполнение стартовой статьи<svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M9.5 2.5h4v4M13.5 2.5L7.5 8.5M11.5 9v4.5h-9v-9H7" stroke="#8991A9" stroke-width="1"/></svg></a><a class="lnk" href="https://www.figma.com/proto/3zVSPRtGWbSklfdbQiQilA/%D0%A1%D1%82%D0%B0%D1%80%D1%82%D0%BE%D0%B2%D0%B0%D1%8F-%D0%91%D0%97?node-id=1818-132888&amp;t=oZxnlCEsi1MhSB1g-8&amp;scaling=contain&amp;content-scaling=responsive&amp;page-id=1067%3A178940&amp;starting-point-node-id=1818%3A132888&amp;show-proto-sidebar=1&amp;hide-ui=1" target="_blank" rel="noopener">Создание папки<svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M9.5 2.5h4v4M13.5 2.5L7.5 8.5M11.5 9v4.5h-9v-9H7" stroke="#8991A9" stroke-width="1"/></svg></a></div>
-   <div class="pb lnks"><a class="lnk" href="https://www.figma.com/proto/LbjyWRjQFNyg4KGZsO06AK/%D0%9F%D0%BE%D0%B8%D1%81%D0%BA-%D0%B2-%D0%B1%D0%B0%D0%B7%D0%B5-%D0%B7%D0%BD%D0%B0%D0%BD%D0%B8%D0%B9-ver.4-%D0%B0%D0%B2%D0%B3%D1%83%D1%81%D1%82-26?node-id=10969-112680&amp;t=0gUnMiP5BUcSKHTi-8&amp;scaling=min-zoom&amp;content-scaling=fixed&amp;page-id=10969%3A110144&amp;starting-point-node-id=10969%3A113862&amp;hide-ui=1" target="_blank" rel="noopener">Поиск<svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M9.5 2.5h4v4M13.5 2.5L7.5 8.5M11.5 9v4.5h-9v-9H7" stroke="#8991A9" stroke-width="1"/></svg></a></div>
-  </section>
+
   <section class="pg fold" id="histSec">
    <div class="ph exp" id="histExp">Кнопки истории действий<svg class="expch" width="10" height="6" viewBox="0 0 10 6" fill="none"><path d="M1 1l4 4 4-4" stroke="#8991A9" stroke-width="1.2"/></svg></div>
    <div class="pb" id="hists">
@@ -1190,8 +1201,8 @@ kbd{font:inherit;background:#fff;border:1px solid var(--border);border-radius:4p
    </div>
   </section>
   
-  <section class="pg g6">
-   <div class="ph">Раскладка</div>
+  <section class="pg g6 fold" id="layoutSec">
+   <div class="ph exp" id="layoutExp">Раскладка<svg class="expch" width="10" height="6" viewBox="0 0 10 6" fill="none"><path d="M1 1l4 4 4-4" stroke="#8991A9" stroke-width="1.2"/></svg></div>
    <div class="pb" id="layouts">
     <div class="rad on" data-layout="default">По умолчанию</div>
     <div class="rad" data-layout="max">Максимальная (все свернуто, 1600)</div>
@@ -1204,12 +1215,17 @@ kbd{font:inherit;background:#fff;border:1px solid var(--border);border-radius:4p
    </div>
    <div class="pb"><div class="rad ro">Спецификация</div></div>
   </section>
-  <section class="pg lnksec" id="kbLinkSec"><div class="pb lnks"><a class="lnk" href="https://online.saby.ru/page/kbase_entity/fceba960-6b0e-4de1-b57c-a8ebe4d240ff?folderId=fceba960-6b0e-4de1-b57c-a8ebe4d240ff" target="_blank" rel="noopener">Реализация базы знаний<svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M9.5 2.5h4v4M13.5 2.5L7.5 8.5M11.5 9v4.5h-9v-9H7" stroke="#8991A9" stroke-width="1"/></svg></a></div></section>
+
   <section class="pg g6" id="tileSec">
    <div class="ph">Стили плитки</div>
    <div class="pb"><div class="rad on" data-tst="vert">Новый стиль</div><div class="rad" data-tst="new">Как в шапке статьи (горизонтальный)</div><div class="rad" data-tst="old">Старый стиль</div></div>
   </section>
   <section class="pg lnksec" id="regLinkSec"><div class="pb lnks"><a class="lnk" href="https://online.saby.ru/page/knowledge?folderId=725fd935-0bf1-437f-8673-2573ac782644&amp;catalogId=knowledgebase" target="_blank" rel="noopener">Реализация реестра баз знаний<svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M9.5 2.5h4v4M13.5 2.5L7.5 8.5M11.5 9v4.5h-9v-9H7" stroke="#8991A9" stroke-width="1"/></svg></a></div></section>
+  <section class="pg" id="figmaLinksSec">
+   <div class="pb lnks"><a class="lnk" href="https://www.figma.com/proto/3zVSPRtGWbSklfdbQiQilA/%D0%A1%D1%82%D0%B0%D1%80%D1%82%D0%BE%D0%B2%D0%B0%D1%8F-%D0%91%D0%97?node-id=1067-179443&amp;viewport=-2066%2C-463%2C0.41&amp;t=Tvk6wAjitEAHbwyi-8&amp;scaling=contain&amp;content-scaling=responsive&amp;starting-point-node-id=1067%3A178941&amp;page-id=1067%3A178940&amp;hide-ui=1" target="_blank" rel="noopener">Заполнение стартовой статьи<svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M9.5 2.5h4v4M13.5 2.5L7.5 8.5M11.5 9v4.5h-9v-9H7" stroke="#8991A9" stroke-width="1"/></svg></a><a class="lnk" href="https://www.figma.com/proto/3zVSPRtGWbSklfdbQiQilA/%D0%A1%D1%82%D0%B0%D1%80%D1%82%D0%BE%D0%B2%D0%B0%D1%8F-%D0%91%D0%97?node-id=1818-132888&amp;t=oZxnlCEsi1MhSB1g-8&amp;scaling=contain&amp;content-scaling=responsive&amp;page-id=1067%3A178940&amp;starting-point-node-id=1818%3A132888&amp;show-proto-sidebar=1&amp;hide-ui=1" target="_blank" rel="noopener">Создание папки<svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M9.5 2.5h4v4M13.5 2.5L7.5 8.5M11.5 9v4.5h-9v-9H7" stroke="#8991A9" stroke-width="1"/></svg></a></div>
+   <div class="pb lnks"><a class="lnk" href="https://www.figma.com/proto/LbjyWRjQFNyg4KGZsO06AK/%D0%9F%D0%BE%D0%B8%D1%81%D0%BA-%D0%B2-%D0%B1%D0%B0%D0%B7%D0%B5-%D0%B7%D0%BD%D0%B0%D0%BD%D0%B8%D0%B9-ver.4-%D0%B0%D0%B2%D0%B3%D1%83%D1%81%D1%82-26?node-id=10969-112680&amp;t=0gUnMiP5BUcSKHTi-8&amp;scaling=min-zoom&amp;content-scaling=fixed&amp;page-id=10969%3A110144&amp;starting-point-node-id=10969%3A113862&amp;hide-ui=1" target="_blank" rel="noopener">Поиск<svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M9.5 2.5h4v4M13.5 2.5L7.5 8.5M11.5 9v4.5h-9v-9H7" stroke="#8991A9" stroke-width="1"/></svg></a></div>
+  </section>
+  <section class="pg lnksec" id="kbLinkSec"><div class="pb lnks"><a class="lnk" href="https://online.saby.ru/page/kbase_entity/fceba960-6b0e-4de1-b57c-a8ebe4d240ff?folderId=fceba960-6b0e-4de1-b57c-a8ebe4d240ff" target="_blank" rel="noopener">Реализация базы знаний<svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M9.5 2.5h4v4M13.5 2.5L7.5 8.5M11.5 9v4.5h-9v-9H7" stroke="#8991A9" stroke-width="1"/></svg></a></div></section>
  </div>
  <div class="sticker">
   <div class="st-status"><svg width="16" height="16" viewBox="0 0 16 16"><path d="M8.2 1.2c.4 2.3-1 3.5-2.2 4.8C4.8 7.3 4 8.6 4 10.2 4 12.9 5.8 15 8.2 15c2.5 0 4-1.9 4-4.4 0-1.9-1-3.3-1.8-4.2.1 1.3-.4 2.3-1.3 2.6.5-2.6-.1-5.6-.9-7.8z" fill="#F47843"/></svg><span>Итерации с директором</span></div>
@@ -1446,7 +1462,7 @@ document.addEventListener('click',e=>{
 /* Маячок клика: показывает заказчику, куда нажать. CLICK_HINT() - вставить внутрь элемента с position:relative */
 const CLICK_IC=`<svg width="29" height="29" viewBox="0 0 29 29" fill="none" xmlns="http://www.w3.org/2000/svg"><rect opacity="0.5" width="24" height="24" rx="12" fill="#66CCCC"/><path d="M19.3531 27.8899C19.2547 27.8903 19.1586 27.8604 19.0777 27.8045C18.9968 27.7485 18.9349 27.6691 18.9005 27.577L14.259 15.0536C14.2297 14.9691 14.2245 14.8781 14.244 14.7909C14.2635 14.7036 14.3069 14.6234 14.3694 14.5595C14.4319 14.4955 14.511 14.4501 14.5978 14.4286C14.6846 14.407 14.7757 14.41 14.8609 14.4373L27.3794 19.0981C27.4732 19.1333 27.5537 19.1968 27.6097 19.2799C27.6657 19.363 27.6943 19.4615 27.6917 19.5617C27.689 19.6618 27.6552 19.7587 27.5949 19.8387C27.5346 19.9187 27.4509 19.9779 27.3553 20.0081L23.3301 21.2455L27.3264 25.2418C27.4161 25.332 27.4664 25.454 27.4664 25.5812C27.4664 25.7084 27.4161 25.8305 27.3264 25.9207L25.7568 27.4903C25.7118 27.5349 25.6584 27.5702 25.5998 27.5942C25.5411 27.6182 25.4783 27.6303 25.4149 27.6299C25.3516 27.6303 25.2888 27.6182 25.2301 27.5942C25.1714 27.5702 25.1181 27.5349 25.0731 27.4903L21.0623 23.4796L19.8105 27.5481C19.7812 27.6449 19.7222 27.73 19.6418 27.7913C19.5614 27.8527 19.4638 27.8872 19.3627 27.8899H19.3531Z" fill="white"/><path d="M19.3531 27.8899C19.2547 27.8903 19.1586 27.8604 19.0777 27.8045C18.9968 27.7485 18.9349 27.6691 18.9005 27.577L14.259 15.0536C14.2297 14.9691 14.2245 14.8781 14.244 14.7909C14.2635 14.7036 14.3069 14.6234 14.3694 14.5595C14.4319 14.4955 14.511 14.4501 14.5978 14.4286C14.6846 14.407 14.7757 14.41 14.8609 14.4373L27.3794 19.0981C27.4732 19.1333 27.5537 19.1968 27.6097 19.2799C27.6657 19.363 27.6943 19.4615 27.6917 19.5617C27.689 19.6618 27.6552 19.7587 27.5949 19.8387C27.5346 19.9187 27.4509 19.9779 27.3553 20.0081L23.3301 21.2455L27.3264 25.2418C27.4161 25.332 27.4664 25.454 27.4664 25.5812C27.4664 25.7084 27.4161 25.8305 27.3264 25.9207L25.7568 27.4903C25.7118 27.5349 25.6584 27.5702 25.5998 27.5942C25.5411 27.6182 25.4783 27.6303 25.4149 27.6299C25.3516 27.6303 25.2888 27.6182 25.2301 27.5942C25.1714 27.5702 25.1181 27.5349 25.0731 27.4903L21.0623 23.4796L19.8105 27.5481C19.7812 27.6449 19.7222 27.73 19.6418 27.7913C19.5614 27.8527 19.4638 27.8872 19.3627 27.8899H19.3531ZM20.8409 22.1122C20.9042 22.1118 20.967 22.1239 21.0257 22.1479C21.0844 22.1719 21.1377 22.2072 21.1827 22.2518L25.4149 26.484L26.296 25.5788L22.0783 21.361C22.0199 21.3024 21.9776 21.2297 21.9555 21.15C21.9334 21.0703 21.9322 20.9862 21.952 20.9059C21.9718 20.8255 22.0121 20.7517 22.0687 20.6914C22.1254 20.6311 22.1967 20.5865 22.2757 20.5618L25.7086 19.5025L15.5109 15.7036L19.3098 25.911L20.3786 22.4444C20.4026 22.365 20.4467 22.2931 20.5066 22.2358C20.5664 22.1784 20.6401 22.1375 20.7205 22.117L20.8409 22.1122Z" fill="black"/></svg>`;
 const CLICK_HINT=()=>`<i class="clk">${CLICK_IC}</i>`;
-const S = {look:{logo:true,head:true}, fresh:false, mode:'feed', current:'root', acc:true, toc:true, ntf:true, screen:'1600', layout:'default', hist:['root'], hpos:0, kbSettingsPlace:'toolbar' };
+const S = {look:{logo:true,head:true}, fresh:false, mode:'feed', current:'root', acc:true, toc:true, ntf:true, screen:'1600', layout:'default', hist:['root'], hpos:0, kbSettingsPlace:'toolbar', feedStartIndent:true };
 const $ = s => document.querySelector(s);
 const scroller = $('#scroll');
 $('#tbMore')?.insertAdjacentHTML('beforeend',CLICK_HINT());
@@ -1526,8 +1542,8 @@ function syncFreshHints(){ const t=$('#tbEdit'); t.querySelector('.clk')?.remove
   const a=$('#nAdd'); if(a){ a.querySelector('.clk')?.remove(); if(S.fresh && S.freshFilled && S.freshW) a.insertAdjacentHTML('beforeend',CLICK_HINT()); } }
 const kbLook=()=>S.fresh?REG.nkb:S.look;
 /* заголовок стартовой статьи намеренно отличается от названия БЗ: в мастере "Стандарты интерфейса", в статье "О базе знаний" (в первом входе - после клика по заголовку в редакторе) */
-const rootH1=()=> S.fresh && !S.freshRenamed ? REG.nkb.title : TREE.h1;
-const kheadHTML=()=>{ const k=kbLook(); return `<div class="khead${k.head===false?' plain':''}">${k.logo?`<img src="${ASSET.root}" alt="">`:''}<div class="kt">${rootH1()}</div></div>`; };
+const rootH1=()=> 'Стандарты интерфейса';
+const kheadHTML=()=>{ const k=kbLook(); return `<div class="khead${k.head===false?' plain':''}">${k.logo?`<img src="${ASSET.root}" alt="">`:''}<div class="kt">${rootH1()}</div><button class="root-head-settings" type="button" data-root-settings title="Настройки" aria-label="Настройки">${ICON.settings}</button></div>`; };
 const freshBody=()=>{ const wg=S.freshW?BY.root.html.slice(BY.root.html.indexOf('<div class="idx">')):FRESH_BODY; return S.freshFilled?`<p>${KE_P1}</p><p>${KE_P2}</p>${wg}<p>${KE_P3}</p>`:wg; };
 const FRESH_BODY=`<h3 class="f0">Оглавление</h3>${[1,2,3,4].map(i=>`<div class="ph3">Статья ${i}</div>`).join('')}`;
 $('#tocTree').addEventListener('click', e=>{
@@ -1612,15 +1628,16 @@ function outlineWidgetHTML(id, items){
 function cardHTML(id){
   const n=BY[id]; const cr=crumbsOf(id);
   const crumbs = crumbMarkup(cr,'crumbs-top');
-  const articleHead=id==='root'?kheadHTML():`${crumbs}<h1>${n.h1||n.title}</h1>`;
+  const articleHead=id==='root'?kheadHTML():n.folder?`<h1>${n.h1||n.title}</h1>`:`${crumbs}<h1>${n.h1||n.title}</h1>`;
   let articleBody=S.fresh&&id==='root'?freshBody():n.html;
-  let pageContent=`${articleHead}${articleBody}`;
+  const rootBodyActions=id==='root'?`<div class="copts root-body-actions"><button title="Ссылка на статью">${ICON.link}</button><button title="Редактировать">${FPEN}</button><button title="Еще"><svg width="5" height="18" viewBox="0 0 5 18" fill="none"><circle cx="2.5" cy="2" r="2" fill="#656C87"/><circle cx="2.5" cy="9" r="2" fill="#656C87"/><circle cx="2.5" cy="16" r="2" fill="#656C87"/></svg></button></div>`:'';
+  let pageContent=id==='root'?`${articleHead}<div class="root-body-zone">${rootBodyActions}<h1 class="root-article-title">О базе знаний</h1>${articleBody}</div>`:`${articleHead}${n.folder?'':articleBody}`;
   if(n.outline&&id!=='root'&&!S.fresh){
     const parsed=prepareOutline(id,articleBody);
     articleBody=parsed.html;
     pageContent=`<div class="doc-page-layout${OUTLINE_PINNED[id]?' is-pinned':''}" data-outline-layout="${id}"><div class="doc-article-content">${articleHead}${articleBody}</div>${outlineWidgetHTML(id,parsed.items)}</div>`;
   }
-  return `<article class="card${n.folder?'':' is-article'}" data-id="${id}">
+  return `<article class="card${n.folder?' is-folder':' is-article'}" data-id="${id}">
     <div class="copts"><button title="Ссылка на статью"><svg width="18" height="18" viewBox="0 0 18 18" fill="none" xmlns="http://www.w3.org/2000/svg">
 <path d="M6.14062 15.6094L9.9375 11.8125L10.6406 12.5156L6.84375 16.3594C6.0625 17.1406 5.125 17.5312 4.03125 17.5312C2.96875 17.5312 2.01562 17.1406 1.17188 16.3594C0.390625 15.5469 0 14.5938 0 13.5C0 12.4062 0.390625 11.4688 1.17188 10.6875L5.01562 6.89062L5.71875 7.59375L1.92188 11.3906C1.32812 11.9844 1.03125 12.6875 1.03125 13.5C1.03125 14.3125 1.32812 15.0156 1.92188 15.6094C2.57812 16.2031 3.28125 16.5 4.03125 16.5C4.84375 16.5 5.54688 16.2031 6.14062 15.6094ZM6.89062 4.96875L10.6875 1.17188C11.4688 0.390625 12.4062 0 13.5 0C14.0312 0 14.5312 0.09375 15 0.28125C15.5 0.46875 15.9531 0.765625 16.3594 1.17188C17.1406 1.98438 17.5312 2.9375 17.5312 4.03125C17.5312 5.125 17.1406 6.0625 16.3594 6.84375L12.5625 10.6406L11.8594 9.9375L15.6562 6.14062C16.25 5.54688 16.5469 4.84375 16.5469 4.03125C16.5469 3.1875 16.25 2.46875 15.6562 1.875C15.375 1.5625 15.0469 1.34375 14.6719 1.21875C14.2969 1.0625 13.9219 0.984375 13.5469 0.984375C12.7031 0.984375 11.9844 1.28125 11.3906 1.875L7.59375 5.67188L6.89062 4.96875ZM6.65625 11.6719L5.95312 10.9688L11.0156 5.95312L11.7188 6.65625L6.65625 11.6719Z" fill="currentColor"/>
 </svg></button><button title="Редактировать"><svg width="17" height="18" viewBox="0 0 17 18" fill="none" xmlns="http://www.w3.org/2000/svg">
@@ -1634,6 +1651,7 @@ function cardHTML(id){
 function renderContent(){
   outlineResizeObserver.disconnect();
   $('.content').classList.toggle('docmode', S.mode==='doc');
+  $('.content').classList.toggle('feed-start-indent', S.feedStartIndent);
   syncFreshHints();
   if(S.fresh){ scroller.innerHTML = cardHTML('root'); layoutAllCrumbs(); observeDocumentOutlines(); syncDocumentOutline(); updateSticky(); return; }
   if(S.mode==='feed'){
@@ -1758,6 +1776,18 @@ S.histAt=null;
 function syncHist(){ $('#work').classList.toggle('hpage', S.histAt==='page'); $('.content').classList.toggle('hfix', S.histAt==='sbar'); $('#work').classList.toggle('hnone', !S.histAt); updateSticky(); document.querySelectorAll('.hgrp').forEach(g=>g.classList.toggle('on',g.dataset.h===S.histAt)); document.querySelectorAll('[data-hist]').forEach(r=>r.classList.toggle('on',r.dataset.hist===S.histAt)); }
 document.querySelectorAll('[data-hist]').forEach(r=>r.onclick=()=>{ S.histAt = S.histAt===r.dataset.hist ? null : r.dataset.hist; syncHist(); });
 $('#histExp').onclick=()=>$('#histSec').classList.toggle('fold');
+$('#folderDisplayExp').onclick=()=>$('#folderDisplaySec').classList.toggle('fold');
+$('#feedStartExp').onclick=()=>$('#feedStartSec').classList.toggle('fold');
+$('#kbSettingsExp').onclick=()=>$('#kbSettingsSec').classList.toggle('fold');
+document.querySelectorAll('[data-feed-start]').forEach(r=>r.onclick=()=>{
+  S.feedStartIndent=r.dataset.feedStart==='indent';
+  document.querySelectorAll('[data-feed-start]').forEach(option=>option.classList.toggle('on',option===r));
+  $('.content').classList.toggle('feed-start-indent',S.feedStartIndent);
+  go('root',{instant:true});
+  scroller.scrollTop=0;
+  onScroll();
+});
+$('#layoutExp').onclick=()=>$('#layoutSec').classList.toggle('fold');
 syncHist();
 document.addEventListener('keydown', e=>{
   if(e.target.tagName==='INPUT') return;
@@ -1879,13 +1909,13 @@ function runHTML(run){
 function feedHTML(){
   let out='', i=0;
   while(i<ORDER.length){
-    const fc = id => S.fv==='labels' && id!=='root' && BY[id].folder && !isPure(id);
-    if(isPure(ORDER[i])){ const run=[]; while(i<ORDER.length && isPure(ORDER[i])) run.push(ORDER[i++]); if(i<ORDER.length && fc(ORDER[i])) run.push(ORDER[i]); out+=runHTML(run); if(i<ORDER.length && fc(ORDER[i])) out+=cardHTML(ORDER[i++]); }
-    else { const id=ORDER[i++]; out+=(fc(id)?runHTML([id]):'')+cardHTML(id); }
+    const isFolderLabel=id=>S.fv==='labels'&&id!=='root'&&BY[id].folder;
+    if(isFolderLabel(ORDER[i])){const run=[];while(i<ORDER.length&&isFolderLabel(ORDER[i]))run.push(ORDER[i++]);out+=runHTML(run);}
+    else out+=cardHTML(ORDER[i++]);
   }
   return out;
 }
-const kpadOf = w => (w>1400?112:w>1200?88:w>=960?72:24)+'px'; // 993 (как в Figma) -> 72
+const kpadOf = w => (w>1400?112:w>1200?88:w>1000?72:24)+'px';
 new ResizeObserver(()=>{ const v=kpadOf(scroller.clientWidth); $('#app').style.setProperty('--kpad', v); scroller.style.setProperty('--fpad', v); }).observe(scroller);
 
 /* ================= МЕНЮ ОПЦИЙ ================= */
@@ -2214,6 +2244,7 @@ $('#kbEd').addEventListener('click', e=>{
 document.addEventListener('keydown', e=>{ if(e.key==='Escape' && $('#kbEd').classList.contains('on')) $('#kbEd').classList.remove('on'); });
 $('#tbEdit').addEventListener('click',e=>{ e.stopPropagation(); closeMenus(); if(S.fresh||S.current==='root') return openKbEditor(); toast(`Редактирование: "${titleOf(S.current)}"`); });
 scroller.addEventListener('click',e=>{
+  const rootSettings=e.target.closest('[data-root-settings]'); if(rootSettings){ e.stopPropagation(); return openKBSettings(); }
   const fb=e.target.closest('.fopts button'); if(fb){ e.stopPropagation(); if(fb.dataset.fmore) openCardMenu(fb.dataset.fmore,fb,false); else if(fb.dataset.fedit){ closeMenus(); toast(`Редактирование: папка "${titleOf(fb.dataset.fedit)}"`); } else { closeMenus(); toast(`Ссылка скопирована: папка "${titleOf(fb.dataset.flink)}"`); } return; }
   const b=e.target.closest('.copts button'); if(!b) return; e.stopPropagation();
   const id=b.closest('.card').dataset.id;
