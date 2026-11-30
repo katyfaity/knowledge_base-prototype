@@ -1544,7 +1544,7 @@ function syncFreshHints(){ const t=$('#tbEdit'); t.querySelector('.clk')?.remove
 const kbLook=()=>S.fresh?REG.nkb:S.look;
 /* заголовок стартовой статьи намеренно отличается от названия БЗ: в мастере "Стандарты интерфейса", в статье "О базе знаний" (в первом входе - после клика по заголовку в редакторе) */
 const rootH1=()=> 'Стандарты интерфейса';
-const kheadHTML=()=>{ const k=kbLook(); return `<div class="khead${k.head===false?' plain':''}">${k.logo?`<img src="${ASSET.root}" alt="">`:''}<div class="kt">${rootH1()}</div><button class="root-head-settings" type="button" data-root-settings title="Настройки" aria-label="Настройки">${ICON.settings.replace("656C87","currentColor")}</button></div>`; };
+const kheadHTML=()=>{ const k=kbLook(); return `<div class="khead${k.head===false?' plain':''}">${k.logo?`<img src="${ASSET.root}" alt="">`:''}<div class="kt">${rootH1()}</div><button class="root-head-settings" type="button" data-root-settings title="Настройки" aria-label="Настройки">${ICON.settings.replace("#656C87","currentColor")}</button></div>`; };
 const freshBody=()=>{ const wg=S.freshW?BY.root.html.slice(BY.root.html.indexOf('<div class="idx">')):FRESH_BODY; return S.freshFilled?`<p>${KE_P1}</p><p>${KE_P2}</p>${wg}<p>${KE_P3}</p>`:wg; };
 const FRESH_BODY=`<h3 class="f0">Оглавление</h3>${[1,2,3,4].map(i=>`<div class="ph3">Статья ${i}</div>`).join('')}`;
 $('#tocTree').addEventListener('click', e=>{
