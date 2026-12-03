@@ -25,6 +25,14 @@ svg{display:block}
 
 #stage{position:absolute;left:0;top:0;width:1600px;height:900px}
 #app{position:relative;display:flex;background:var(--bg-app);overflow:hidden}
+#kbStyleOverlay{display:none;position:absolute;inset:0;z-index:180;justify-content:flex-end;background:rgba(20,25,35,.18)}
+#kbStyleOverlay.open{display:flex}
+#kbStyleDrawer{width:420px;max-width:100%;height:100%;display:flex;flex-direction:column;background:#f8f8f8;box-shadow:-8px 0 24px rgba(0,0,0,.14)}
+.kb-style-head{height:56px;flex:none;display:flex;align-items:center;justify-content:space-between;padding:0 20px;background:#fff;border-bottom:1px solid #e8e9ed}
+.kb-style-title{font-size:20px;font-weight:600;line-height:24px}
+.kb-style-close{width:32px;height:32px;display:grid;place-items:center;border-radius:50%;font-size:24px;line-height:1;color:#656c87}
+.kb-style-close:hover{background:#f1f2f6;color:#313e78}
+.kb-style-body{flex:1;background:#fff}
 #panel{position:absolute;left:1620px;top:0;height:900px;width:300px;background:#fff;border-radius:8px;overflow:hidden;font-size:14px;display:flex;flex-direction:column;gap:8px;letter-spacing:-.014em}
 .pmain{flex:1;min-height:0;overflow:auto;display:flex;flex-direction:column;gap:4px}
 .sw{position:sticky;top:0;z-index:12;background:#fff;padding:8px 6px;display:flex;flex-direction:column;gap:6px}
@@ -58,6 +66,7 @@ svg{display:block}
 .rad.on:before{border-color:#f6733c;background:radial-gradient(circle,#f6733c 0 3.2px,#fff 3.7px)}
 .rad.ro{color:#ccc;cursor:default}
 .rad.ro:before{border-color:#e6e6e6;background:#f5f5f5}
+.rad-separator{height:1px;margin:4px 0 6px;background:#e6e7eb}
 .check{display:flex;align-items:center;min-height:24px;font-size:14px;line-height:1.4;cursor:pointer;color:#8991a9;white-space:nowrap}
 .check.on{color:#000}
 .check-glyph{width:20px;height:24px;margin-right:0;display:block;flex:none}
@@ -382,6 +391,7 @@ table.vt{border-collapse:collapse;width:100%;font-size:14px;margin:8px 0 20px}
 .sbar .scrumbs{position:relative;display:none;min-width:0;font-size:12px;line-height:16px;color:var(--label);white-space:nowrap;overflow:visible;align-items:center}
 .wtop{container-type:inline-size}
 .wcrumbs{--pad:var(--kpad);position:relative;flex:1 1 auto;min-width:0;margin-left:calc(4px + var(--pad));margin-right:12px;display:flex;align-items:center;font-size:12px;line-height:16px;color:var(--label);white-space:nowrap;overflow:visible;visibility:hidden}
+.wcrumbs>.cr-component{flex:1 1 0;width:100%;min-width:0}
 .toc-collapsed .wcrumbs.show{visibility:visible}
 /* режим документа: крошек в карточке нет никогда (при свернутом оглавлении они в шапке) */
 .content.docmode .card .crumbs-top{visibility:hidden}
@@ -495,9 +505,9 @@ kbd{font:inherit;background:#fff;border:1px solid var(--border);border-radius:4p
 .flabels + .card{z-index:2}
 .flabels + .card .crumbs-top{display:none}
 .flabels + .card .cbody{padding-top:28px}
-.flab{display:flex;align-items:center;gap:4px;height:44px;padding:0 120px 8px var(--fpad);margin-bottom:-8px;border-radius:12px 12px 0 0;font-size:15px;color:#656c87;background:#fff;box-shadow:0 0 8px rgba(0,0,0,.06)}
-.flab:last-child{margin-bottom:0;height:44px;padding-bottom:8px}
-.flab .ftx{display:block;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.flab{display:flex;align-items:center;gap:4px;height:60px;padding:0 120px 0 var(--fpad);margin-bottom:-10px;border-radius:12px 12px 0 0;font-size:16px;color:#656c87;background:#fff;box-shadow:0 0 8px rgba(0,0,0,.06)}
+.flab:last-child{margin-bottom:0;height:60px}
+.flab .ftx{display:block;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;transform:translateY(-5px)}
 .flab:hover{color:#313e78}
 .flab>.fopts{right:16px;top:50%}
 .flab>.fopts{top:18px}
@@ -849,6 +859,27 @@ kbd{font:inherit;background:#fff;border:1px solid var(--border);border-radius:4p
 .khead.plain{background:none;padding-bottom:0;margin-bottom:20px}
 .khead img{width:72px;height:72px;border-radius:8px}
 .khead .kt{font-size:40px;font-weight:600;line-height:48px;height:48px;letter-spacing:-.5076px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+/* Режим «Графика»: общая синяя градиентная тема для стартовой шапки и папок. */
+.content.folder-graphics .card[data-id="root"] .khead,
+.content.folder-graphics .card.is-folder{
+  background-image:linear-gradient(180deg,transparent 0 67%,rgba(255,255,255,.18) 67% 100%),radial-gradient(ellipse 75% 125% at 78% 92%,#91aaff 0%,rgba(104,145,255,.78) 38%,transparent 73%),radial-gradient(ellipse 78% 110% at 64% 8%,#0875f5 0%,rgba(18,96,220,.88) 45%,transparent 78%),linear-gradient(112deg,#244b70 0%,#15549e 48%,#1767d7 100%);
+  color:#fff;
+}
+.content.folder-graphics .card.is-folder{
+  background-image:linear-gradient(180deg,transparent 0 67%,rgba(255,255,255,.42) 67% 100%),radial-gradient(ellipse 75% 125% at 78% 92%,#d4e2ff 0%,rgba(212,226,255,.8) 38%,transparent 73%),radial-gradient(ellipse 78% 110% at 64% 8%,#cfe0ff 0%,rgba(207,224,255,.86) 45%,transparent 78%),linear-gradient(112deg,#f6f9ff 0%,#e8f0ff 48%,#dce8ff 100%);
+}
+.content.folder-graphics .card[data-id="root"] .khead .kt{color:#fff}
+.content.folder-graphics .card.is-folder{color:#000}
+.content.folder-graphics .card.is-folder h1{color:#000}
+.content.folder-graphics .card.is-folder .crumbs-top,
+.content.folder-graphics .card.is-folder .crumbs-top a,
+.content.folder-graphics .card.is-folder .crumbs-top .cr-item{color:var(--label)}
+.content.folder-graphics .card.is-folder .copts button{color:#333}
+.content.folder-graphics .card[data-id="root"] .root-head-settings{color:rgba(255,255,255,.9)}
+.content.folder-graphics .card.is-folder .copts button:hover{color:#000}
+.content.folder-graphics .card[data-id="root"] .root-head-settings:hover{color:#fff}
+.content.folder-graphics .card.is-folder .copts button:hover{background:rgba(49,62,120,.08)}
+
 .ncard h1{font-size:36px;font-weight:600;margin:0 0 28px;letter-spacing:-.02em}
 .ncard h3{font-size:20px;font-weight:600;margin:0 0 12px}
 .ncard .ph3{font-size:16px;line-height:33px;color:#b5b9c6}
@@ -1226,6 +1257,8 @@ kbd{font:inherit;background:#fff;border:1px solid var(--border);border-radius:4p
     <div class="rad" data-folder-display="large">Большой шрифт</div>
     <div class="rad" data-folder-display="sandwich">Сэндвич из крошек</div>
     <div class="rad" data-folder-display="now">Как сейчас</div>
+    <div class="rad-separator" role="separator" aria-hidden="true"></div>
+    <div class="rad" data-folder-display="graphics">Графика</div>
    </div>
   </section>
   <section class="pg fold" id="kbSettingsSec">
@@ -1419,6 +1452,7 @@ const TREE = N('Стандарты интерфейса',{id:'root',open:true,h1
   N('Документы',{id:'docs',folder:true},[
     N('Общее',{id:'d_gen',folder:true},[
       N('Руководства и статьи',{id:'d_guides',folder:true},[
+        N('Подготовка статьи к публикации',{id:'d_publish'}),
         N('Работа с текстом',{id:'d_text',folder:true},[
           N('Основные понятия',{id:'d_basics',folder:true},[
             N('Шрифт',{id:'d_font',folder:true},[N('Шрифтовые форматы',{id:'d_fontfmt',html:FONT_TEXT,outline:true})]),
@@ -1693,7 +1727,7 @@ function cardHTML(id,{showFolderContext=true,sandwichPlan=null}={}){
   if(id==='root'&&!S.startPublished&&!S.fresh) return `<article class="card is-article is-start-cover" data-id="root"><div class="cbody">${kheadHTML()}</div></article>`;
   const cr=cardCrumbsOf(id);
   const crumbs = crumbMarkup(cr,'crumbs-top');
-  const largeTiles=S.mode==='feed'&&S.fv==='now';
+  const largeTiles=S.mode==='feed'&&(S.fv==='now'||S.fv==='graphics');
   const largeInline=S.mode==='feed'&&S.fv==='large';
   const sandwichMode=S.mode==='feed'&&S.fv==='sandwich';
   const folderPath=cr.filter(parent=>parent.id!=='root');
@@ -1730,7 +1764,8 @@ function cardHTML(id,{showFolderContext=true,sandwichPlan=null}={}){
 function renderContent(){
   outlineResizeObserver.disconnect();
   $('.content').classList.toggle('docmode', S.mode==='doc');
-  $('.content').classList.toggle('folder-large', S.mode==='feed'&&(S.fv==='large'||S.fv==='now'));
+  $('.content').classList.toggle('folder-large', S.mode==='feed'&&(S.fv==='large'||S.fv==='now'||S.fv==='graphics'));
+  $('.content').classList.toggle('folder-graphics', S.mode==='feed'&&S.fv==='graphics');
   $('.content').classList.toggle('feed-start-indent', S.feedStartIndent);
   syncFreshHints();
   if(S.fresh){ scroller.innerHTML = cardHTML('root'); layoutAllCrumbs(); observeDocumentOutlines(); syncDocumentOutline(); updateSticky(); return; }
@@ -2085,7 +2120,7 @@ function feedHTML(){
   let out='', i=0;
   while(i<ORDER.length){
     const isFolderLabel=id=>(S.fv==='labels'||S.fv==='sandwich')&&id!=='root'&&BY[id].folder;
-    if(S.fv==='now'&&ORDER[i]!=='root'&&BY[ORDER[i]].folder){out+=cardHTML(ORDER[i++]);}
+    if((S.fv==='now'||S.fv==='graphics')&&ORDER[i]!=='root'&&BY[ORDER[i]].folder){out+=cardHTML(ORDER[i++]);}
     else if(isFolderLabel(ORDER[i])){const run=[];while(i<ORDER.length&&isFolderLabel(ORDER[i]))run.push(ORDER[i++]);out+=runHTML(run);}
     else out+=cardHTML(ORDER[i++]);
   }
@@ -2194,7 +2229,7 @@ function openToolbarMenu(full){
     const mi=e.target.closest('.mi'); if(!mi) return; const k=mi.dataset.k;
     if(e.target.closest('[data-ar]') || IT[k].ar==='sub'){ e.stopPropagation(); if(TB_HAS_SUB(k)) openSub(mi); return; }
     closeMenus();
-    if(k==='settings') return openKBSettings();
+    if(k==='settings') return S.fv==='graphics' ? openKBStylePanel() : openKBSettings();
     toast(SPLIT.includes(k) ? `${ACT_DONE[k]}: статья "${titleOf(id)}"` : `${IT[k].lb}: "${titleOf(id)}"`);
   };
   el._id=id; wireSub(el, TB_HAS_SUB);
@@ -2824,6 +2859,25 @@ function regCreateDlg({edit=null}={}){
   else { el.style.left=((br.left-ar.left)/k+28)+'px'; el.style.top=((br.top-ar.top)/k+266)+'px'; }
   el.querySelector('#rName').focus();
 }
+const kbStyleOverlay=document.createElement('div');
+kbStyleOverlay.id='kbStyleOverlay';
+kbStyleOverlay.setAttribute('aria-hidden','true');
+kbStyleOverlay.innerHTML=`<section id="kbStyleDrawer" role="dialog" aria-modal="true" aria-labelledby="kbStyleTitle"><header class="kb-style-head"><h2 class="kb-style-title" id="kbStyleTitle">Настройки стилей</h2><button class="kb-style-close" type="button" data-kb-style-close aria-label="Закрыть">×</button></header><div class="kb-style-body"></div></section>`;
+$('#app').appendChild(kbStyleOverlay);
+function openKBStylePanel(){
+  closeMenus();
+  kbStyleOverlay.classList.add('open');
+  kbStyleOverlay.setAttribute('aria-hidden','false');
+  kbStyleOverlay.querySelector('[data-kb-style-close]').focus();
+}
+function closeKBStylePanel(){
+  kbStyleOverlay.classList.remove('open');
+  kbStyleOverlay.setAttribute('aria-hidden','true');
+}
+kbStyleOverlay.addEventListener('click',e=>{
+  if(e.target===kbStyleOverlay||e.target.closest('[data-kb-style-close]')) closeKBStylePanel();
+});
+document.addEventListener('keydown',e=>{ if(e.key==='Escape'&&kbStyleOverlay.classList.contains('open')) closeKBStylePanel(); });
 function openKBSettings(){
   const existing=REG.nkb||Object.values(REG.kbs).flat().find(k=>k.title==='Стандарты интерфейса')||{title:'Стандарты интерфейса',logo:true,head:true};
   REG.nkb=existing;
