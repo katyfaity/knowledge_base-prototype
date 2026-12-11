@@ -872,8 +872,9 @@ kbd{font:inherit;background:#fff;border:1px solid var(--border);border-radius:4p
 .rvm .mi .rvm-copy{display:flex;flex:1;flex-direction:column;gap:2px;min-width:0;padding:7px 0 6px;box-sizing:border-box}
 .rvm .mi .rvm-title{font-size:16px;line-height:19px;color:#000;white-space:nowrap;letter-spacing:-.2256px;overflow:hidden;text-overflow:ellipsis}
 .rvm .mi .rvm-desc{font-size:12px;line-height:14px;color:#999;white-space:nowrap;letter-spacing:-.1692px}
-.rvm .mi .mark{width:12px;height:12px;flex:none;margin:10px 0 0 10px;border-radius:50%;background:transparent}
-.rvm .mi .mark.active{background:#CC3D00}
+.rvm .mi .mark{width:12px;height:12px;flex:none;margin:10px 0 0 10px;border-radius:50%;background:transparent;display:grid;place-items:center}
+.rvm .mi .mark.active{background:transparent}
+.rvm .mi .mark.active:after{content:"";width:6px;height:6px;border-radius:50%;background:#CC3D00}
 .rvm{left:0;top:0}
 .rdlg .rnw{position:relative;display:block;width:100%}
 .rdlg .rnw .clk{left:70px}
