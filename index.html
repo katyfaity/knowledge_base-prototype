@@ -9,6 +9,8 @@
 <style>
 @font-face{font-family:CBUCIcons24;src:url('./cbuc-icons24.ttf') format('truetype');font-weight:400;font-style:normal;font-display:block}
 .cbuc-icon{font-family:CBUCIcons24!important;font-weight:400;font-style:normal;font-size:24px;line-height:24px;display:inline-block;flex:none;-webkit-font-smoothing:antialiased}
+@font-face{font-family:CBUCIcons;src:url('./cbuc-icons.ttf') format('truetype');font-weight:400;font-style:normal;font-display:block}
+.cbuc-base-icon{font-family:CBUCIcons!important;font-weight:400;font-style:normal;font-size:16px;line-height:16px;width:16px;height:16px;display:inline-block;flex:none;text-decoration:none!important;-webkit-font-smoothing:antialiased}
 :root{
   --text:#000; --label:#8991a9; --label2:#656c87; --link:#2562aa; --link-strong:#313e78;
   --accent:#cc3d00; --orange:#f47843; --sel:#ebf4ff; --border:#eaeaea; --border2:#d2d6da; --pale:#e5e7eb;
@@ -860,10 +862,13 @@ kbd{font:inherit;background:#fff;border:1px solid var(--border);border-radius:4p
 .rdlg .nm input::placeholder{color:#b5b9c6}
 .rdlg .nm.err{box-shadow:inset 0 0 0 1px #f27066}
 .rdlg .r3{display:flex;align-items:center;gap:8px;height:24px;padding:0 10px 2px;font-size:14px;letter-spacing:-.1974px;color:#8991a9;box-sizing:content-box}
-.rdlg .r3 a{color:#313e78;display:flex;align-items:center;gap:4px;cursor:pointer}
+.rdlg .r3 a{color:#313e78;display:flex;align-items:center;gap:4px;cursor:pointer;text-decoration:none}
 .rdlg .r3 a .cbuc-icon{width:24px;height:24px;font-size:24px;line-height:24px}
+.rdlg .r3 a .cbuc-base-icon{width:16px;height:16px;font-size:16px;line-height:16px}
+.rdlg .r3 a .rview-ico{display:inline-flex;align-items:center;width:16px;height:16px;text-decoration:none!important}
+.rdlg .r3 a .rview-label{display:inline-block}
 .rdlg .r3 a svg{width:16px;height:16px}
-.rdlg .r3 a:hover{text-decoration:underline}
+.rdlg .r3 a:hover .rview-label{text-decoration:underline}
 .rvm{position:absolute;z-index:2;width:272px;height:128px;box-sizing:border-box;background:#fff;border-radius:8px;box-shadow:0 0 23px rgba(0,0,0,.122),0 0 7.5px rgba(0,0,0,.122);padding:12px 8px}
 .rvm-close{position:absolute;right:-14px;top:8px;width:28px;height:28px;border:0;border-radius:50%;background:rgba(205,205,205,.8);display:grid;place-items:center;color:#fff;cursor:pointer}
 .rvm-close:hover{background:rgba(185,185,185,.94)}
@@ -2948,8 +2953,8 @@ function regAddMenu(){
 }
 const CLIP_IC=`<svg width="11" height="21" viewBox="0 0 11 21" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M5.01562 20.0156C3.64062 20.0156 2.45312 19.5312 1.45312 18.5625C0.484375 17.5625 0 16.375 0 15V3H1.03125V15C1.03125 16.125 1.42188 17.0781 2.20312 17.8594C2.98438 18.6406 3.92188 19.0312 5.01562 19.0312C6.10938 19.0312 7.04688 18.6406 7.82812 17.8594C8.60938 17.0781 9 16.125 9 15V3.51562C9 2.82812 8.75 2.25 8.25 1.78125C7.78125 1.28125 7.20312 1.03125 6.51562 1.03125C5.82812 1.03125 5.23438 1.28125 4.73438 1.78125C4.26562 2.25 4.03125 2.82812 4.03125 3.51562V13.0312C4.03125 13.2812 4.125 13.5156 4.3125 13.7344C4.5 13.9219 4.73438 14.0156 5.01562 14.0156C5.29688 14.0156 5.53125 13.9219 5.71875 13.7344C5.90625 13.5156 6 13.2812 6 13.0312V6H7.03125V13.0312C7.03125 13.5625 6.82812 14.0312 6.42188 14.4375C6.04688 14.8125 5.57812 15 5.01562 15C4.45312 15 3.96875 14.8125 3.5625 14.4375C3.1875 14.0312 3 13.5625 3 13.0312V3.51562C3 2.54688 3.34375 1.71875 4.03125 1.03125C4.71875 0.34375 5.54688 0 6.51562 0C7.48438 0 8.3125 0.34375 9 1.03125C9.6875 1.71875 10.0312 2.54688 10.0312 3.51562V15C10.0312 16.375 9.53125 17.5625 8.53125 18.5625C7.5625 19.5312 6.39062 20.0156 5.01562 20.0156Z" fill="#6b5fc7"/></svg>`;
 const DEMO_KB_NAME='Стандарты интерфейса';
-const VIEW_DOC_IC=MODE_DOC;
-const VIEW_FEED_IC=MODE_FEED;
+const VIEW_DOC_IC=`<span class="rview-ico" aria-hidden="true"><span class="cbuc-base-icon">&#xE661;</span></span>`;
+const VIEW_FEED_IC=`<span class="rview-ico" aria-hidden="true"><span class="cbuc-base-icon">&#xEB45;</span></span>`;
 function regCreateDlg({edit=null}={}){
   closeRegPops();
   const st=edit?{logo:edit.logo?true:false,head:!!edit.head,view:edit.view||S.mode,name:edit.title||''}:{logo:false, head:false, view:'feed'};
@@ -2961,7 +2966,7 @@ function regCreateDlg({edit=null}={}){
   const draw=()=>{ const v=st.view, filled=!!st.name, blue=st.head;
     el.innerHTML=`<div class="r1"><span class="rchip${st.logo?' set':''}" data-rlogo="1"><span class="cin"><svg width="24" height="24"  viewBox="-4 -4.5 24 24" fill="none" stroke="#333" stroke-width="1"><rect x=".5" y=".5" width="13" height="11" rx="1"/><path d="M1 10l4-4 3 3 2-2 3.5 3.5"/><circle cx="9.5" cy="4" r="1.2"/></svg>Логотип</span>${hint('logo')}${st.logo?'<span class="x" data-rlx="1" title="Убрать"><svg width="9" height="9" viewBox="0 0 10 10"><path d="M1 1l8 8M9 1L1 9" stroke="currentColor" stroke-width="1.2"/></svg></span>':''}</span><span class="rchip${st.head?' set':''}" data-rhead="1"><span class="cin"><svg width="24" height="24" viewBox="-3 -3 24 24" fill="none" stroke="#333" stroke-width="1"><rect x="1.5" y="1.5" width="13" height="5" rx="1"/><path d="M14.5 4h2v4.5h-8v3"/><rect x="7" y="11.5" width="3" height="5.5" rx="1"/></svg>Шапка</span>${hint('head')}${st.head?'<span class="x" data-rhx="1" title="Убрать"><svg width="9" height="9" viewBox="0 0 10 10"><path d="M1 1l8 8M9 1L1 9" stroke="currentColor" stroke-width="1.2"/></svg></span>':''}</span><span class="act"><button class="rs" data-rreset="1" title="Сбросить"><svg width="14" height="16" viewBox="0 0 14 16" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M14 9.03125C14 10.0104 13.8125 10.9167 13.4375 11.75C13.0833 12.6042 12.5833 13.3438 11.9375 13.9688C11.3125 14.5938 10.5729 15.0938 9.71875 15.4688C8.86458 15.8229 7.95833 16 7 16C6.04167 16 5.13542 15.8229 4.28125 15.4688C3.42708 15.0938 2.67708 14.5938 2.03125 13.9688C1.40625 13.3438 0.916667 12.6042 0.5625 11.75C0.1875 10.9167 0 10.0104 0 9.03125C0 8.23958 0.125 7.47917 0.375 6.75C0.645833 6.02083 1.02083 5.35417 1.5 4.75L2.78125 5.96875C2.44792 6.38542 2.1875 6.86458 2 7.40625C1.83333 7.92708 1.75 8.46875 1.75 9.03125C1.75 10.4896 2.26042 11.7292 3.28125 12.75C4.30208 13.75 5.54167 14.25 7 14.25C8.45833 14.25 9.69792 13.75 10.7188 12.75C11.7396 11.7292 12.25 10.4896 12.25 9.03125C12.25 7.63542 11.75 6.4375 10.75 5.4375C9.77083 4.41667 8.58333 3.88542 7.1875 3.84375V6.25L3.6875 3.125L7.1875 0V2.09375C8.125 2.11458 9.01042 2.3125 9.84375 2.6875C10.6771 3.0625 11.3958 3.5625 12 4.1875C12.625 4.8125 13.1146 5.54167 13.4688 6.375C13.8229 7.20833 14 8.09375 14 9.03125Z" fill="#CCCCCC"/></svg></button><button class="ok" data-rok="1" title="Сохранить">${hint('ok')}<svg width="12" height="9" viewBox="0 0 13 10" fill="none"><path d="M1 5l4 4 7-8" stroke="#fff" stroke-width="2"/></svg></button><button class="cl" data-rx="1" title="Закрыть">${XSVG}</button></span></div>
     <div class="sub"><div class="nm${blue?' blue':''}">${st.logo===true?`<span class="lim" data-rpick="1" title="Изменить изображение"><img src="${ASSET.root}" alt=""><i class="clip">${CLIP_IC}</i></span>`:st.logo==='pick'?`<span class="lph" data-rpick="1" title="Выбрать изображение"><i class="bk">${BOOK.replace('width="16" height="14"','width="30" height="26"')}</i><i class="clip">${CLIP_IC}</i>${hint('pick')}</span>`:''}<span class="rnw"><input autocomplete="off" id="rName" class="${filled?'f':''}" placeholder="Название" value="${(st.name||'').replace(/"/g,'&quot;')}">${hint('name')}</span></div></div>
-    <div class="r3">Вид<a data-rvm="1">${v==='feed'?VIEW_FEED_IC:VIEW_DOC_IC}${v==='feed'?'Лента':'Страница'}</a></div>`;
+    <div class="r3">Вид<a data-rvm="1">${v==='feed'?VIEW_FEED_IC:VIEW_DOC_IC}<span class="rview-label">${v==='feed'?'Лента':'Страница'}</span></a></div>`;
     const inp=el.querySelector('#rName'); inp.oninput=()=>{ if(!edit) inp.value = inp.value ? DEMO_KB_NAME : ''; const was=!!st.name; st.name=inp.value; if(was!==!!st.name){ draw(); const i2=el.querySelector('#rName'); i2.focus(); i2.setSelectionRange(99,99); return; } el.querySelector('.nm').classList.remove('err'); }; inp.onkeydown=e=>{ if(e.key==='Enter') create(); if(e.key==='Escape') closeRegPops(); }; };
   const create=()=>{ const n=(st.name||'').trim(); if(!n){ el.querySelector('.nm').classList.add('err'); el.querySelector('#rName').focus(); return; }
     if(edit){ Object.assign(edit,{title:n,logo:st.logo===true,head:st.head,view:st.view}); REG.nkb=edit; closeRegPops(); setMode(st.view); toast(`Настройки базы знаний «${n}» сохранены`); return; }
