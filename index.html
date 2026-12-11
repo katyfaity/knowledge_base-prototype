@@ -11,6 +11,7 @@
 .cbuc-icon{font-family:CBUCIcons24!important;font-weight:400;font-style:normal;font-size:24px;line-height:24px;display:inline-block;flex:none;-webkit-font-smoothing:antialiased}
 @font-face{font-family:CBUCIcons;src:url('./cbuc-icons.ttf') format('truetype');font-weight:400;font-style:normal;font-display:block}
 .cbuc-base-icon{font-family:CBUCIcons!important;font-weight:400;font-style:normal;font-size:16px;line-height:16px;width:16px;height:16px;display:inline-block;flex:none;text-decoration:none!important;-webkit-font-smoothing:antialiased}
+.cbuc-view-glyph{font-family:CBUCIcons24!important;font-weight:400;font-style:normal;font-size:16px;line-height:16px;width:16px;height:16px;display:inline-block;flex:none;text-decoration:none!important;-webkit-font-smoothing:antialiased}
 :root{
   --text:#000; --label:#8991a9; --label2:#656c87; --link:#2562aa; --link-strong:#313e78;
   --accent:#cc3d00; --orange:#f47843; --sel:#ebf4ff; --border:#eaeaea; --border2:#d2d6da; --pale:#e5e7eb;
@@ -485,6 +486,9 @@ table.vt{border-collapse:collapse;width:100%;font-size:14px;margin:8px 0 20px}
 .tb.cal{flex-direction:column;gap:2px;align-content:center}
 .tb.cc img{width:23px;height:15px}
 .tb.cc.off{opacity:.55}
+#tbMode{color:#656c87}
+#tbMode:hover{color:#1e5391}
+#modeIco .cbuc-icon{width:24px;height:24px;font-size:24px;line-height:24px;color:inherit}
 
 /* ===== ЦУ ===== */
 .ntf{flex:none;width:300px;background:#ecedee;position:relative;transition:width .2s;overflow:hidden}
@@ -865,6 +869,7 @@ kbd{font:inherit;background:#fff;border:1px solid var(--border);border-radius:4p
 .rdlg .r3 a{color:#313e78;display:flex;align-items:center;gap:4px;cursor:pointer;text-decoration:none}
 .rdlg .r3 a .cbuc-icon{width:24px;height:24px;font-size:24px;line-height:24px}
 .rdlg .r3 a .cbuc-base-icon{width:16px;height:16px;font-size:16px;line-height:16px}
+.rdlg .r3 a .cbuc-view-glyph{width:16px;height:16px;font-size:16px;line-height:16px}
 .rdlg .r3 a .rview-ico{display:inline-flex;align-items:center;width:16px;height:16px;text-decoration:none!important}
 .rdlg .r3 a .rview-label{display:inline-block}
 .rdlg .r3 a svg{width:16px;height:16px}
@@ -2055,7 +2060,19 @@ function updateSticky(){
     if(fid) tid=fid; }
   { const h=scroller.querySelector(`.card[data-id="${tid}"] h1, .card[data-id="${tid}"] .khead .kt, .large-folder-context[data-folder-context="${tid}"] h1`) || scroller.querySelector(`.card[data-id="${tid}"] h1`), sb=$('#sbar').getBoundingClientRect(), card=scroller.querySelector(`.card[data-id="${tid}"]`), footer=card?.querySelector('.cfoot');
     const footerPassed=!!footer&&getComputedStyle(footer).display!=='none'&&footer.getBoundingClientRect().bottom<=sb.top+1;
-    $('#sbar').classList.toggle('notitle', (!!h&&h.getBoundingClientRect().bottom>sb.bottom)||footerPassed); }
+    // После футера заголовок не должен оставаться висеть в пустом промежутке
+    // между статьями. Он возвращается только тогда, когда заголовок следующей
+    // статьи пересекает нижнюю границу sticky-шапки.
+    const headingOf=el=>el?.querySelector('[data-article-context], .large-folder-context h1, .khead .kt, h1');
+    let footerGap=false;
+    const cards=[...scroller.querySelectorAll('.card[data-id]')];
+    for(let i=0;i<cards.length;i++){
+      const ft=cards[i].querySelector('.cfoot');
+      if(!ft||getComputedStyle(ft).display==='none'||ft.getBoundingClientRect().bottom>sb.top+1) continue;
+      const nextHeading=headingOf(cards[i+1]);
+      if(!nextHeading||nextHeading.getBoundingClientRect().top>sb.bottom){ footerGap=true; break; }
+    }
+    $('#sbar').classList.toggle('notitle', (!!h&&h.getBoundingClientRect().bottom>sb.bottom)||footerPassed||footerGap); }
   const n=BY[tid]; const t=tid==='root'?rootH1():(n.h1||n.title);
   if($('#sbarTitle').textContent!==t) $('#sbarTitle').textContent=t;
   const path=crumbsOf(tid), key=path.map(p=>p.id).join(',');
@@ -2953,8 +2970,10 @@ function regAddMenu(){
 }
 const CLIP_IC=`<svg width="11" height="21" viewBox="0 0 11 21" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M5.01562 20.0156C3.64062 20.0156 2.45312 19.5312 1.45312 18.5625C0.484375 17.5625 0 16.375 0 15V3H1.03125V15C1.03125 16.125 1.42188 17.0781 2.20312 17.8594C2.98438 18.6406 3.92188 19.0312 5.01562 19.0312C6.10938 19.0312 7.04688 18.6406 7.82812 17.8594C8.60938 17.0781 9 16.125 9 15V3.51562C9 2.82812 8.75 2.25 8.25 1.78125C7.78125 1.28125 7.20312 1.03125 6.51562 1.03125C5.82812 1.03125 5.23438 1.28125 4.73438 1.78125C4.26562 2.25 4.03125 2.82812 4.03125 3.51562V13.0312C4.03125 13.2812 4.125 13.5156 4.3125 13.7344C4.5 13.9219 4.73438 14.0156 5.01562 14.0156C5.29688 14.0156 5.53125 13.9219 5.71875 13.7344C5.90625 13.5156 6 13.2812 6 13.0312V6H7.03125V13.0312C7.03125 13.5625 6.82812 14.0312 6.42188 14.4375C6.04688 14.8125 5.57812 15 5.01562 15C4.45312 15 3.96875 14.8125 3.5625 14.4375C3.1875 14.0312 3 13.5625 3 13.0312V3.51562C3 2.54688 3.34375 1.71875 4.03125 1.03125C4.71875 0.34375 5.54688 0 6.51562 0C7.48438 0 8.3125 0.34375 9 1.03125C9.6875 1.71875 10.0312 2.54688 10.0312 3.51562V15C10.0312 16.375 9.53125 17.5625 8.53125 18.5625C7.5625 19.5312 6.39062 20.0156 5.01562 20.0156Z" fill="#6b5fc7"/></svg>`;
 const DEMO_KB_NAME='Стандарты интерфейса';
-const VIEW_DOC_IC=`<span class="rview-ico" aria-hidden="true"><span class="cbuc-base-icon">&#xE661;</span></span>`;
-const VIEW_FEED_IC=`<span class="rview-ico" aria-hidden="true"><span class="cbuc-base-icon">&#xEB45;</span></span>`;
+// В вызывающем элементе используются те же glyphs, что и в пунктах меню,
+// но в компактном размере 16 px.
+const VIEW_DOC_IC=`<span class="rview-ico" aria-hidden="true"><span class="cbuc-view-glyph">&#xE735;</span></span>`;
+const VIEW_FEED_IC=`<span class="rview-ico" aria-hidden="true"><span class="cbuc-view-glyph">&#xE994;</span></span>`;
 function regCreateDlg({edit=null}={}){
   closeRegPops();
   const st=edit?{logo:edit.logo?true:false,head:!!edit.head,view:edit.view||S.mode,name:edit.title||''}:{logo:false, head:false, view:'feed'};
@@ -2988,7 +3007,12 @@ function regCreateDlg({edit=null}={}){
       el.appendChild(m);
       // Меню раскрывается над строкой «Вид», не меняя положение самой строки.
       const sc=currentScale(), er=el.getBoundingClientRect(), ar=a.getBoundingClientRect(), mr=m.getBoundingClientRect();
-      m.style.left=((ar.left-er.left)/sc-18)+'px'; m.style.top=((ar.top-er.top)/sc-mr.height/sc+8)+'px'; return; }
+      m.style.left=((ar.left-er.left)/sc-18)+'px'; m.style.top=((ar.top-er.top)/sc-mr.height/sc+8)+'px';
+      // Заголовок первого пункта меню должен совпасть по X с текстом вызывающего элемента.
+      const label=a.querySelector('.rview-label')?.getBoundingClientRect();
+      const title=m.querySelector('.rvm-title')?.getBoundingClientRect();
+      if(label&&title) m.style.left=(parseFloat(m.style.left)+(label.left-title.left)/sc)+'px';
+      return; }
     if(c('[data-rok]')) return create(); });
   draw();
   const area=edit?$('#work'):regEl.querySelector('.rbody'), br=area.getBoundingClientRect(), ar=$('#app').getBoundingClientRect(), k=currentScale();
