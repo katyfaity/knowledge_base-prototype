@@ -2059,7 +2059,10 @@ function updateSticky(){
     for(const ch of scroller.children){ const r=ch.getBoundingClientRect(); if(r.top<sbB && r.bottom>sbB){ if(ch.matches('.card')) fid = r.top < sbB-8 ? ch.dataset.id : null; break; } }
     if(fid) tid=fid; }
   { const h=scroller.querySelector(`.card[data-id="${tid}"] h1, .card[data-id="${tid}"] .khead .kt, .large-folder-context[data-folder-context="${tid}"] h1`) || scroller.querySelector(`.card[data-id="${tid}"] h1`), sb=$('#sbar').getBoundingClientRect(), card=scroller.querySelector(`.card[data-id="${tid}"]`), footer=card?.querySelector('.cfoot');
-    const footerPassed=!!footer&&getComputedStyle(footer).display!=='none'&&footer.getBoundingClientRect().bottom<=sb.top+1;
+    // У футера есть нижний внутренний отступ. Для sticky-логики важна
+    // граница самой строки команд, а не конец всего блока .cfoot.
+    const footerRowBottom=ft=>{ if(!ft)return Infinity; const controls=[...ft.children].filter(el=>el.matches('button,.views')); if(!controls.length)return ft.getBoundingClientRect().bottom; return Math.max(...controls.map(el=>el.getBoundingClientRect().bottom)); };
+    const footerPassed=!!footer&&getComputedStyle(footer).display!=='none'&&footerRowBottom(footer)<=sb.top+1;
     // После футера заголовок не должен оставаться висеть в пустом промежутке
     // между статьями. Он возвращается только тогда, когда заголовок следующей
     // статьи пересекает нижнюю границу sticky-шапки.
@@ -2068,11 +2071,11 @@ function updateSticky(){
     const cards=[...scroller.querySelectorAll('.card[data-id]')];
     for(let i=0;i<cards.length;i++){
       const ft=cards[i].querySelector('.cfoot');
-      if(!ft||getComputedStyle(ft).display==='none'||ft.getBoundingClientRect().bottom>sb.top+1) continue;
+      if(!ft||getComputedStyle(ft).display==='none'||footerRowBottom(ft)>sb.top+1) continue;
       const nextHeading=headingOf(cards[i+1]);
       if(!nextHeading||nextHeading.getBoundingClientRect().top>sb.bottom){ footerGap=true; break; }
     }
-    $('#sbar').classList.toggle('notitle', (!!h&&h.getBoundingClientRect().bottom>sb.bottom)||footerPassed||footerGap); }
+    $('#sbar').classList.toggle('notitle', (!!h&&h.getBoundingClientRect().top>sb.bottom)||footerPassed||footerGap); }
   const n=BY[tid]; const t=tid==='root'?rootH1():(n.h1||n.title);
   if($('#sbarTitle').textContent!==t) $('#sbarTitle').textContent=t;
   const path=crumbsOf(tid), key=path.map(p=>p.id).join(',');
