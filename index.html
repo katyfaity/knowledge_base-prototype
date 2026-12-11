@@ -187,7 +187,7 @@ svg{display:block}
 .trow.active:before{content:"";position:absolute;left:0;top:6px;bottom:6px;width:3px;border-radius:2px;background:var(--accent)}
 .trow:not(.root):before{content:"";position:absolute;left:0;top:7px;bottom:8px;width:3px;border-radius:4px;background:var(--accent);opacity:0}
 .trow:not(.root).active:before{opacity:1}
-.toc .trow.active.is-stuck{display:none}
+.toc .trow.active.is-stuck{visibility:hidden}
 .toc-sticky-row{display:none;position:absolute!important;left:4px!important;right:4px!important;top:46px!important;height:31px!important;z-index:8!important;visibility:visible!important;pointer-events:auto}
 .toc-sticky-row.on{display:flex;border-radius:4px;box-shadow:0 4px 8px -2px rgba(0,0,0,.20)}
 .toc-sticky-row.on:after{display:none}
@@ -860,12 +860,20 @@ kbd{font:inherit;background:#fff;border:1px solid var(--border);border-radius:4p
 .rdlg .r3 a{color:#313e78;display:flex;align-items:center;gap:4px;cursor:pointer}
 .rdlg .r3 a svg{width:16px;height:16px}
 .rdlg .r3 a:hover{text-decoration:underline}
-.rvm{position:absolute;z-index:2;background:#fff;border-radius:8px;box-shadow:0 6px 24px rgba(0,0,0,.14),0 0 2px rgba(0,0,0,.06);padding:8px 0;width:124px;box-sizing:border-box}
-.rvm .mi{height:32px;margin:0 8px;padding:0 8px 0 9px;gap:4px;border-radius:8px;font-size:14px;line-height:18px;letter-spacing:0;white-space:nowrap}
-.rvm .mi+.mi{margin-top:5px}
-.rvm .mi .mark{width:6px;height:6px;flex:none;border-radius:50%;background:transparent}
+.rvm{position:absolute;z-index:2;width:272px;height:128px;box-sizing:border-box;background:#fff;border-radius:8px;box-shadow:0 0 23px rgba(0,0,0,.122),0 0 7.5px rgba(0,0,0,.122);padding:12px 8px}
+.rvm-close{position:absolute;right:-14px;top:8px;width:28px;height:28px;border:0;border-radius:50%;background:rgba(205,205,205,.8);display:grid;place-items:center;color:#fff;cursor:pointer}
+.rvm-close:hover{background:rgba(185,185,185,.94)}
+.rvm-close svg{width:12px;height:12px}
+.rvm .mi{position:relative;display:flex;align-items:flex-start;width:256px;height:49px;margin:0;padding:0 8px 0 12px;border-radius:16px;gap:0;cursor:pointer;box-sizing:border-box}
+.rvm .mi+.mi{margin-top:6px}
+.rvm .mi:hover{background:#f4f6fb}
+.rvm .mi .rvm-icon{width:32px;height:32px;padding:4px 8px 0 0;display:grid;place-items:start center;flex:none;box-sizing:border-box;color:#656c87}
+.rvm .mi .rvm-icon svg{width:24px;height:24px}
+.rvm .mi .rvm-copy{display:flex;flex:1;flex-direction:column;gap:2px;min-width:0;padding:7px 0 6px;box-sizing:border-box}
+.rvm .mi .rvm-title{font-size:16px;line-height:19px;color:#000;white-space:nowrap;letter-spacing:-.2256px;overflow:hidden;text-overflow:ellipsis}
+.rvm .mi .rvm-desc{font-size:12px;line-height:14px;color:#999;white-space:nowrap;letter-spacing:-.1692px}
+.rvm .mi .mark{width:12px;height:12px;flex:none;margin:10px 0 0 10px;border-radius:50%;background:transparent}
 .rvm .mi .mark.active{background:#CC3D00}
-.rvm .mi .lb{overflow:visible;text-overflow:clip}
 .rvm{left:0;top:0}
 .rdlg .rnw{position:relative;display:block;width:100%}
 .rdlg .rnw .clk{left:70px}
@@ -2959,8 +2967,8 @@ function regCreateDlg({edit=null}={}){
     <div class="r3">Вид<a data-rvm="1">${v==='feed'?VIEW_FEED_IC:VIEW_DOC_IC}${v==='feed'?'Лента':'Страница'}</a></div>`;
     const inp=el.querySelector('#rName'); inp.oninput=()=>{ if(!edit) inp.value = inp.value ? DEMO_KB_NAME : ''; const was=!!st.name; st.name=inp.value; if(was!==!!st.name){ draw(); const i2=el.querySelector('#rName'); i2.focus(); i2.setSelectionRange(99,99); return; } el.querySelector('.nm').classList.remove('err'); }; inp.onkeydown=e=>{ if(e.key==='Enter') create(); if(e.key==='Escape') closeRegPops(); }; };
   const create=()=>{ const n=(st.name||'').trim(); if(!n){ el.querySelector('.nm').classList.add('err'); el.querySelector('#rName').focus(); return; }
-    if(edit){ Object.assign(edit,{title:n,logo:st.logo===true,head:st.head,view:st.view}); REG.nkb=edit; closeRegPops(); toast(`Настройки базы знаний «${n}» сохранены`); return; }
-    const lg=st.logo===true; const list=(REG.kbs[REG.sel]=REG.kbs[REG.sel]||[]); const kb={title:n, logo:lg, head:st.head}, ix=list.findIndex(x=>x.title===n); if(ix<0) list.push(kb); else list[ix]=kb; REG.empty=false; REG.nkb=kb; if(st.view!==S.mode){ S.mode=st.view; syncUI(); } setDScreen('nkb'); toast(`База знаний "${n}" создана`); };
+    if(edit){ Object.assign(edit,{title:n,logo:st.logo===true,head:st.head,view:st.view}); REG.nkb=edit; closeRegPops(); setMode(st.view); toast(`Настройки базы знаний «${n}» сохранены`); return; }
+    const lg=st.logo===true; const list=(REG.kbs[REG.sel]=REG.kbs[REG.sel]||[]); const kb={title:n, logo:lg, head:st.head, view:st.view}, ix=list.findIndex(x=>x.title===n); if(ix<0) list.push(kb); else list[ix]=kb; REG.empty=false; REG.nkb=kb; if(st.view!==S.mode) setMode(st.view); setDScreen('nkb'); toast(`База знаний "${n}" создана`); };
   el.addEventListener('click',e=>{ e.stopPropagation(); const c=s=>e.target.closest(s);
     if(c('[data-rx]')) return closeRegPops();
     if(c('[data-rvx]')) return el.querySelector('.rvm')?.remove();
@@ -2974,11 +2982,11 @@ function regCreateDlg({edit=null}={}){
     if(c('[data-rv]')){ st.view=c('[data-rv]').dataset.rv; return draw(); }
     if(c('[data-rvm]')){ const a=c('[data-rvm]'); if(el.querySelector('.rvm')) return el.querySelector('.rvm').remove();
       const m=document.createElement('div'); m.className='rvm';
-      m.innerHTML=[['feed','Лента'],['doc','Документ']].map(([k,l])=>`<div class="mi" data-rv="${k}"><span class="mark${st.view===k?' active':''}"></span><span class="lb">${l}</span></div>`).join('');
+      m.innerHTML=[['feed','Лента','Бесконечный скролл статей',MODE_FEED],['doc','Страница','Чтение текущей статьи',MODE_DOC]].map(([k,l,d,ic])=>`<div class="mi" data-rv="${k}"><span class="rvm-icon">${ic}</span><span class="rvm-copy"><span class="rvm-title">${l}</span><span class="rvm-desc">${d}</span></span><span class="mark${st.view===k?' active':''}"></span></div>`).join('')+`<button class="rvm-close" data-rvx="1" aria-label="Закрыть"><svg viewBox="0 0 16 16" fill="none"><path d="M2 2l12 12M14 2L2 14" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg></button>`;
       el.appendChild(m);
-      // меню наезжает на вызывающий элемент: иконка текущего пункта встает ровно поверх иконки "Вид"
-      const sc=currentScale(), er=el.getBoundingClientRect(), ti=a.querySelector('svg').getBoundingClientRect(), mi=m.querySelector(`[data-rv="${st.view}"] .mark`).getBoundingClientRect(), mr=m.getBoundingClientRect();
-      m.style.left=((ti.left+ti.width/2-er.left)-(mi.left+mi.width/2-mr.left))/sc+'px'; m.style.top=((ti.top+ti.height/2-er.top)-(mi.top+mi.height/2-mr.top))/sc+'px'; return; }
+      // Меню раскрывается над строкой «Вид», не меняя положение самой строки.
+      const sc=currentScale(), er=el.getBoundingClientRect(), ar=a.getBoundingClientRect(), mr=m.getBoundingClientRect();
+      m.style.left=((ar.left-er.left)/sc-18)+'px'; m.style.top=((ar.top-er.top)/sc-mr.height/sc+8)+'px'; return; }
     if(c('[data-rok]')) return create(); });
   draw();
   const area=edit?$('#work'):regEl.querySelector('.rbody'), br=area.getBoundingClientRect(), ar=$('#app').getBoundingClientRect(), k=currentScale();
