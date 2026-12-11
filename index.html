@@ -25,14 +25,6 @@ svg{display:block}
 
 #stage{position:absolute;left:0;top:0;width:1600px;height:900px}
 #app{position:relative;display:flex;background:var(--bg-app);overflow:hidden}
-#kbStyleOverlay{display:none;position:absolute;inset:0;z-index:180;justify-content:flex-end;background:rgba(20,25,35,.18)}
-#kbStyleOverlay.open{display:flex}
-#kbStyleDrawer{width:420px;max-width:100%;height:100%;display:flex;flex-direction:column;background:#f8f8f8;box-shadow:-8px 0 24px rgba(0,0,0,.14)}
-.kb-style-head{height:56px;flex:none;display:flex;align-items:center;justify-content:space-between;padding:0 20px;background:#fff;border-bottom:1px solid #e8e9ed}
-.kb-style-title{font-size:20px;font-weight:600;line-height:24px}
-.kb-style-close{width:32px;height:32px;display:grid;place-items:center;border-radius:50%;font-size:24px;line-height:1;color:#656c87}
-.kb-style-close:hover{background:#f1f2f6;color:#313e78}
-.kb-style-body{flex:1;background:#fff}
 #panel{position:absolute;left:1620px;top:0;height:900px;width:300px;background:#fff;border-radius:8px;overflow:hidden;font-size:14px;display:flex;flex-direction:column;gap:8px;letter-spacing:-.014em}
 .pmain{flex:1;min-height:0;overflow:auto;display:flex;flex-direction:column;gap:4px}
 .sw{position:sticky;top:0;z-index:12;background:#fff;padding:8px 6px;display:flex;flex-direction:column;gap:6px}
@@ -66,11 +58,12 @@ svg{display:block}
 .rad.on:before{border-color:#f6733c;background:radial-gradient(circle,#f6733c 0 3.2px,#fff 3.7px)}
 .rad.ro{color:#ccc;cursor:default}
 .rad.ro:before{border-color:#e6e6e6;background:#f5f5f5}
-.rad-separator{height:1px;margin:4px 0 6px;background:#e6e7eb}
 .folder-display-option-row{display:flex;align-items:center;gap:12px}
 .folder-color-toggle{display:none}
-#folderDisplayOptions.large-selected .folder-color-toggle{display:flex}
+#folderDisplayOptions.large-selected #largeFolderColorToggle,
+#folderDisplayOptions.now-selected #nowFolderColorToggle{display:flex}
 .content.folder-large-color .large-folder-context>h1{color:#313E78}
+.content.folder-now-color .card.is-folder h1{color:#313E78}
 .tile-style-group{margin:0 0 4px}
 .tile-style-label{padding:0 4px 2px;color:#8991a9;font-size:12px;line-height:18px}
 .tile-style-options{margin-left:10px;padding-left:4px;border-left:1px solid #e6e7eb}
@@ -145,13 +138,13 @@ svg{display:block}
 .ci .bdg{position:absolute;left:0;top:-16px;height:15px;min-width:16px;padding:0 4px 0 3px;border-radius:0 8px 8px 0;background:#f6733c;color:#fff;font-size:12px;line-height:15px;text-align:center}
 
 /* ===== рабочая область ===== */
-.work{flex:1;min-width:0;display:flex;background:var(--bg-app);position:relative}
+.work{flex:1;min-width:0;display:flex;gap:6px;padding-left:4px;background:var(--bg-app);position:relative}
 .ccol{flex:1;min-width:0;display:flex;flex-direction:column}
-.tocwrap{width:280px;flex:none;display:flex;flex-direction:column;background:var(--bg-app);position:relative;z-index:20}
-.tochead{height:46px;flex:none;display:flex;gap:12px;align-items:center;padding-left:12px}
+.tocwrap{width:300px;min-width:0;flex:none;display:flex;flex-direction:column;background:var(--bg-app);position:relative;z-index:20;overflow:visible}
+.tochead{height:78px;flex:none;display:flex;gap:12px;align-items:flex-start;padding:10px 0 0 12px}
 .tocwrap .toc{flex:1;min-height:0;width:auto}
-.tocmask{position:absolute;left:0;right:0;top:46px;height:35px;background:var(--bg-app);z-index:6;display:none;pointer-events:none}
-.tocmask:after{display:none}
+.tocmask{position:absolute;left:4px;right:4px;top:78px;height:9px;background:transparent;z-index:6;display:none;pointer-events:none}
+.tocmask:after{content:"";position:absolute;left:0;right:0;top:0;height:8px;background:linear-gradient(to bottom,rgba(0,0,0,.16),rgba(0,0,0,0))}
 .tocmask.on{display:block}
 .tocbottommask{position:absolute;left:0;right:0;bottom:0;height:8px;background:linear-gradient(to bottom,rgba(0,0,0,0),rgba(0,0,0,.15));z-index:6;display:none;pointer-events:none}
 .tocbottommask.on{display:block}
@@ -172,23 +165,37 @@ svg{display:block}
 .wbody{flex:1;display:flex;min-height:0}
 
 /* ===== Оглавление ===== */
-.toc{flex:none;width:280px;overflow:auto;padding:0 6px 16px;transition:width .2s;position:relative}
-#tocTree{padding-top:37px}
+.toc{flex:none;width:300px;max-width:100%;min-width:0;overflow-x:hidden;overflow-y:auto;padding:0 4px 16px;transition:width .2s;position:relative;scroll-behavior:smooth}
+#tocTree{min-width:0;max-width:100%;overflow-x:hidden}
+#tocTree{padding-top:5px}
 #tocTree .tnode,#tocTree .tkids{display:contents}
 #tocTree .tkids.hidden{display:none}
-.trow{display:flex;align-items:center;height:31px;border-radius:6px;font-size:15px;cursor:pointer;position:relative;white-space:nowrap;padding-right:30px}
+#tocTree .trow{margin-bottom:2px}
+.trow{display:flex;align-items:center;height:31px;max-width:100%;min-width:0;border-radius:4px;font-size:15px;cursor:pointer;position:relative;white-space:nowrap;padding-right:30px}
 .trow:hover{background:var(--sel)}
 .trow .tw{position:absolute;width:18px;height:18px;display:grid;place-items:center;color:var(--label)}
 .trow .tw.closed{transform:rotate(-90deg)}
-.trow .tt{overflow:hidden;text-overflow:ellipsis}
+.trow .tt{min-width:0;max-width:100%;overflow:hidden;text-overflow:ellipsis}
+.trow:not(.root){border-radius:4px;padding-right:8px}
+.trow:not(.root) .tw{width:12px;height:12px;top:9px}
+.trow:not(.root) .tt{flex:1;letter-spacing:-.2115px}
 .trow.root{font-weight:600}
 .trow.root img{position:absolute;left:11px;width:16px;height:16px;border-radius:2px}
-.trow.active{position:sticky;top:0;z-index:7;border-radius:0 0 6px 6px;background:var(--sel)}
-.toc.has-scroll-offset .trow.active{box-shadow:0 4px 7px rgba(0,0,0,.13)}
+.trow.active{position:sticky;top:0;z-index:7;border-radius:4px;background:var(--sel);isolation:isolate}
+.trow.active:after{display:none}
+.trow.active.is-stuck:after{box-shadow:none}
 .trow.active:before{content:"";position:absolute;left:0;top:6px;bottom:6px;width:3px;border-radius:2px;background:var(--accent)}
+.trow:not(.root):before{content:"";position:absolute;left:0;top:7px;bottom:8px;width:3px;border-radius:4px;background:var(--accent);opacity:0}
+.trow:not(.root).active:before{opacity:1}
+.toc .trow.active.is-stuck{display:none}
+.toc-sticky-row{display:none;position:absolute!important;left:4px!important;right:4px!important;top:46px!important;height:31px!important;z-index:8!important;visibility:visible!important;pointer-events:auto}
+.toc-sticky-row.on{display:flex;border-radius:4px;box-shadow:0 4px 8px -2px rgba(0,0,0,.20)}
+.toc-sticky-row.on:after{display:none}
+.toc-sticky-row.on + .tocmask.on:after{display:none}
+.toc-sticky-row .tact{display:none!important}
 .trow.dim .tt{color:var(--label)}
 
-.trow .tact{position:absolute;right:0;top:3.5px;height:24px;display:none;align-items:center;gap:20px;padding:0 10px 0 12px;background:#ebf4ff;border-radius:0 6px 6px 0;color:#8991a9}
+.trow .tact{position:absolute;right:0;top:3.5px;height:24px;display:none;align-items:center;gap:12px;padding:0 8px 0 6px;background:#ebf4ff;border-radius:0 4px 4px 0;color:#8991a9}
 .trow:hover .tact{display:flex}
 .trow.mkm-anchor .tact{display:flex}
 .trow.root .tact{display:flex;background:transparent}
@@ -199,6 +206,7 @@ svg{display:block}
 .tact span{display:grid;place-items:center;height:24px;cursor:pointer}
 .tact span[title="Действия"]{width:16px;height:16px;box-sizing:border-box;padding-right:8px;margin-right:-8px;justify-items:end;flex:none}
 .tact span[title="Действия"]{position:relative;overflow:visible}
+.trow .tact span[title="Действия"] .clk{left:auto;right:0}
 .trow .tree-hdot{position:absolute;top:15.5px;transform:translateY(-50%);z-index:4}
 .tact span:hover{color:#313e78}
 
@@ -208,7 +216,7 @@ svg{display:block}
 /* свернутое оглавление */
 .tmini{display:none;position:relative;width:55px;flex:none}
 .tmini .tlines{position:absolute;left:0;top:104px;width:55px;height:104px}
-.toc-collapsed .tocwrap{position:absolute;left:0;top:0;bottom:0;width:380px;opacity:0;pointer-events:none;transition:opacity .25s ease;box-shadow:6px 0 18px rgba(0,0,0,.10)}
+.toc-collapsed .tocwrap{position:absolute;left:4px;top:0;bottom:0;width:380px;opacity:0;pointer-events:none;transition:opacity .25s ease;box-shadow:6px 0 18px rgba(0,0,0,.10)}
 .toc-collapsed.tocov .tocwrap{opacity:1;pointer-events:auto}
 .tmini .ln{position:absolute;left:16.5px;width:22px;height:12px}
 .tmini .ln:before{content:"";position:absolute;left:0;right:0;top:5px;height:2px;background:#ccc;border-radius:1px}
@@ -223,7 +231,7 @@ svg{display:block}
 
 /* ===== контент ===== */
 .content{flex:1;min-width:0;min-height:0;position:relative;display:flex;flex-direction:column}
-#scroll{flex:1;overflow:auto;padding:0 8px 80px 4px}
+#scroll{flex:1;overflow:auto;margin-left:-8px;padding:0 8px 80px 8px}
 .content.feed-start-indent #scroll>.card[data-id="root"]{margin-top:32px}
 .content.docmode #scroll{display:flex;flex-direction:column;padding-bottom:6px}
 .content.docmode .card{flex:1 0 auto;margin-bottom:0}
@@ -234,8 +242,8 @@ svg{display:block}
 .large-folder-context{box-sizing:border-box;width:calc(100% + 2 * var(--pad));max-width:none!important;margin:0 calc(-1 * var(--pad)) 24px;padding:0 var(--pad) 24px}
 .content.folder-large-only .large-folder-context{margin-bottom:12px;padding-bottom:12px}
 .large-folder-context .crumbs-top{height:20px;max-width:none;margin-bottom:4px;padding-right:112px}
-.card .large-folder-context h1{max-width:none;margin:0;font-size:40px;line-height:1.1}
-.large-article-content{max-width:none!important}
+.card .large-folder-context h1{max-width:none;margin:0;font-size:36px;line-height:1.1}
+.large-article-content{max-width:820px!important}
 .large-article-content>h1{max-width:none}
 .folder-options-caption{padding:3px 4px 2px;font-size:11px;line-height:14px;color:#656c87;text-transform:uppercase;letter-spacing:.02em}
 .pg.fold>.folder-options-caption{display:none}
@@ -245,7 +253,7 @@ svg{display:block}
 .card.big-folder.has-folder-crumbs .cbody{padding-bottom:26px}
 .card.big-folder.has-folder-crumbs .cbody .crumbs-top{margin-left:0;padding-left:0}
 .card.big-folder.no-folder-crumbs .cbody{height:auto;min-height:90px;box-sizing:border-box;display:flex;align-items:center;padding-top:23px;padding-bottom:23px}
-.card.big-folder .cbody h1{margin:0;font-size:40px;line-height:1.1}
+.card.big-folder .cbody h1{margin:0;font-size:36px;line-height:1.1}
 .card.big-folder .cbody .crumbs-top{height:32px;margin:0 0 8px;padding-left:0}
 
 
@@ -262,11 +270,12 @@ svg{display:block}
 #app{--kpad:24px}
 .cbody,.cfoot{--pad:var(--kpad)}
 .cbody{padding:14px var(--pad) 8px}
-.cbody>*{max-width:820px}
+.cbody>*{max-width:min(820px,calc(100% - 52px))}
+.cbody>.doc-page-layout,.cbody>.large-article-content:has(>.doc-page-layout){max-width:none}
 .cbody>.doc-page-layout,.cbody>.large-article-content>.doc-page-layout{width:calc(100% + var(--pad));margin-right:calc(-1 * var(--pad));max-width:none;display:grid;grid-template-columns:minmax(0,1fr) 52px;column-gap:24px;position:relative;align-items:start}
-.doc-article-content{min-width:0;max-width:none}
+.doc-article-content{min-width:0;max-width:820px}
 .doc-page-layout.is-pinned{width:calc(100% + var(--pad));grid-template-columns:minmax(0,1fr) 280px;column-gap:24px}
-.doc-page-layout.is-pinned .doc-article-content{max-width:none}
+.doc-page-layout.is-pinned .doc-article-content{max-width:820px}
 .doc-outline{position:sticky;top:90px;grid-column:2;align-self:start;width:52px;height:auto;z-index:7;color:#8991a9;font-size:12px;line-height:16px}
 .doc-outline-rail{position:relative;top:0;right:auto;width:52px;box-sizing:border-box;display:flex;flex-direction:column;align-items:flex-start;gap:12px;padding:59px 16px 0}
 .doc-outline-line{height:2px;min-height:2px;padding:0;border-radius:1px;background:#ccc;cursor:pointer;margin-left:8px}
@@ -304,7 +313,7 @@ svg{display:block}
 .doc-outline-link.is-current{display:none}
 .doc-outline-list.is-collapsed .level-2{display:none}
 .doc-outline-link.is-hidden{display:none}
-@container (max-width:499px){.doc-page-layout,.doc-page-layout.is-pinned{width:100%;grid-template-columns:minmax(0,1fr);column-gap:0}.doc-outline{display:none}}
+@container (max-width:819px){.card[data-id="root"] .idx{grid-template-columns:repeat(2,minmax(0,1fr))}}
 .crumbs-top{position:relative;font-size:12px;color:var(--label);display:flex;align-items:center;margin:0 0 12px;height:32px;padding-right:112px;white-space:nowrap;overflow:visible;z-index:6}
 .cr-component{position:relative;min-width:0;white-space:nowrap}
 .cr-track{width:100%;min-width:0;display:flex;align-items:center;gap:2px;overflow:hidden;white-space:nowrap}
@@ -336,10 +345,13 @@ svg{display:block}
 .card a.l{color:var(--link);text-decoration:none;cursor:pointer}
 .card a.l:hover{text-decoration:underline}
 .idx{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:28px 24px;margin:24px 0 8px}
+.idx-group{min-width:0}
 .idx h4{margin:0 0 10px;font-size:16px;font-weight:600;color:var(--link-strong);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;cursor:pointer}
-.idx a{display:block;color:#313e78;font-size:16px;line-height:33px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;cursor:pointer}
+ .idx a{display:block;color:#313e78;font-size:16px;line-height:33px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;text-decoration:none;cursor:pointer}
 .idx a:hover,.idx h4:hover{text-decoration:underline}
 .idx .more{font-size:14px;color:var(--label);line-height:30px}
+.idx .idx-extra{display:none}
+.idx-group.expanded .idx-extra{display:block}
 .nested{display:flex;flex-direction:column;margin:8px 0 20px}
 .nested a{display:block;color:#313e78;font-size:16px;line-height:33px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;cursor:pointer;align-self:flex-start;max-width:100%}
 .nested a:hover{text-decoration:underline}
@@ -366,7 +378,7 @@ table.vt{border-collapse:collapse;width:100%;font-size:14px;margin:8px 0 20px}
 .docpager button[disabled]{visibility:hidden}
 .feed-end{color:var(--label);text-align:center;font-size:13px;padding:16px}
 
-.sbar{position:absolute;left:4px;right:8px;top:-2px;height:34px;padding-top:2px!important;z-index:8;background:var(--bg-app);display:none;align-items:center;padding:0;gap:12px;container-type:inline-size}
+.sbar{position:absolute;left:0;right:8px;top:-2px;height:34px;padding-top:2px!important;z-index:8;background:var(--bg-app);display:none;align-items:center;padding:0;gap:12px;container-type:inline-size}
 .sbar>.st{--pad:var(--kpad);margin-left:var(--pad);max-width:820px}
 .sbar>.sb{margin-right:0}
 .sbar.on{display:flex}
@@ -376,15 +388,17 @@ table.vt{border-collapse:collapse;width:100%;font-size:14px;margin:8px 0 20px}
 .card:not([data-id="root"]) .copts{top:10px;right:6px}
 /* Для стартовой статьи действия находятся в своей области шапки и контента. */
 .card[data-id="root"]>.copts{display:none!important}
-.card[data-id="root"] .root-body-zone{position:relative;max-width:none;padding-top:0}
-.card[data-id="root"] .root-body-zone>p:first-of-type{padding-right:116px}
+.card[data-id="root"] .root-body-zone{position:relative;max-width:none;padding-top:0;container-type:inline-size}
+.card[data-id="root"] .root-body-zone>*:not(.root-body-actions):not(.root-article-title){width:min(820px,calc(100% - 52px));max-width:820px}
+.card[data-id="root"] .root-body-zone>p:first-of-type{width:min(820px,100%);max-width:820px;padding-right:0}
+.card[data-id="root"] .root-body-zone>.idx{width:min(820px,calc(100% - 52px));max-width:820px}
 .card[data-id="root"] .khead{padding-top:56px;padding-bottom:24px;margin-bottom:16px}
 .card[data-id="root"] .root-article-title{display:none}
 .card.is-start-cover{box-shadow:0 0 8px rgba(0,0,0,.1)}
 .card.is-start-cover .cbody{padding-bottom:0}
 .card.is-start-cover .khead{margin-bottom:0;border-radius:12px}
 .card.is-start-cover .cfoot{display:none}
-.card[data-id="root"] .root-body-actions{top:-6px;right:calc(6px - var(--pad));opacity:0}
+.card[data-id="root"] .root-body-actions{position:relative;float:right;top:0;right:auto;margin:0 calc(6px - var(--pad)) 0 12px;opacity:0}
 .card[data-id="root"]:hover .root-body-actions{opacity:0}
 .card[data-id="root"] .root-body-zone:hover .root-body-actions{opacity:1}
 .root-head-settings{position:absolute;top:6px;right:12px;width:24px;height:24px;display:grid;place-items:center;color:#656c87;opacity:0;transition:opacity .12s,color .1s;z-index:3}
@@ -399,8 +413,8 @@ table.vt{border-collapse:collapse;width:100%;font-size:14px;margin:8px 0 20px}
 .content.hfix.attop .card:first-child .copts{display:none}
 .sbar.attop .st{visibility:hidden}
 .sbar:before{content:"";position:absolute;left:-4px;right:-8px;top:0;bottom:0;background:var(--bg-app);z-index:-1}
-.sbar:after{content:"";position:absolute;left:0;right:0;top:100%;height:8px;background:linear-gradient(to bottom,rgba(0,0,0,.15),rgba(0,0,0,0));pointer-events:none}
-.bshadow{position:absolute;left:4px;right:8px;bottom:0;height:8px;background:linear-gradient(to bottom,rgba(0,0,0,0),rgba(0,0,0,.15));pointer-events:none;z-index:7;display:none}
+.sbar:after{content:"";position:absolute;left:0;right:0;top:calc(100% - 1px);height:9px;background:linear-gradient(to bottom,rgba(0,0,0,.15),rgba(0,0,0,0));pointer-events:none}
+.bshadow{position:absolute;left:0;right:0;bottom:-1px;height:9px;background:linear-gradient(to bottom,rgba(0,0,0,0),rgba(0,0,0,.15));pointer-events:none;z-index:7;display:none}
 .bshadow.on{display:block}
 .sbar .st{min-width:0;display:flex;flex-direction:column;justify-content:center}
 .work.hnone .sbar .stt{transform:translateY(-4px)}
@@ -508,50 +522,8 @@ kbd{font:inherit;background:#fff;border:1px solid var(--border);border-radius:4p
 
 /* ===== Папки в ленте ===== */
 #scroll{--fpad:24px}
-.frow{position:relative;cursor:pointer}
-.frow .ftx{display:flex;align-items:center;gap:4px;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.fopts{position:absolute;right:8px;top:50%;transform:translateY(-50%);display:none;gap:6px;align-items:center}
-.fopts button{width:28px;height:28px;display:grid;place-items:center;border-radius:50%}
-.fopts button:hover{background:rgba(0,0,0,.05)}
-.frow:hover>.fopts{display:flex}
-.fopts button,.fbig>.fopts button{color:#656c87;background:none;transition:color .1s}
-.fopts button:hover,.fbig>.fopts button:hover{color:#1e5391;background:none}
 .corner{display:inline-block;width:7px;height:8px;border-left:1px solid #8991a9;border-bottom:1px solid #8991a9;margin:-4px 7px 0 0;flex:none}
 #app.fresh #pager{display:none}
-/* папки-ярлыки стопкой (внахлест по вертикали) */
-.flabels{display:flex;flex-direction:column;margin:6px 0 -10px;position:relative;z-index:1}
-.flabels + .card{z-index:2}
-.flabels + .card .crumbs-top{display:none}
-.flabels + .card .cbody{padding-top:28px}
-.flab{display:flex;align-items:center;gap:4px;height:60px;padding:0 120px 0 var(--fpad);margin-bottom:-10px;border-radius:12px 12px 0 0;font-size:16px;color:#656c87;background:#fff;box-shadow:0 0 8px rgba(0,0,0,.06)}
-.flab:last-child{margin-bottom:0;height:60px}
-.flab .ftx{display:block;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;transform:translateY(-5px)}
-.flab:hover{color:#313e78}
-.flab>.fopts{right:16px;top:50%}
-.flab>.fopts{top:18px}
-.flab>.fopts button{width:28px;height:28px}
-
-/* Экспериментальные способы показать иерархию папок */
-.folder-design-branch{position:relative;min-width:0}
-.folder-design-heading{cursor:pointer}
-.folder-design-heading h2{margin:0;font-size:26px;font-weight:600;line-height:1.2;letter-spacing:-.02em}
-.folder-design-heading .crumbs-top{margin:0 0 6px}
-.folder-design-branch>.card{margin-bottom:8px}
-.folder-design-intro{padding:0 20px 12px}
-.folder-display-marker .folder-design-branch{margin:0 0 10px 8px;padding-left:22px}
-.folder-display-marker .folder-design-branch:before{content:"";position:absolute;left:4px;top:8px;bottom:0;width:2px;border-radius:2px;background:#aeb8db}
-.folder-display-marker .folder-design-heading{padding:8px 12px 12px 0}
-.folder-display-marker .folder-design-branch .folder-design-branch{margin-left:16px}
-.folder-display-soft .folder-design-branch{margin:0 0 10px;padding:12px;border-radius:14px;background:#f0f5ff}
-.folder-display-soft .folder-design-heading{padding:6px 10px 12px}
-.folder-display-soft .folder-design-branch .folder-design-branch{margin:10px 0 0 18px;background:#f8faff}
-.folder-display-soft .folder-design-intro{padding:0 10px 12px}
-.folder-display-divider .folder-design-branch{margin:0 0 8px}
-.folder-display-divider .folder-design-heading{padding:12px 12px 10px}
-.folder-display-divider .folder-design-heading h2{display:flex;align-items:center;gap:14px}
-.folder-display-divider .folder-design-heading h2:after{content:"";height:1px;flex:1;background:#e2e4e9}
-.folder-display-divider .folder-design-branch .folder-design-branch{margin-left:24px}
-.folder-display-divider .folder-design-intro{padding:0 12px 12px}
 
 /* ===== Телефон ===== */
 #phones{display:none;position:absolute;left:0;top:0;width:770px;height:900px}
@@ -705,9 +677,13 @@ kbd{font:inherit;background:#fff;border:1px solid var(--border);border-radius:4p
 .ke-head.plain{background:none;padding-bottom:0;margin-bottom:20px}
 .ke-head img{width:72px;height:72px;border-radius:8px}
 .ke-head .kt{position:relative;align-self:flex-start;cursor:text;font-size:40px;font-weight:600;line-height:48px;letter-spacing:-.5076px}
-.ke-col{width:820px;margin-left:335px;padding:0 0 80px 64px}
-.ke-col p{font-size:16px;line-height:1.2;margin:0 0 22px;color:#000}
+.ke-col{width:884px;margin-left:335px;padding:64px 0 80px 64px}
+.ke-col p{font-size:16px;line-height:24px;margin:0 0 12px;color:#000}
 .ke-w{position:relative;margin:56px 0 26px;cursor:pointer;border-radius:2px}
+.ke-w.ke-body-match{margin:0}
+.ke-w.ke-article{cursor:default}
+.ke-w.ke-article:hover,.ke-w.ke-article.sel{outline:none}
+.ke-w.ke-article .rh,.ke-w.ke-article .wtb{display:none!important}
 .ke-w:hover{outline:1px solid rgba(123,98,248,.35)}
 .ke-w.sel{outline:2px solid rgba(123,98,248,.75)}
 .ke-w .rh{display:none;position:absolute;width:10px;height:10px;border-radius:50%;background:#fff;border:2px solid rgba(123,98,248,.75);box-sizing:border-box}
@@ -897,12 +873,13 @@ kbd{font:inherit;background:#fff;border:1px solid var(--border);border-radius:4p
 .rdlg .lph .clk,.rdlg .ok .clk{left:calc(50% - 12px)}
 .ke-fill{position:relative;height:24px;margin:-6px 0 0;cursor:text}
 .ke-fill+.ke-w{margin-top:28px}
+.ke-col p+.ke-w.ke-body-match{margin-top:0}
 .ke-fill .kcar{position:absolute;left:1px;top:2px;width:1.5px;height:20px;background:#000;animation:kcar 1s steps(1) infinite}
 @keyframes kcar{50%{opacity:0}}
 .ke-grid.plain{gap:0 24px}.ke-grid.plain .ke-tile{background:none;border-radius:0;padding:0}
 .ke-sel{position:absolute;left:303px;width:24px;height:24px;border-radius:4px;z-index:7;display:none;cursor:pointer}
 #kbEd.wsel .ke-sel{display:block}
-.ke-w .idx{margin:0}.ke-w .idx a:hover,.ke-w .idx h4:hover{text-decoration:none}
+.ke-w .idx{margin:24px 0 8px}
 .ke-col p+.ke-w{margin-top:8px}
 .ke-nest{position:absolute;left:135px;width:24px;height:14px;border-radius:7px;background:#f47843;z-index:7;display:none;pointer-events:none}
 .ke-nest:after{content:"";position:absolute;right:2px;top:2px;width:10px;height:10px;border-radius:50%;background:#fff}
@@ -928,27 +905,6 @@ kbd{font:inherit;background:#fff;border:1px solid var(--border);border-radius:4p
 .khead.plain{background:none;padding-bottom:0;margin-bottom:20px}
 .khead img{width:72px;height:72px;border-radius:8px}
 .khead .kt{font-size:40px;font-weight:600;line-height:48px;height:48px;letter-spacing:-.5076px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-/* Режим «Графика»: общая синяя градиентная тема для стартовой шапки и папок. */
-.content.folder-graphics .card[data-id="root"] .khead,
-.content.folder-graphics .card.is-folder{
-  background-image:linear-gradient(180deg,transparent 0 67%,rgba(255,255,255,.18) 67% 100%),radial-gradient(ellipse 75% 125% at 78% 92%,#91aaff 0%,rgba(104,145,255,.78) 38%,transparent 73%),radial-gradient(ellipse 78% 110% at 64% 8%,#0875f5 0%,rgba(18,96,220,.88) 45%,transparent 78%),linear-gradient(112deg,#244b70 0%,#15549e 48%,#1767d7 100%);
-  color:#fff;
-}
-.content.folder-graphics .card.is-folder{
-  background-image:linear-gradient(180deg,transparent 0 67%,rgba(255,255,255,.42) 67% 100%),radial-gradient(ellipse 75% 125% at 78% 92%,#d4e2ff 0%,rgba(212,226,255,.8) 38%,transparent 73%),radial-gradient(ellipse 78% 110% at 64% 8%,#cfe0ff 0%,rgba(207,224,255,.86) 45%,transparent 78%),linear-gradient(112deg,#f6f9ff 0%,#e8f0ff 48%,#dce8ff 100%);
-}
-.content.folder-graphics .card[data-id="root"] .khead .kt{color:#fff}
-.content.folder-graphics .card.is-folder{color:#000}
-.content.folder-graphics .card.is-folder h1{color:#000}
-.content.folder-graphics .card.is-folder .crumbs-top,
-.content.folder-graphics .card.is-folder .crumbs-top a,
-.content.folder-graphics .card.is-folder .crumbs-top .cr-item{color:var(--label)}
-.content.folder-graphics .card.is-folder .copts button{color:#333}
-.content.folder-graphics .card[data-id="root"] .root-head-settings{color:rgba(255,255,255,.9)}
-.content.folder-graphics .card.is-folder .copts button:hover{color:#000}
-.content.folder-graphics .card[data-id="root"] .root-head-settings:hover{color:#fff}
-.content.folder-graphics .card.is-folder .copts button:hover{background:rgba(49,62,120,.08)}
-
 .ncard h1{font-size:36px;font-weight:600;margin:0 0 28px;letter-spacing:-.02em}
 .ncard h3{font-size:20px;font-weight:600;margin:0 0 12px}
 .ncard .ph3{font-size:16px;line-height:33px;color:#b5b9c6}
@@ -1181,6 +1137,7 @@ kbd{font:inherit;background:#fff;border:1px solid var(--border);border-radius:4p
 <path d="M12.9844 5.25L9.32812 1.45312C9.20312 1.29688 9.14062 1.14062 9.14062 0.984375C9.17188 0.796875 9.26562 0.625 9.42188 0.46875C9.73438 0.15625 10.0625 0.140625 10.4062 0.421875L15.2812 5.48438C15.625 5.82812 15.625 6.17188 15.2812 6.51562L10.4531 11.5312C10.2969 11.6875 10.125 11.7656 9.9375 11.7656C9.75 11.7656 9.57812 11.6875 9.42188 11.5312C9.26562 11.375 9.17188 11.2031 9.14062 11.0156C9.14062 10.8281 9.21875 10.6562 9.375 10.5L12.9844 6.75H0.75C0.25 6.75 0 6.5 0 6C0 5.5 0.25 5.25 0.75 5.25H12.9844Z" fill="currentColor"/>
 </svg></button></span>
     </div>
+    <div class="toc-sticky-row" id="tocStickyRow" aria-label="Текущий раздел"></div>
     <div class="tocmask" id="tocmask"></div>
     <aside class="toc" id="toc"><div id="tocTree"></div>
      <div class="deleted"><svg width="10" height="15" viewBox="0 0 10 15" fill="none" xmlns="http://www.w3.org/2000/svg">
@@ -1324,16 +1281,8 @@ kbd{font:inherit;background:#fff;border:1px solid var(--border);border-radius:4p
    <div class="ph exp" id="folderDisplayExp">Папки<svg class="expch" width="10" height="6" viewBox="0 0 10 6" fill="none"><path d="M1 1l4 4 4-4" stroke="#8991A9" stroke-width="1.2"/></svg></div>
    <div class="folder-options-caption">Оформление</div>
    <div class="pb" id="folderDisplayOptions">
-    <div class="rad on" data-folder-display="labels">Ярлыки</div>
-    <div class="folder-display-option-row"><div class="rad" data-folder-display="large">Большой шрифт</div><div class="check folder-color-toggle" id="largeFolderColorToggle" role="checkbox" aria-checked="true" tabindex="0"><span class="check-glyph" aria-hidden="true"></span>Цвет</div></div>
-    <div class="rad" data-folder-display="combined">Комби</div>
-    <div class="rad" data-folder-display="now">Как сейчас</div>
-    <div class="rad-separator" role="separator" aria-hidden="true"></div>
-    <div class="rad" data-folder-display="graphics">Графика</div>
-    <div class="rad-separator" role="separator" aria-hidden="true"></div>
-    <div class="rad" data-folder-display="marker">Боковой маркер</div>
-    <div class="rad" data-folder-display="soft">Мягкая подложка</div>
-    <div class="rad" data-folder-display="divider">Заголовок-разделитель</div>
+    <div class="folder-display-option-row"><div class="rad on" data-folder-display="now">Как сейчас</div><div class="check folder-color-toggle" id="nowFolderColorToggle" role="checkbox" aria-checked="false" tabindex="0"><span class="check-glyph" aria-hidden="true"></span>Цвет</div></div>
+    <div class="folder-display-option-row"><div class="rad" data-folder-display="large">Большой шрифт</div><div class="check folder-color-toggle" id="largeFolderColorToggle" role="checkbox" aria-checked="false" tabindex="0"><span class="check-glyph" aria-hidden="true"></span>Цвет</div></div>
    </div>
    <div class="folder-options-caption">Сценарии</div>
    <div class="pb folder-scenarios" id="folderScenarioOptions">
@@ -1348,14 +1297,6 @@ kbd{font:inherit;background:#fff;border:1px solid var(--border);border-radius:4p
     <div class="rad" data-folder-scenario="long-titles" data-folder-scenario-target="demo_long_article">Длинные названия и крошки</div>
    </div>
   </section>
-  <section class="pg fold" id="kbSettingsSec">
-   <div class="ph exp" id="kbSettingsExp">Настройки базы знаний<svg class="expch" width="10" height="6" viewBox="0 0 10 6" fill="none"><path d="M1 1l4 4 4-4" stroke="#8991A9" stroke-width="1.2"/></svg></div>
-   <div class="pb" id="kbSettingsPlacement">
-    <div class="rad" data-kb-settings="toolbar">В тулбаре</div>
-    <div class="rad" data-kb-settings="master">В меню корня мастера</div>
-   </div>
-  </section>
-
   <section class="pg fold" id="histSec">
    <div class="ph exp" id="histExp">Кнопки истории действий<svg class="expch" width="10" height="6" viewBox="0 0 10 6" fill="none"><path d="M1 1l4 4 4-4" stroke="#8991A9" stroke-width="1.2"/></svg></div>
    <div class="pb" id="hists">
@@ -1392,7 +1333,6 @@ kbd{font:inherit;background:#fff;border:1px solid var(--border);border-radius:4p
      </div>
     </div>
     <div class="rad" data-tst="vert">Итерация 1</div>
-    <div class="rad" data-tst="old">Старый стиль</div>
    </div>
   </section>
   <section class="pg lnksec" id="regLinkSec"><div class="pb lnks"><a class="lnk" href="https://online.saby.ru/page/knowledge?folderId=725fd935-0bf1-437f-8673-2573ac782644&amp;catalogId=knowledgebase" target="_blank" rel="noopener">Реализация реестра баз знаний<svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M9.5 2.5h4v4M13.5 2.5L7.5 8.5M11.5 9v4.5h-9v-9H7" stroke="#8991A9" stroke-width="1"/></svg></a></div></section>
@@ -1654,16 +1594,28 @@ const BY = {}; const ORDER = []; const PARENT = {};
 ORDER.forEach(id=>{ const n=BY[id]; if(!n.html && id!=='root') n.html = n.pure ? `<p class="lead">Папка содержит:</p><div class="nested">${n.children.map(c=>`<a data-go="${c.id}">${c.title}</a>`).join('')}</div>` : stub(n.title, PARENT[id]?PARENT[id].title:''); });
 
 const fw = BY.fw, mech=BY.mech, common=BY.common;
-const col = (n,items,more)=>`<div><h4 data-go="${n.id}" title="${n.title}">${n.h1||n.title}</h4>${items.map(c=>`<a data-go="${c.id}" title="${c.title}">${c.title}</a>`).join('')}${more?`<a class="more" data-go="${n.id}">Показать все</a>`:''}</div>`;
+const INDEX_VISIBLE_LIMIT=5;
+const INDEX_EXPANDED=new Set();
+const indexGroup = (key,n,items,title=n.h1||n.title)=>`<div class="idx-group" data-index-group="${key}"><h4 data-go="${n.id}" title="${title}">${title}</h4>${items.map((c,i)=>`<a${i>=INDEX_VISIBLE_LIMIT?' class="idx-extra"':''} data-go="${c.id}" title="${c.title}">${c.title}</a>`).join('')}${items.length>INDEX_VISIBLE_LIMIT?`<a class="more" href="#" data-index-toggle="${key}" aria-expanded="false">Показать все</a>`:''}</div>`;
 BY.root.html = `
 ${P('В этой базе знаний собраны спецификации стандартных компонентов, компонентов для конструктора и описания тех. решений. Также здесь можно найти полезные материалы для проектировщиков: правила отрисовки макетов, руководства по работе со шрифтами, иконками и иллюстрациями.')}
 <div class="idx">
- ${col(fw, fw.children.slice(0,6), true)}
- <div><h4 data-go="common">Библиотека компонентов</h4>${common.children.map(c=>`<a data-go="${c.id}" title="${c.title}">${c.title}</a>`).join('')}<a class="more" data-go="common">Показать все</a></div>
- ${col(mech, mech.children, false)}
- <div><h4 data-go="common">Общие прикладные компоненты и библиотеки</h4>${common.children.map(c=>`<a data-go="${c.id}" title="${c.title}">${c.title}</a>`).join('')}<a class="more" data-go="common">Показать все</a></div>
- ${col(BY.tech, [], false)}
+ ${indexGroup('framework',fw,fw.children)}
+ ${indexGroup('mechanisms',mech,mech.children)}
+ ${indexGroup('common',common,common.children)}
+ ${indexGroup('tech',BY.tech,BY.tech.children)}
+ ${indexGroup('navigation',BY.demo_mixed,BY.demo_mixed.children)}
+ ${indexGroup('documents',BY.docs,BY.docs.children)}
 </div>`;
+
+function syncIndexGroups(root=document){
+  root.querySelectorAll('.idx-group').forEach(group=>{
+    const expanded=INDEX_EXPANDED.has(group.dataset.indexGroup);
+    group.classList.toggle('expanded',expanded);
+    const toggle=group.querySelector('[data-index-toggle]');
+    if(toggle){toggle.textContent=expanded?'Свернуть':'Показать все';toggle.setAttribute('aria-expanded',String(expanded));}
+  });
+}
 
 const crumbsOf = id => { const r=[]; let p=PARENT[id]; while(p){ r.unshift(p); p=PARENT[p.id]; } return r; };
 const cardCrumbsOf = id => crumbsOf(id).filter(node=>node.id!=='root');
@@ -1741,7 +1693,7 @@ document.addEventListener('click',e=>{
 /* Маячок клика: показывает заказчику, куда нажать. CLICK_HINT() - вставить внутрь элемента с position:relative */
 const CLICK_IC=`<svg width="29" height="29" viewBox="0 0 29 29" fill="none" xmlns="http://www.w3.org/2000/svg"><rect opacity="0.5" width="24" height="24" rx="12" fill="#66CCCC"/><path d="M19.3531 27.8899C19.2547 27.8903 19.1586 27.8604 19.0777 27.8045C18.9968 27.7485 18.9349 27.6691 18.9005 27.577L14.259 15.0536C14.2297 14.9691 14.2245 14.8781 14.244 14.7909C14.2635 14.7036 14.3069 14.6234 14.3694 14.5595C14.4319 14.4955 14.511 14.4501 14.5978 14.4286C14.6846 14.407 14.7757 14.41 14.8609 14.4373L27.3794 19.0981C27.4732 19.1333 27.5537 19.1968 27.6097 19.2799C27.6657 19.363 27.6943 19.4615 27.6917 19.5617C27.689 19.6618 27.6552 19.7587 27.5949 19.8387C27.5346 19.9187 27.4509 19.9779 27.3553 20.0081L23.3301 21.2455L27.3264 25.2418C27.4161 25.332 27.4664 25.454 27.4664 25.5812C27.4664 25.7084 27.4161 25.8305 27.3264 25.9207L25.7568 27.4903C25.7118 27.5349 25.6584 27.5702 25.5998 27.5942C25.5411 27.6182 25.4783 27.6303 25.4149 27.6299C25.3516 27.6303 25.2888 27.6182 25.2301 27.5942C25.1714 27.5702 25.1181 27.5349 25.0731 27.4903L21.0623 23.4796L19.8105 27.5481C19.7812 27.6449 19.7222 27.73 19.6418 27.7913C19.5614 27.8527 19.4638 27.8872 19.3627 27.8899H19.3531Z" fill="white"/><path d="M19.3531 27.8899C19.2547 27.8903 19.1586 27.8604 19.0777 27.8045C18.9968 27.7485 18.9349 27.6691 18.9005 27.577L14.259 15.0536C14.2297 14.9691 14.2245 14.8781 14.244 14.7909C14.2635 14.7036 14.3069 14.6234 14.3694 14.5595C14.4319 14.4955 14.511 14.4501 14.5978 14.4286C14.6846 14.407 14.7757 14.41 14.8609 14.4373L27.3794 19.0981C27.4732 19.1333 27.5537 19.1968 27.6097 19.2799C27.6657 19.363 27.6943 19.4615 27.6917 19.5617C27.689 19.6618 27.6552 19.7587 27.5949 19.8387C27.5346 19.9187 27.4509 19.9779 27.3553 20.0081L23.3301 21.2455L27.3264 25.2418C27.4161 25.332 27.4664 25.454 27.4664 25.5812C27.4664 25.7084 27.4161 25.8305 27.3264 25.9207L25.7568 27.4903C25.7118 27.5349 25.6584 27.5702 25.5998 27.5942C25.5411 27.6182 25.4783 27.6303 25.4149 27.6299C25.3516 27.6303 25.2888 27.6182 25.2301 27.5942C25.1714 27.5702 25.1181 27.5349 25.0731 27.4903L21.0623 23.4796L19.8105 27.5481C19.7812 27.6449 19.7222 27.73 19.6418 27.7913C19.5614 27.8527 19.4638 27.8872 19.3627 27.8899H19.3531ZM20.8409 22.1122C20.9042 22.1118 20.967 22.1239 21.0257 22.1479C21.0844 22.1719 21.1377 22.2072 21.1827 22.2518L25.4149 26.484L26.296 25.5788L22.0783 21.361C22.0199 21.3024 21.9776 21.2297 21.9555 21.15C21.9334 21.0703 21.9322 20.9862 21.952 20.9059C21.9718 20.8255 22.0121 20.7517 22.0687 20.6914C22.1254 20.6311 22.1967 20.5865 22.2757 20.5618L25.7086 19.5025L15.5109 15.7036L19.3098 25.911L20.3786 22.4444C20.4026 22.365 20.4467 22.2931 20.5066 22.2358C20.5664 22.1784 20.6401 22.1375 20.7205 22.117L20.8409 22.1122Z" fill="black"/></svg>`;
 const CLICK_HINT=()=>`<i class="clk">${CLICK_IC}</i>`;
-const S = {look:{logo:true,head:true}, fresh:false, mode:'feed', current:'root', acc:true, toc:true, ntf:true, screen:'1600', layout:'default', hist:['root'], hpos:0, kbSettingsPlace:'toolbar', feedStartIndent:true, startPublished:true, folderScenario:'mixed-root' };
+const S = {look:{logo:true,head:true}, fresh:false, mode:'feed', current:'root', acc:true, toc:true, ntf:true, screen:'1600', layout:'default', hist:['root'], hpos:0, feedStartIndent:true, startPublished:true, folderScenario:'mixed-root' };
 const $ = s => document.querySelector(s);
 const scroller = $('#scroll');
 $('#tbMore')?.insertAdjacentHTML('beforeend',CLICK_HINT());
@@ -1828,7 +1780,7 @@ const FRESH_BODY=`<h3 class="f0">Оглавление</h3>${[1,2,3,4].map(i=>`<d
 $('#tocTree').addEventListener('click', e=>{
   if(e.target.closest('#nAdd')){ S.look={logo:REG.nkb.logo!==false, head:REG.nkb.head!==false}; REG.nkb.full=true; setDScreen('kb'); return; }
   const tact=e.target.closest('.tact');
-  if(tact){ if(tact.closest('.trow.root') && e.target.closest('[title="Действия"]')){ e.stopPropagation(); openMKM(false); } return; }
+  if(tact){ if(tact.closest('.trow.root') && e.target.closest('[title="Действия"]')){ e.stopPropagation(); openToolbarMenu(true,{anchor:e.target.closest('[title="Действия"]'),hideView:true,rootMenu:true}); } return; }
   const tw = e.target.closest('[data-tw]');
   if(tw){ const n=BY[tw.dataset.tw]; n.open=!n.open; renderToc(); return; }
   const r = e.target.closest('.trow'); if(r) go(r.dataset.id);
@@ -1859,11 +1811,37 @@ function syncTocMasks(){
   const t=$('#toc');
   const scrolled=t.scrollTop>0;
   t.classList.toggle('has-scroll-offset',scrolled);
+  const active=t.querySelector('.trow.active');
+  if(active){
+    const stickyTop=parseFloat(getComputedStyle(active).top)||0;
+    const reachedTop=scrolled&&active.getBoundingClientRect().top<=t.getBoundingClientRect().top+stickyTop+1;
+    active.classList.toggle('is-stuck',reachedTop);
+  }
+  const sticky=$('#tocStickyRow');
+  if(sticky){
+    const stuck=active?.classList.contains('is-stuck');
+    if(stuck&&active){
+      sticky.className=`toc-sticky-row on trow active is-stuck${active.classList.contains('root')?' root':''}${active.classList.contains('dim')?' dim':''}`;
+      sticky.dataset.id=active.dataset.id||'';
+      sticky.style.paddingLeft=active.style.paddingLeft||'';
+      sticky.style.paddingRight=active.style.paddingRight||'';
+      sticky.title=active.title||'';
+      sticky.innerHTML=active.innerHTML;
+    }else{
+      sticky.className='toc-sticky-row';
+      sticky.removeAttribute('data-id');
+      sticky.style.paddingLeft='';
+      sticky.style.paddingRight='';
+      sticky.removeAttribute('title');
+      sticky.innerHTML='';
+    }
+  }
   $('#tocmask').classList.toggle('on',scrolled);
   $('#tocbottommask').classList.toggle('on',scrolled&&t.scrollTop+t.clientHeight<t.scrollHeight-1);
 }
 $('#toc').addEventListener('scroll',syncTocMasks,{passive:true});
 new ResizeObserver(syncTocMasks).observe($('#tocTree'));
+$('#tocStickyRow').addEventListener('click',e=>{const id=e.currentTarget.dataset.id;if(id)go(id);});
 $('#sbarCrumbs2').addEventListener('click',e=>{const a=e.target.closest('[data-go]'); if(a) go(a.dataset.go);});
 $('#sbarCrumbs').addEventListener('click',e=>{const a=e.target.closest('[data-go]'); if(a) go(a.dataset.go);});
 function topSection(id){ let n=BY[id]; while(PARENT[n.id] && PARENT[n.id].id!=='root') n=PARENT[n.id]; return n.id; }
@@ -1872,10 +1850,13 @@ function highlightToc(scrollIntoView){
   document.querySelectorAll('.trow.active').forEach(x=>x.classList.remove('active'));
   let changed=false; crumbsOf(S.current).forEach(p=>{ if(!p.open){p.open=true;changed=true;} });
   if(changed) renderToc();
-  const r = document.querySelector(`.trow[data-id="${S.current}"]`);
-  if(r){ r.classList.add('active'); if(scrollIntoView){ const t=$('#toc'); const rt=r.getBoundingClientRect(), tt=t.getBoundingClientRect(); if(tt.height){ const delta=(rt.top-tt.top)/currentScale(); if(Math.abs(delta)>0.5)t.scrollTop+=delta; } } }
+  // Ищем строку только в дереве мастера: закреплённая копия находится
+  // перед ним в DOM и не должна становиться активной вместо оригинала.
+  const r = $('#toc').querySelector(`.trow[data-id="${S.current}"]`);
+  if(r){ r.classList.add('active'); if(scrollIntoView){ const t=$('#toc'); const rt=r.getBoundingClientRect(), tt=t.getBoundingClientRect(); if(tt.height){ const scale=currentScale(), stickyTop=parseFloat(getComputedStyle(r).top)||0, targetTop=tt.top+stickyTop; let delta=0; if(rt.top<targetTop) delta=(rt.top-targetTop)/scale; else if(rt.bottom>tt.bottom) delta=(rt.bottom-tt.bottom)/scale; if(Math.abs(delta)>0.5)t.scrollTo({top:t.scrollTop+delta,behavior:'smooth'}); } } }
   const ts = topSection(S.current);
   document.querySelectorAll('#tlines .ln').forEach(l=>l.classList.toggle('on', l.dataset.go===ts));
+  syncTocMasks();
 }
 
 /* ================= СТАТЬИ ================= */
@@ -1917,8 +1898,8 @@ function cardHTML(id,{showFolderContext=true,asLargeFolderBlock=false}={}){
   if(id==='root'&&!S.startPublished&&!S.fresh) return `<article class="card is-article is-start-cover" data-id="root"><div class="cbody">${kheadHTML()}</div></article>`;
   const cr=cardCrumbsOf(id);
   const crumbs = crumbMarkup(cr,'crumbs-top');
-  const largeTiles=S.mode==='feed'&&(S.fv==='now'||S.fv==='graphics'||asLargeFolderBlock);
-  const largeInline=S.mode==='feed'&&(S.fv==='large'||S.fv==='combined');
+  const largeTiles=S.mode==='feed'&&(S.fv==='now'||asLargeFolderBlock);
+  const largeInline=S.mode==='feed'&&S.fv==='large';
   const folderPath=cr.filter(parent=>parent.id!=='root');
   const folderCrumbs=folderPath.length?crumbMarkup(folderPath,'crumbs-top'):'';
   const folderCrumbClass=folderPath.length?' has-folder-crumbs':' no-folder-crumbs';
@@ -1951,23 +1932,29 @@ function cardHTML(id,{showFolderContext=true,asLargeFolderBlock=false}={}){
 function renderContent(){
   outlineResizeObserver.disconnect();
   $('.content').classList.toggle('docmode', S.mode==='doc');
-  $('.content').classList.toggle('folder-large', S.mode==='feed'&&(S.fv==='large'||S.fv==='combined'||S.fv==='now'||S.fv==='graphics'));
   $('.content').classList.toggle('folder-large-only', S.mode==='feed'&&S.fv==='large');
   $('.content').classList.toggle('folder-large-color', S.mode==='feed'&&S.fv==='large'&&largeFolderColor);
-  $('.content').classList.toggle('folder-graphics', S.mode==='feed'&&S.fv==='graphics');
-  $('.content').classList.toggle('folder-display-marker', S.mode==='feed'&&S.fv==='marker');
-  $('.content').classList.toggle('folder-display-soft', S.mode==='feed'&&S.fv==='soft');
-  $('.content').classList.toggle('folder-display-divider', S.mode==='feed'&&S.fv==='divider');
+  $('.content').classList.toggle('folder-now-color', S.mode==='feed'&&S.fv==='now'&&nowFolderColor);
   $('.content').classList.toggle('feed-start-indent', S.feedStartIndent);
   syncFreshHints();
-  if(S.fresh){ scroller.innerHTML = cardHTML('root'); layoutAllCrumbs(); observeDocumentOutlines(); syncDocumentOutline(); updateSticky(); return; }
+  if(S.fresh){ scroller.innerHTML = cardHTML('root'); syncIndexGroups(scroller); layoutAllCrumbs(); observeDocumentOutlines(); syncDocumentOutline(); updateSticky(); return; }
   if(S.mode==='feed'){
     scroller.innerHTML = feedHTML() + `<div class="feed-end">Конец раздела "Стандарты интерфейса"</div>`;
   } else {
         scroller.innerHTML = cardHTML(S.current);
   }
+  syncIndexGroups(scroller);
   layoutAllCrumbs(); observeDocumentOutlines(); syncDocumentOutline(); updateSticky();
 }
+document.addEventListener('click',e=>{
+  const toggle=e.target.closest('[data-index-toggle]');if(!toggle)return;
+  e.preventDefault();e.stopPropagation();
+  const group=toggle.closest('.idx-group'),key=group?.dataset.indexGroup;if(!group||!key)return;
+  const scrollport=toggle.closest('#scroll,#kePage'),oldScrollTop=scrollport?.scrollTop;
+  if(INDEX_EXPANDED.has(key))INDEX_EXPANDED.delete(key);else INDEX_EXPANDED.add(key);
+  syncIndexGroups(group);
+  if(scrollport)requestAnimationFrame(()=>{scrollport.scrollTop=oldScrollTop;});
+},true);
 scroller.addEventListener('click', e=>{
   const pin=e.target.closest('[data-outline-pin]');
   if(pin){const card=pin.closest('.card'),id=card?.dataset.id;if(!card||!id)return;const next=!OUTLINE_PINNED[id];if(next&&card.clientWidth<820)return;OUTLINE_PINNED[id]=next;syncOutlinePin(card);const widget=pin.closest('.doc-outline');widget?.classList.toggle('is-open',!next);e.stopPropagation();return;}
@@ -1982,7 +1969,6 @@ scroller.addEventListener('click', e=>{
   const g=e.target.closest('[data-go]'); if(g){ e.preventDefault(); go(g.dataset.go); return; }
   const t=e.target.closest('[data-cardtop]'); if(t){ go(t.dataset.cardtop,{nohist:true}); return; }
   const lk=e.target.closest('.like'); if(lk) lk.classList.toggle('liked');
-  const fr=e.target.closest('.frow,.fpr'); if(fr && !e.target.closest('.fopts')) go(fr.dataset.id);
 });
 scroller.addEventListener('pointerover',e=>{const w=e.target.closest('.doc-outline');if(w&&!w.classList.contains('pinned'))w.classList.add('is-open');});
 scroller.addEventListener('pointerout',e=>{const w=e.target.closest('.doc-outline');if(w&&!w.contains(e.relatedTarget)&&!w.classList.contains('pinned'))w.classList.remove('is-open');});
@@ -2040,6 +2026,7 @@ function jumpToOutline(id){
   scroller.scrollTo({top:Math.max(0,top),behavior:'smooth'});
 }
 function updateSticky(){
+  syncTocMasks();
   const on = S.histAt==='sbar' || scroller.scrollTop > 0;
   $('#sbar').classList.toggle('on', on);
   $('#sbar').classList.toggle('attop', scroller.scrollTop <= 0);
@@ -2049,13 +2036,13 @@ function updateSticky(){
   $('.content').classList.toggle('attop', scroller.scrollTop <= 0);
   { const t=$('#sbar').getBoundingClientRect().bottom;
     scroller.querySelectorAll('.card').forEach(c=>{ const r=c.getBoundingClientRect(); c.classList.toggle('undersbar', on && scroller.scrollTop>0 && r.top <= t && r.bottom > t); }); }
-  { const h=scroller.querySelector(`.card[data-id="${S.current}"] h1, .card[data-id="${S.current}"] .khead .kt, .large-folder-context[data-folder-context="${S.current}"] h1`) || scroller.querySelector(`.frow[data-id="${S.current}"]`), sb=$('#sbar').getBoundingClientRect();
-    $('#sbar').classList.toggle('notitle', !!h && h.getBoundingClientRect().bottom > sb.bottom); }
   $('#bshadow').classList.toggle('on', scroller.scrollTop + scroller.clientHeight < scroller.scrollHeight - 1);
   let tid=S.current;
   if(S.mode==='feed' && on && scroller.scrollTop>0){ const sbB=$('#sbar').getBoundingClientRect().bottom; let fid=null;
-    for(const ch of scroller.children){ const r=ch.getBoundingClientRect(); if(r.top<sbB && r.bottom>sbB){ if(ch.matches('.frow')) fid = r.top < sbB-8 ? ch.dataset.id : null; else if(!ch.matches('.card')) ch.querySelectorAll('.frow').forEach(f=>{ if(f.getBoundingClientRect().top < sbB-8) fid=f.dataset.id; }); break; } }
-    if(fid){ tid=fid; $('#sbar').classList.remove('notitle'); } }
+    for(const ch of scroller.children){ const r=ch.getBoundingClientRect(); if(r.top<sbB && r.bottom>sbB){ if(ch.matches('.card')) fid = r.top < sbB-8 ? ch.dataset.id : null; break; } }
+    if(fid) tid=fid; }
+  { const h=scroller.querySelector(`.card[data-id="${tid}"] h1, .card[data-id="${tid}"] .khead .kt, .large-folder-context[data-folder-context="${tid}"] h1`) || scroller.querySelector(`.card[data-id="${tid}"] h1`), sb=$('#sbar').getBoundingClientRect();
+    $('#sbar').classList.toggle('notitle', !!h && h.getBoundingClientRect().bottom > sb.bottom); }
   const n=BY[tid]; const t=tid==='root'?rootH1():(n.h1||n.title);
   if($('#sbarTitle').textContent!==t) $('#sbarTitle').textContent=t;
   const path=crumbsOf(tid), key=path.map(p=>p.id).join(',');
@@ -2068,8 +2055,8 @@ function onScroll(){
   if(S.fresh){ if(S.current!=='root'){ S.current='root'; updateSticky(); } return; }
   const top = scroller.getBoundingClientRect().top + 60*currentScale();
   let cur = ORDER[0];
-  for(const c of scroller.querySelectorAll('.card,.frow')){ if(c.getBoundingClientRect().top <= top) cur=c.dataset.id; else break; }
-  if(S.fv==='large'||S.fv==='combined'){
+  for(const c of scroller.querySelectorAll('.card')){ if(c.getBoundingClientRect().top <= top) cur=c.dataset.id; else break; }
+  if(S.fv==='large'){
     const visibleCard=[...scroller.querySelectorAll('.card[data-id]')].find(c=>{const r=c.getBoundingClientRect();return r.top<=top&&r.bottom>top;});
     const context=visibleCard?.querySelector('.large-folder-context');
     const articleTitle=visibleCard?.querySelector('[data-article-context]');
@@ -2108,7 +2095,6 @@ document.querySelectorAll('[data-folder-scenario]').forEach(option=>option.oncli
   go(target);
 });
 $('#feedStartExp').onclick=()=>$('#feedStartSec').classList.toggle('fold');
-$('#kbSettingsExp').onclick=()=>$('#kbSettingsSec').classList.toggle('fold');
 const startPublishedToggle=$('#startPublishedToggle');
 function toggleStartPublished(){
   S.startPublished=!S.startPublished;
@@ -2191,16 +2177,6 @@ document.addEventListener('click',e=>{ if(S.ntf1024 && S.screen==='1024' && !e.t
 document.addEventListener('keydown',e=>{ if(e.key==='Escape' && S.ntf1024) setNtf1024(false); });
 $('#ntfPill').onclick=e=>{ if(S.screen==='1024'){ e.stopPropagation(); setNtf1024(!S.ntf1024); } else toggle('ntf'); };
 document.querySelectorAll('[data-tg]').forEach(b=>b.onclick=()=>toggle(b.dataset.tg));
-document.querySelectorAll('[data-kb-settings]').forEach(r=>r.onclick=e=>{
-  e.stopPropagation();
-  const previous=S.kbSettingsPlace;
-  S.kbSettingsPlace=r.dataset.kbSettings;
-  document.querySelectorAll('[data-kb-settings]').forEach(x=>x.classList.toggle('on',x===r));
-  if(S.kbSettingsPlace==='master'){
-    if(MENU?._mkm) openMKM(MENU._full, MENU._anchor);
-    else openMKM(false);
-  } else if(previous==='master') openToolbarMenu(true);
-});
 document.querySelectorAll('.ngrp').forEach(g=>g.onclick=()=>g.classList.toggle('closed'));
 document.querySelectorAll('[data-scr]').forEach(b=>b.onclick=()=>{ S.screen=b.dataset.scr; S.layout='custom'; syncUI(); });
 document.querySelectorAll('[data-layout]').forEach(b=>b.onclick=()=>{
@@ -2224,7 +2200,6 @@ function syncUI(){
   document.querySelectorAll('[data-tg]').forEach(b=>b.classList.toggle('on',!!S[b.dataset.tg]));
   document.querySelectorAll('[data-layout]').forEach(b=>b.classList.toggle('on',b.dataset.layout===S.layout));
   document.querySelectorAll('[data-scr]').forEach(b=>b.classList.toggle('on', b.dataset.scr===S.screen));
-  document.querySelectorAll('[data-kb-settings]').forEach(r=>r.classList.toggle('on',r.dataset.kbSettings===S.kbSettingsPlace));
   highlightToc(false); fit(); updatePager();
 }
 function fit(){
@@ -2238,7 +2213,7 @@ function fit(){
   const k=Math.min(innerWidth/1940, innerHeight/1000);
   const pr=$('#proto'); pr.style.transform=`scale(${k})`;
   pr.style.left='0px'; pr.style.top='0px';
-  const free = w - (S.acc?200:57) - (S.toc?280:55) - 52;
+  const free = w - (S.acc?200:57) - (S.toc?300:55) - 52;
   $('#ntf').classList.toggle('overlay', free - 300 < 560);
   // тулбар: нижние кнопки прижаты к низу экрана
   document.querySelectorAll('.tb.circ, .tb.help').forEach((b,i)=>{ b.style.top = (h - 22 - 48*(3-i))+'px'; });
@@ -2251,93 +2226,61 @@ new ResizeObserver(()=>{ const w=$('#work'), rw=w.offsetWidth + $('#tbar').offse
 
 
 /* ================= ПАПКИ В ЛЕНТЕ ================= */
-S.fv='labels';
-let largeFolderColor=true;
+S.fv='now';
+let largeFolderColor=false;
+let nowFolderColor=false;
 const largeFolderColorToggle=$('#largeFolderColorToggle');
-function syncLargeFolderColor(){
+const nowFolderColorToggle=$('#nowFolderColorToggle');
+function syncFolderColors(){
   syncHeaderOption(largeFolderColorToggle,largeFolderColor);
-  $('#folderDisplayOptions').classList.toggle('large-selected',S.fv==='large');
+  syncHeaderOption(nowFolderColorToggle,nowFolderColor);
+  const options=$('#folderDisplayOptions');
+  options.classList.toggle('large-selected',S.fv==='large');
+  options.classList.toggle('now-selected',S.fv==='now');
 }
 function toggleLargeFolderColor(){
   largeFolderColor=!largeFolderColor;
-  syncLargeFolderColor();
+  syncFolderColors();
+  renderContent();
+  if(S.mode==='feed')scrollToCard(S.current,false);
+  highlightToc(true);updateSticky();
+}
+function toggleNowFolderColor(){
+  nowFolderColor=!nowFolderColor;
+  syncFolderColors();
   renderContent();
   if(S.mode==='feed')scrollToCard(S.current,false);
   highlightToc(true);updateSticky();
 }
 largeFolderColorToggle.onclick=toggleLargeFolderColor;
 largeFolderColorToggle.onkeydown=e=>{if(e.key===' '||e.key==='Enter'){e.preventDefault();toggleLargeFolderColor();}};
-syncLargeFolderColor();
+nowFolderColorToggle.onclick=toggleNowFolderColor;
+nowFolderColorToggle.onkeydown=e=>{if(e.key===' '||e.key==='Enter'){e.preventDefault();toggleNowFolderColor();}};
+syncFolderColors();
 document.querySelectorAll('[data-folder-display]').forEach(option=>option.onclick=()=>{
   S.fv=option.dataset.folderDisplay;
   document.querySelectorAll('[data-folder-display]').forEach(item=>item.classList.toggle('on',item===option));
-  syncLargeFolderColor();
+  syncFolderColors();
   const current=S.current;
   renderContent();
   if(S.mode==='feed') scrollToCard(current,false);
   highlightToc(true); updateSticky();
 });
 const isPure = id => !!BY[id].pure;
-const depthOf = id => crumbsOf(id).length;
 const CHV = `<svg class="fch" width="6" height="10" viewBox="0 0 6 10" fill="none"><path d="M1 1l4 4-4 4" stroke="currentColor" stroke-width="1"/></svg>`;
 const FPEN=`<svg width="17" height="18" viewBox="0 0 17 18" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M4.6875 15.3281L0 16.3125L1.125 11.3906L12.2344 0C13.2344 0.15625 14.0469 0.625 14.6719 1.40625C15.2969 2.15625 15.6562 3 15.75 3.9375L4.6875 15.3281ZM4.17188 14.3906L2.01562 11.9531L1.5 14.25L2.0625 14.8594L4.17188 14.3906ZM2.01562 18V17.0156H16.0312V18H2.01562Z" fill="currentColor"/></svg>`;
-const FOPTS = id => `<span class="fopts"><button title="Ссылка на папку" data-flink="${id}">${ICON.link}</button><button title="Редактировать" data-fedit="${id}">${FPEN}</button><button title="Еще" data-fmore="${id}"><svg width="4" height="16" viewBox="0 0 5 18"><circle cx="2.5" cy="2" r="2" fill="#656C87"/><circle cx="2.5" cy="9" r="2" fill="#656C87"/><circle cx="2.5" cy="16" r="2" fill="#656C87"/></svg></button></span>`;
-const FCOLORS = ['#e7f0fb','#fdf2e3','#f6f9e5','#fdf2e3','#f9eef4','#e7f0fb'];
-const FICON = `<svg width="20" height="18" viewBox="0 0 20 18" fill="none"><path d="M1 1h8M4 5h8M7 9h8" stroke="#8991a9" stroke-width="1.3"/><path d="M11 12l6 4-2.6.4L13 18.5z" fill="#47c4c4"/></svg>`;
 function elFor(id){
-  if(S.mode==='feed'&&(S.fv==='large'||S.fv==='combined')){
+  if(S.mode==='feed'&&S.fv==='large'){
     const context=scroller.querySelector(`.large-folder-context[data-folder-context="${id}"]`);
     if(context)return context;
     const title=scroller.querySelector(`[data-article-context="${id}"]`);
     if(title)return title;
   }
-  const q = x => scroller.querySelector(`.card[data-id="${x}"],.frow[data-id="${x}"]`);
+  const q = x => scroller.querySelector(`.card[data-id="${x}"]`);
   let i=ORDER.indexOf(id); while(i>=0 && i<ORDER.length){ const el=q(ORDER[i]); if(el) return el; i++; } return null;
-}
-/* папки в ленте: один вариант - ярлыки стопкой */
-function runHTML(run){
-  const T=id=>BY[id].title;
-  return `<div class="fgrp flabels">${run.map((id,k)=>`<div class="frow flab" data-id="${id}" style="z-index:${k+1};--lk:${run.length-1-k}"><span class="ftx">${T(id)}</span>${FOPTS(id)}</div>`).join('')}</div>`;
-}
-
-function folderDesignNode(id, style, depth=1){
-  const node=BY[id];
-  if(!node.folder)return cardHTML(id);
-  const crumbs=crumbMarkup(cardCrumbsOf(id),'crumbs-top');
-  const title=node.h1||node.title;
-  const intro=node.html&&!node.pure?'<div class="folder-design-intro">'+node.html+'</div>':'';
-  const children=node.children.map(child=>child.folder&&depth>=3?folderDesignArticles(child.id):folderDesignNode(child.id,style,depth+1)).join('');
-  return '<section class="folder-design-branch folder-design-level-'+Math.min(depth,3)+'" data-folder-branch="'+id+'">'+
-    '<div class="frow folder-design-heading" data-id="'+id+'">'+crumbs+'<h2>'+title+'</h2></div>'+
-    intro+children+'</section>';
-}
-
-function folderDesignArticles(id){
-  return BY[id].children.map(child=>child.folder?folderDesignArticles(child.id):cardHTML(child.id)).join('');
 }
 
 function feedHTML(){
-  if(S.fv==='marker'||S.fv==='soft'||S.fv==='divider'){
-    return cardHTML('root',{showFolderContext:false})+TREE.children.map(node=>folderDesignNode(node.id,S.fv)).join('');
-  }
-  if(S.fv==='combined'){
-    const rootFolderIds=new Set(TREE.children.filter(node=>node.folder).map(node=>node.id));
-    const shownLargeFolders=new Set(rootFolderIds);
-    const hasShownDescendant=folderId=>[...shownLargeFolders].some(shownId=>{
-      let p=PARENT[shownId];while(p){if(p.id===folderId)return true;p=PARENT[p.id];}
-      return false;
-    });
-    return ORDER.map(id=>{
-      if(id==='root')return cardHTML(id,{showFolderContext:false});
-      if(rootFolderIds.has(id))return cardHTML(id,{asLargeFolderBlock:true});
-      if(BY[id].folder)return '';
-      let parent=PARENT[id];while(parent&&!parent.folder)parent=PARENT[parent.id];
-      const folderId=parent?.id||null;
-      const showFolderContext=!!folderId&&!shownLargeFolders.has(folderId)&&!hasShownDescendant(folderId);
-      if(showFolderContext)shownLargeFolders.add(folderId);
-      return cardHTML(id,{showFolderContext});
-    }).join('');
-  }
   if(S.fv==='large'){
     const articles=ORDER.filter(id=>id==='root'||!BY[id].folder);
     const shownLargeFolders=new Set();
@@ -2354,14 +2297,7 @@ function feedHTML(){
       return cardHTML(id,{showFolderContext});
     }).join('');
   }
-  let out='', i=0;
-  while(i<ORDER.length){
-    const isFolderLabel=id=>S.fv==='labels'&&id!=='root'&&BY[id].folder;
-    if((S.fv==='now'||S.fv==='graphics')&&ORDER[i]!=='root'&&BY[ORDER[i]].folder){out+=cardHTML(ORDER[i++]);}
-    else if(isFolderLabel(ORDER[i])){const run=[];while(i<ORDER.length&&isFolderLabel(ORDER[i]))run.push(ORDER[i++]);out+=runHTML(run);}
-    else out+=cardHTML(ORDER[i++]);
-  }
-  return out;
+  return ORDER.map(id=>cardHTML(id)).join('');
 }
 const contentWidth = () => Math.max(0,scroller.clientWidth-12);
 const kpadOf = w => (w>1400?112:w>1200?88:w>1000?72:24)+'px';
@@ -2439,8 +2375,7 @@ function openCardMenu(id, anchor, full, at){
   const el=document.createElement('div'); el.className='mnu'+(at?' context-menu':'');
   el._context=!!at;
   el._id=id;
-  const rootSettings=id==='root'&&S.kbSettingsPlace==='master';
-  el.innerHTML = `<span class="mclose">${XSVG}</span>` + groupsHTML(full?m.f:m.s, SPLIT) + (rootSettings?miHTML('settings'): '') + `<div class="mmore" title="${full?'Свернуть':'Все команды'}">${full?CHEV_U:CHEV_D}</div>`;
+  el.innerHTML = `<span class="mclose">${XSVG}</span>` + groupsHTML(full?m.f:m.s, SPLIT) + `<div class="mmore" title="${full?'Свернуть':'Все команды'}">${full?CHEV_U:CHEV_D}</div>`;
   el.querySelector('.mmore').onclick=e=>{ e.stopPropagation(); openCardMenu(id, anchor, !full, pos); };
   el.onclick=e=>{ const mi=e.target.closest('.mi'); if(!mi) return; const k=mi.dataset.k; if(e.target.closest('.ar')){ e.stopPropagation(); if(HAS_SUB(k)) openSub(mi); return; } closeMenus(); if(k==='settings') return openKBSettings(); toast(SPLIT.includes(k) ? `${ACT_DONE[k]}: "${titleOf(id)}"` : `${IT[k].lb}: "${titleOf(id)}"`); };
   wireSub(el, k=>SPLIT.includes(k));
@@ -2453,88 +2388,35 @@ function openCardMenu(id, anchor, full, at){
 const HAS_SUB = k => k==='create'||k==='view'||SPLIT.includes(k);
 const TB_SPLIT = [...SPLIT.filter(k=>k!=='unpub'),'print'];
 const TB_HAS_SUB = k => k==='print'||(HAS_SUB(k)&&k!=='unpub');
-function openToolbarMenu(full){
+function openToolbarMenu(full, options={}){
   closeMenus();
-  const id=S.current, m=CARD_MENU[typeOf(id)];
+  const root=$('#tocTree .trow.root');
+  if(options.rootMenu) root?.classList.add('mkm-anchor');
+  const id=options.rootMenu?'root':S.current, m=CARD_MENU[typeOf(id)];
   const toolbarGroups=gs=>gs.map(g=>g.filter(k=>!['rename','move','cut','copy','report','tag'].includes(k))).filter(g=>g.length);
-  const el=document.createElement('div'); el.className='mnu'; el._tb=true;
+  const el=document.createElement('div'); el.className='mnu'+(options.rootMenu?' mkm-menu':''); el._tb=!options.rootMenu; el._mkm=!!options.rootMenu; el._rootArticle=!!options.rootMenu; el._full=full;
   el.innerHTML = `<span class="mclose">${XSVG}</span>`
-    + listHTML(['create','view'], TB_SPLIT) + groupsHTML(toolbarGroups(full?m.f:m.s), TB_SPLIT) + (full&&S.kbSettingsPlace!=='master'?miHTML('settings'): '')
+    + listHTML(options.hideView?['create']:['create','view'], TB_SPLIT) + groupsHTML(toolbarGroups(full?m.f:m.s), TB_SPLIT) + (full?miHTML('settings'): '')
     + `<div class="mmore" title="${full?'Свернуть':'Все команды'}">${full?CHEV_U:CHEV_D}</div>`;
-  el.querySelector('.mmore').onclick=e=>{ e.stopPropagation(); openToolbarMenu(!full); };
+  el.querySelector('.mmore').onclick=e=>{ e.stopPropagation(); openToolbarMenu(!full,options); };
   el.onclick=e=>{
     const mi=e.target.closest('.mi'); if(!mi) return; const k=mi.dataset.k;
     if(e.target.closest('[data-ar]') || IT[k].ar==='sub'){ e.stopPropagation(); if(TB_HAS_SUB(k)) openSub(mi); return; }
     closeMenus();
-    if(k==='settings') return S.fv==='graphics' ? openKBStylePanel() : openKBSettings();
+    if(k==='settings') return openKBSettings();
+    if(k==='download') return downloadActiveArticle(id);
     toast(SPLIT.includes(k) ? `${ACT_DONE[k]}: статья "${titleOf(id)}"` : `${IT[k].lb}: "${titleOf(id)}"`);
   };
   el._id=id; wireSub(el, TB_HAS_SUB);
   proto.appendChild(el);
-  // позиционируем по верхней команде тулбара: под ней, по правому краю
-  const a=toP($('#tbNtf').getBoundingClientRect());
-  el.style.left=(a.r-el.offsetWidth+2)+'px'; el.style.top=fitTop(el,a.b+4)+'px';
+  if(options.anchor){
+    const a=toP(options.anchor.getBoundingClientRect());
+    el.style.left=((a.l+a.r)/2-el.offsetWidth)+'px'; el.style.top=fitTop(el,(a.t+a.b)/2-22)+'px';
+  } else {
+    const a=toP($('#tbNtf').getBoundingClientRect());
+    el.style.left=(a.r-el.offsetWidth+2)+'px'; el.style.top=fitTop(el,a.b+4)+'px';
+  }
   MENU=el;
-}
-function openMKM(full=false, savedAnchor, preserveMenu=false){
-  const kept=preserveMenu?MENU:null;
-  if(preserveMenu){ SUBM?.remove(); SUBM=null; } else closeMenus();
-  const root=$('#tocTree .trow.root');
-  if(!root) return;
-  root.classList.add('mkm-anchor');
-  const dot=root.querySelector('.tact span[title="Действия"]');
-  const ar=savedAnchor||toP(dot.getBoundingClientRect());
-  const first=['link','edit','download','unpub'];
-  const extra=['sub','print','discuss','access','changes'];
-  const kbrow=S.kbSettingsPlace==='master'?`<div class="mi" data-k="kbroot"><span class="ic">${BOOK_M}</span><span class="lb">База знаний</span><span class="ar" data-ar="kbroot">${CHEV_R}</span></div>`:'';
-  const rows=first.map(k=>miHTML(k,k==='link'||k==='download')).join('')+kbrow;
-  const more=full?`<div class="msep"></div>${listHTML(extra,[])}`:'';
-  const el=document.createElement('div'); el.className='mnu mkm-menu'; el._mkm=true; el._full=full; el._anchor=ar; el._keptMenu=kept;
-  el.innerHTML=`<span class="mclose" title="Закрыть">${XSVG}</span>${rows}${more}<div class="mmore" title="${full?'Свернуть':'Все команды'}">${full?CHEV_U:CHEV_D}</div>`;
-  el.querySelector('.mmore').onclick=e=>{ e.stopPropagation(); openMKM(!full,ar); };
-  el.onclick=e=>{
-    const mi=e.target.closest('.mi'); if(!mi) return;
-    const k=mi.dataset.k;
-    if(e.target.closest('.ar')||k==='kbroot'){
-      e.stopPropagation();
-      if(k==='kbroot') openMKMSub(mi);
-      else if(k==='link'||k==='download') openSub(mi);
-      return;
-    }
-    closeMenus();
-    if(k==='settings') return openKBSettings();
-    if(k==='download') return downloadActiveArticle();
-    toast(`${IT[k]?.lb||k}: "${BY.root.title}"`);
-  };
-  el.addEventListener('mouseover',e=>{
-    const mi=e.target.closest('.mi'), arEl=e.target.closest('.ar');
-    if(arEl&&mi?.dataset.k==='kbroot') openMKMSub(mi);
-    else if(mi?.dataset.k==='download'&&(!SUBM||SUBM._k!==mi.dataset.k)) openSub(mi);
-    else if(arEl&&mi?.dataset.k==='link'&&(!SUBM||SUBM._k!==mi.dataset.k)) openSub(mi);
-    if(SUBM && mi?.dataset.k!==(SUBM._k)) { clearTimeout(subT); subT=setTimeout(closeSub,300); }
-  });
-  el.addEventListener('mouseleave',()=>{ if(SUBM){ clearTimeout(subT); subT=setTimeout(closeSub,300); } });
-  proto.appendChild(el);
-  const cx=(ar.l+ar.r)/2, cy=(ar.t+ar.b)/2;
-  el.style.left=(cx-el.offsetWidth)+'px';
-  el.style.top=fitTop(el,cy-22)+'px';
-  MENU=el;
-}
-function openMKMSub(mi){
-  if(!MENU?._mkm) return;
-  clearTimeout(subT); SUBM?.remove(); MENU.querySelectorAll('.mi.open').forEach(x=>x.classList.remove('open')); mi.classList.add('open');
-  const el=document.createElement('div'); el.className='mnu subm mkm-submenu'; el._k='kbroot';
-  el.innerHTML=['download','print','access'].map(k=>miHTML(k)).join('')+`<div class="mi" data-k="kbsettings"><span class="ic">${ICON.settings}</span><span class="lb">Настройки</span></div>`;
-  el.onclick=e=>{ const row=e.target.closest('.mi'); if(!row) return; const k=row.dataset.k; closeMenus(); if(k==='kbsettings') return openKBSettings(); if(k==='download') return downloadActiveArticle(); toast(`${IT[k]?.lb||'Настройка'}: «${BY.root.title}»`); };
-  proto.appendChild(el);
-  const longestLabel=Math.max(...[...el.querySelectorAll('.mi .lb')].map(lb=>lb.scrollWidth));
-  const submenuWidth=Math.ceil(longestLabel+8+28+8+22+8+12+16);
-  el.style.width=`${submenuWidth}px`; el.style.minWidth=`${submenuWidth}px`; el.style.maxWidth='none';
-  const row=toP(mi.getBoundingClientRect()), menu=toP(MENU.getBoundingClientRect());
-  el.style.left=menu.r+'px'; el.style.top=fitTop(el,row.t-8)+'px';
-  el.addEventListener('mouseenter',()=>clearTimeout(subT));
-  el.addEventListener('mouseleave',()=>{ clearTimeout(subT); subT=setTimeout(closeSub,240); });
-  SUBM=el;
 }
 let subT;
 // согласование подписей провала с глаголом команды
@@ -2594,7 +2476,7 @@ function openSub(mi){
     const scopeTabs=MENU?._mkm?'':`<div class="ls-tabs" role="tablist"><button class="ls-tab" type="button" role="tab" data-share-scope="article" aria-selected="true">статья</button><button class="ls-tab" type="button" role="tab" data-share-scope="kb" aria-selected="false">база знаний</button></div>`;
     rows=`<div class="ls-panel">${scopeTabs}<div class="ls-actions"><button class="mi ls-action" type="button" data-share-action="copy"><span class="ls-ai">${ICON.link}</span><span>Скопировать</span></button><button class="mi ls-action" type="button" data-share-action="new"><span class="ls-ai"><img src="${SHARE_ASSET.new}" alt=""></span><span>В новой вкладке</span></button><button class="mi ls-action" type="button" data-share-action="note"><span class="ls-ai"><img src="${SHARE_ASSET.note}" alt=""></span><span>В заметку</span></button></div><div class="ls-caption">ПОДЕЛИТЬСЯ</div><div class="ls-socials">${['chat','vk','tg','wa','more'].map(t=>`<button class="ls-social ${t}" type="button" data-share-social="${t}" aria-label="${({chat:'Чат',vk:'ВКонтакте',tg:'Telegram',wa:'WhatsApp',more:'Ещё'})[t]}">${shareIcon(t)}</button>`).join('')}</div><div class="ls-qr">${shareQr()}</div></div>`;
   }
-  else { const [la,lk]=scopeLb(k, typeOf(id)==='folder'); rows=`<div class="mi two" data-v="art"><span class="lb">${la}</span><span class="hint">${titleOf(id)}</span></div><div class="mi" data-v="kb"><span class="lb">${lk}</span></div>`; }
+  else { const [la,lk]=scopeLb(k, typeOf(id)==='folder'); rows=MENU?._rootArticle?`<div class="mi" data-v="art"><span class="lb">${la}</span></div>`:`<div class="mi two" data-v="art"><span class="lb">${la}</span><span class="hint">${titleOf(id)}</span></div><div class="mi" data-v="kb"><span class="lb">${lk}</span></div>`; }
   el.innerHTML=rows;
   if(k==='download'&&(MENU?._mkm||MENU?._tb)) el.onclick=e=>{
     const tab=e.target.closest('[data-download-scope]');
@@ -2602,7 +2484,7 @@ function openSub(mi){
     const format=e.target.closest('[data-download-format]'); if(!format) return;
     const scope=el.dataset.scope||'article', kind=format.dataset.downloadFormat;
     closeMenus();
-    if(kind==='file'&&scope==='article') return downloadActiveArticle();
+    if(kind==='file'&&scope==='article') return downloadActiveArticle(id);
     toast(`Скачать ${kind==='pdf'?'PDF':'файл'}: ${scope==='article'?'статью':'базу знаний'}`);
   };
   else if(k==='link') el.onclick=e=>{
@@ -2617,7 +2499,7 @@ function openSub(mi){
     if(k==='create') return toast(`Создание: ${v==='art'?'статья':'папка'}`);
     toast(v==='art' ? `${ACT_DONE[k]}: статья "${titleOf(id)}"` : `${ACT_DONE[k]}: база знаний "${BY.root.title}"`); };
   proto.appendChild(el);
-  if(k==='download'&&toolbar){
+  if(k==='download'&&MENU?._tb){
     const tabsEl=el.querySelector('.ls-tabs');
     const tabWidths=[...el.querySelectorAll('.ls-tab')].reduce((sum,tab)=>sum+tab.scrollWidth,0);
     const tabsWidth=tabsEl?Math.ceil(tabWidths+28+24+24):0;
@@ -2640,8 +2522,8 @@ document.addEventListener('click',e=>{
 });
 document.addEventListener('keydown',e=>{ if(e.key==='Escape') closeMenus(); });
 $('#tbMore').addEventListener('click',e=>{ e.stopPropagation(); if(MENU && MENU._tb) closeMenus(); else openToolbarMenu(true); });
-function downloadActiveArticle(){
-  const article=BY[S.current];
+function downloadActiveArticle(id=S.current){
+  const article=BY[id];
   if(!article) return;
   const title=article.h1||article.title||'Статья';
   const page=`<!doctype html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${escapeHTML(title)}</title><style>body{font:16px/1.5 Inter,Arial,sans-serif;max-width:960px;margin:40px auto;padding:0 24px;color:#111}h1{font-size:32px}</style></head><body><article><h1>${escapeHTML(title)}</h1>${article.html||''}</article></body></html>`;
@@ -2664,12 +2546,13 @@ function openKbEditor(keep){
   closeMenus(); const ed=$('#kbEd'); if(!keep){ S.freshEd=!!S.freshFilled; S.freshEdW=!!S.freshW; ed.classList.remove('wsel'); }
   const hz='<i class="rh t"></i><i class="rh b"></i><i class="rh l"></i><i class="rh r"></i><img class="wtb" src="'+WTB_IMG+'" alt="">';
   const wh = S.fresh && S.freshEd && !S.freshEdW && !ed.classList.contains('wsel') ? CLICK_HINT() : '';
-  const w = S.fresh && S.freshEdW ? `<div class="ke-w" id="keW">${hz}${BY.root.html.slice(BY.root.html.indexOf('<div class="idx">'))}</div>`
-    : S.fresh ? `<div class="ke-w" id="keW">${hz}${wh}<h3>Оглавление</h3>${[1,2,3,4].map(i=>`<div class="ph3">Статья ${i}</div>`).join('')}</div>`
-    : `<div class="ke-w" id="keW">${hz}<div class="ke-grid">${TOP.map(n=>`<div class="ke-tile"><span title="${n.title}">${n.title}</span></div>`).join('')}</div></div>`;
+  const w = !S.fresh ? `<div class="ke-w ke-article ke-body-match" id="keW">${hz}${BY.root.html}</div>`
+    : S.freshEdW ? `<div class="ke-w ke-body-match" id="keW">${hz}${BY.root.html.slice(BY.root.html.indexOf('<div class="idx">'))}</div>`
+    : `<div class="ke-w" id="keW">${hz}${wh}<h3>Оглавление</h3>${[1,2,3,4].map(i=>`<div class="ph3">Статья ${i}</div>`).join('')}</div>`;
   // первый вход: маячки по порядку - заголовок -> белая область (заполняет текст как в типовом) -> зеленая галка
   const full=!S.fresh||S.freshEd, fill=`<div class="ke-fill" id="keFill"><i class="kcar"></i>${S.freshRenamed?CLICK_HINT():''}</div>`;
-  $('#kePage').innerHTML = `<div class="ke-col">${full?`<p>${KE_P1}</p><p>${KE_P2}</p>`:fill}${w}${full?`<p>${KE_P3}</p>`:''}</div>`;
+  $('#kePage').innerHTML = !S.fresh ? `<div class="ke-col">${w}</div>` : `<div class="ke-col">${full?`<p>${KE_P1}</p><p>${KE_P2}</p>`:fill}${w}${full?`<p>${KE_P3}</p>`:''}</div>`;
+  syncIndexGroups($('#kePage'));
   const sv=$('#kbEd [data-ked="ok"]'); sv.querySelector('.clk')?.remove(); if(S.fresh && S.freshEd && S.freshEdW && !(S.freshFilled && S.freshW)) sv.insertAdjacentHTML('beforeend',CLICK_HINT());
   $('#keW').classList.toggle('sel', ed.classList.contains('wsel')); ed.classList.toggle('wnest', !S.fresh || !!S.freshEdW);
   const ks=$('#keSel'); ks.innerHTML = S.fresh && S.freshEd && !S.freshEdW ? CLICK_HINT() : '';
@@ -2692,7 +2575,6 @@ document.addEventListener('keydown', e=>{ if(e.key==='Escape' && $('#kbEd').clas
 $('#tbEdit').addEventListener('click',e=>{ e.stopPropagation(); closeMenus(); if(S.fresh||S.current==='root') return openKbEditor(); toast(`Редактирование: "${titleOf(S.current)}"`); });
 scroller.addEventListener('click',e=>{
   const rootSettings=e.target.closest('[data-root-settings]'); if(rootSettings){ e.stopPropagation(); return openKBSettings(); }
-  const fb=e.target.closest('.fopts button'); if(fb){ e.stopPropagation(); if(fb.dataset.fmore) openCardMenu(fb.dataset.fmore,fb,false); else if(fb.dataset.fedit){ closeMenus(); toast(`Редактирование: папка "${titleOf(fb.dataset.fedit)}"`); } else { closeMenus(); toast(`Ссылка скопирована: папка "${titleOf(fb.dataset.flink)}"`); } return; }
   const b=e.target.closest('.copts button'); if(!b) return; e.stopPropagation();
   const id=b.closest('.card').dataset.id;
   if(b.title==='Еще') openCardMenu(id,b,false);
@@ -2700,7 +2582,7 @@ scroller.addEventListener('click',e=>{
   else { closeMenus(); toast(b.title==='Ссылка на статью' ? `Ссылка скопирована: статья "${titleOf(id)}"` : `Редактирование: "${titleOf(id)}"`); }
 }, true);
 scroller.addEventListener('contextmenu',e=>{
-  const c=e.target.closest('.card,.frow'); if(!c) return; e.preventDefault();
+  const c=e.target.closest('.card'); if(!c) return; e.preventDefault();
   const k=currentScale(), pr=proto.getBoundingClientRect();
   openCardMenu(c.dataset.id,null,false,{l:(e.clientX-pr.left)/k, t:(e.clientY-pr.top)/k});
 });
@@ -2943,7 +2825,7 @@ function domColor(src, cb){
 }
 function tintTiles(){ regEl.querySelectorAll('.rtile:not(.light) .cov img').forEach(img=>domColor(img.src, c=>{ const bt=img.closest('.rtile').querySelector('.bt'); if(bt){ bt.style.background=c; const [r,g,b]=c.match(/\d+/g).map(Number); img.closest('.rtile').classList.toggle('onlight', (0.299*r+0.587*g+0.114*b)>110); } })); }
 function regBannerClass(){if(REG.sel!=='Дизайн и стандарты')return '';if(S.tst==='icons')return ' dsn-icons';if(S.tst==='abstract')return ' dsn-flat abstraction-head';if(S.tst==='monochrome')return ' dsn-flat monochrome-head';return ' dsn-purple'}
-const tileStyleClass=()=>S.tst==='vert'?'vert':S.tst==='old'?'':`designer ${S.tst==='abstract'?'abstraction':S.tst==='monochrome'?'monochrome':'icons'}`;
+const tileStyleClass=()=>S.tst==='vert'?'vert':`designer ${S.tst==='abstract'?'abstraction':S.tst==='monochrome'?'monochrome':'icons'}`;
 function designerTileClass(k,i){
   if(S.tst==='abstract') return `abstract-${['blue','peach','blue','green','peach','blue'][i%6]}`;
   if(S.tst==='monochrome') return `mono-${['grey','peach','blue','green','grey','blue'][i%6]}`;
@@ -2968,8 +2850,7 @@ function renderReg(){
   regEl.innerHTML=`<div class="rmaster"><div class="rhead"><button class="rplus" id="rPlus" title="Добавить"><svg width="14" height="14" viewBox="0 0 14 14"><path d="M7 1v12M1 7h12" stroke="#fff" stroke-width="1.8" stroke-linecap="round"/></svg>${needCreate()?CLICK_HINT():''}</button><button class="pill" title="Меню"><svg width="14" height="9" viewBox="0 0 14 9" fill="none"><path d="M0 .5h14M0 4.5h14M0 8.5h14" stroke="#333"/></svg></button></div><div class="rtree">${regTreeHTML()}</div></div>
    <div class="rcol"><div class="rtop">${HOME}<span>Все базы знаний</span>${REG.path?`${RCH}<span>${REG.path}</span>`:''}<label class="search"><input autocomplete="off" placeholder="Найти"></label></div>
    <div class="rbody"><div class="rban${regBannerClass()}"><svg viewBox="0 0 1000 182" preserveAspectRatio="none"><g stroke="#3a4255" stroke-width=".8" fill="none" opacity=".55"><path d="M40 0L210 182M40 0L120 182M180 0L380 182M260 182L520 0"/><path d="M0 70C300 60 600 90 1000 40" opacity=".5"/><path d="M0 150C350 140 650 160 1000 110" opacity=".35"/></g></svg><h2>${REG.sel==='Все'?'Все базы знаний':REG.sel}</h2></div>
-   ${kbs.length && S.tst!=='old'?`<div class="ntiles ${tileStyleClass()}">${kbs.map((k,i)=>`<div class="ntile ${designerTileClass(k,i)}" data-rkb="${i}"><div class="nin"><span class="nlg${k.nologo?' none':''}${k.img?(k.img===LOGO_PH.photo?' phot':' pic'):''}">${designerTileIcon(k)}</span><div class="ntt" title="${k.title}">${k.title}</div></div>${NTILE_ACT(i)}${k.hint?CLICK_HINT():''}</div>`).join('')}</div>`
-   : kbs.length?`<div class="rtiles">${kbs.map((k,i)=>`<div class="rtile${k.demo||k.img||k.nologo||k.bookIcon?' light':''}" data-rkb="${i}"><div class="cov">${k.bookIcon||k.nologo?`<span class="nob">${BOOK.replace('width="16" height="14"','width="64" height="56"')}</span>`:k.img?`<img src="${k.img}" alt="">`:k.demo?FIGMA:(k.logo?`<img src="${ASSET.root}" alt="">`:`<span class="nob">${BOOK.replace('width="16" height="14"','width="64" height="56"')}</span>`)}</div>${k.bookIcon||k.nologo?'':`<span class="bk">${BOOK}</span>`}<span class="tchk" title="Отметить"></span><div class="bt"><div class="tt">${k.title}</div>${TILE_ACT(i)}</div></div>`).join('')}</div>`:`<div class="rempty">В этой папке пока нет баз знаний</div>`}</div></div>`;
+   ${kbs.length?`<div class="ntiles ${tileStyleClass()}">${kbs.map((k,i)=>`<div class="ntile ${designerTileClass(k,i)}" data-rkb="${i}"><div class="nin"><span class="nlg${k.nologo?' none':''}${k.img?(k.img===LOGO_PH.photo?' phot':' pic'):''}">${designerTileIcon(k)}</span><div class="ntt" title="${k.title}">${k.title}</div></div>${NTILE_ACT(i)}${k.hint?CLICK_HINT():''}</div>`).join('')}</div>`:`<div class="rempty">В этой папке пока нет баз знаний</div>`}</div></div>`;
 
   tintTiles();}
 function renderNkb(){
@@ -3107,25 +2988,6 @@ function regCreateDlg({edit=null}={}){
   else { el.style.left=((br.left-ar.left)/k+28)+'px'; el.style.top=((br.top-ar.top)/k+266)+'px'; }
   el.querySelector('#rName').focus();
 }
-const kbStyleOverlay=document.createElement('div');
-kbStyleOverlay.id='kbStyleOverlay';
-kbStyleOverlay.setAttribute('aria-hidden','true');
-kbStyleOverlay.innerHTML=`<section id="kbStyleDrawer" role="dialog" aria-modal="true" aria-labelledby="kbStyleTitle"><header class="kb-style-head"><h2 class="kb-style-title" id="kbStyleTitle">Настройки стилей</h2><button class="kb-style-close" type="button" data-kb-style-close aria-label="Закрыть">×</button></header><div class="kb-style-body"></div></section>`;
-$('#app').appendChild(kbStyleOverlay);
-function openKBStylePanel(){
-  closeMenus();
-  kbStyleOverlay.classList.add('open');
-  kbStyleOverlay.setAttribute('aria-hidden','false');
-  kbStyleOverlay.querySelector('[data-kb-style-close]').focus();
-}
-function closeKBStylePanel(){
-  kbStyleOverlay.classList.remove('open');
-  kbStyleOverlay.setAttribute('aria-hidden','true');
-}
-kbStyleOverlay.addEventListener('click',e=>{
-  if(e.target===kbStyleOverlay||e.target.closest('[data-kb-style-close]')) closeKBStylePanel();
-});
-document.addEventListener('keydown',e=>{ if(e.key==='Escape'&&kbStyleOverlay.classList.contains('open')) closeKBStylePanel(); });
 function openKBSettings(){
   const existing=REG.nkb||Object.values(REG.kbs).flat().find(k=>k.title==='Стандарты интерфейса')||{title:'Стандарты интерфейса',logo:true,head:true};
   REG.nkb=existing;
