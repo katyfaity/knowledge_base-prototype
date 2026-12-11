@@ -2986,7 +2986,9 @@ function regCreateDlg({edit=null}={}){
   if(edit){ el.style.left=((br.left-ar.left)/k+(br.width/k-el.offsetWidth)/2)+'px'; el.style.top=((br.top-ar.top)/k+(br.height/k-el.offsetHeight)/2)+'px'; }
   else if(REG.empty){ el.style.left=((br.left-ar.left)/k+(br.width/k-600)/2)+'px'; el.style.top=((br.top-ar.top)/k+150)+'px'; }
   else { el.style.left=((br.left-ar.left)/k+28)+'px'; el.style.top=((br.top-ar.top)/k+266)+'px'; }
-  el.querySelector('#rName').focus();
+  // При открытии настроек название уже заполнено: каретка должна оказаться
+  // после последнего символа, а не в начале поля.
+  focusEnd();
 }
 function openKBSettings(){
   const existing=REG.nkb||Object.values(REG.kbs).flat().find(k=>k.title==='Стандарты интерфейса')||{title:'Стандарты интерфейса',logo:true,head:true};
