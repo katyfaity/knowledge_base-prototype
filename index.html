@@ -415,8 +415,6 @@ table.vt{border-collapse:collapse;width:100%;font-size:14px;margin:8px 0 20px}
 .copts button:hover{color:#1e5391}
 .card:hover .copts{opacity:1}
 .card.is-folder .cfoot{display:none}
-.card.undersbar .copts:not(.root-body-actions){display:none}
-.content.hfix.attop .card:first-child .copts:not(.root-body-actions){display:none}
 .sbar.attop .st{visibility:hidden}
 .sbar:before{content:"";position:absolute;left:-4px;right:-8px;top:0;bottom:0;background:var(--bg-app);z-index:-1}
 .sbar:after{content:"";position:absolute;left:0;right:0;top:calc(100% - 1px);height:9px;background:linear-gradient(to bottom,rgba(0,0,0,.15),rgba(0,0,0,0));pointer-events:none}
@@ -928,6 +926,21 @@ kbd{font:inherit;background:#fff;border:1px solid var(--border);border-radius:4p
 .khead.plain{background:none;padding-bottom:0;margin-bottom:20px}
 .khead img{width:72px;height:72px;border-radius:8px}
 .khead .kt{font-size:40px;font-weight:600;line-height:48px;height:48px;letter-spacing:-.5076px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.content.folder-graphics .card.is-folder{
+  background-image:linear-gradient(180deg,transparent 0 67%,rgba(255,255,255,.56) 67% 100%),radial-gradient(ellipse 75% 125% at 78% 92%,#f8f9fa 0%,rgba(232,235,238,.86) 38%,transparent 73%),radial-gradient(ellipse 78% 110% at 64% 8%,#ffffff 0%,rgba(245,247,248,.92) 45%,transparent 78%),linear-gradient(112deg,#eef0f2 0%,#e3e6e9 48%,#d8dce0 100%);
+  color:#000;
+}
+.content.folder-graphics .card.is-folder{
+  background-image:linear-gradient(180deg,transparent 0 67%,rgba(255,255,255,.64) 67% 100%),radial-gradient(ellipse 75% 125% at 78% 92%,#f3f5f6 0%,rgba(229,232,235,.82) 38%,transparent 73%),radial-gradient(ellipse 78% 110% at 64% 8%,#fafbfb 0%,rgba(240,242,244,.9) 45%,transparent 78%),linear-gradient(112deg,#f7f8f9 0%,#eceff1 48%,#e2e5e8 100%);
+}
+.content.folder-graphics .card.is-folder{color:#000}
+.content.folder-graphics .card.is-folder h1{color:#000}
+.content.folder-graphics .card.is-folder .crumbs-top,
+.content.folder-graphics .card.is-folder .crumbs-top a,
+.content.folder-graphics .card.is-folder .crumbs-top .cr-item{color:var(--label)}
+.content.folder-graphics .card.is-folder .copts button{color:#333}
+.content.folder-graphics .card.is-folder .copts button:hover{color:#000}
+.content.folder-graphics .card.is-folder .copts button:hover{background:rgba(49,62,120,.08)}
 .ncard h1{font-size:36px;font-weight:600;margin:0 0 28px;letter-spacing:-.02em}
 .ncard h3{font-size:20px;font-weight:600;margin:0 0 12px}
 .ncard .ph3{font-size:16px;line-height:33px;color:#b5b9c6}
@@ -1306,6 +1319,7 @@ kbd{font:inherit;background:#fff;border:1px solid var(--border);border-radius:4p
    <div class="pb" id="folderDisplayOptions">
     <div class="folder-display-option-row"><div class="rad on" data-folder-display="now">Как сейчас</div><div class="check folder-color-toggle" id="nowFolderColorToggle" role="checkbox" aria-checked="false" tabindex="0"><span class="check-glyph" aria-hidden="true"></span>Цвет</div></div>
     <div class="folder-display-option-row"><div class="rad" data-folder-display="large">Большой шрифт</div><div class="check folder-color-toggle" id="largeFolderColorToggle" role="checkbox" aria-checked="false" tabindex="0"><span class="check-glyph" aria-hidden="true"></span>Цвет</div></div>
+    <div class="rad" data-folder-display="graphics">Графика</div>
    </div>
    <div class="folder-options-caption">Сценарии</div>
    <div class="pb folder-scenarios" id="folderScenarioOptions">
@@ -1915,7 +1929,7 @@ function cardHTML(id,{showFolderContext=true,asLargeFolderBlock=false}={}){
   if(id==='root'&&!S.startPublished&&!S.fresh) return `<article class="card is-article is-start-cover" data-id="root"><div class="cbody">${kheadHTML()}</div></article>`;
   const cr=cardCrumbsOf(id);
   const crumbs = crumbMarkup(cr,'crumbs-top');
-  const largeTiles=S.mode==='feed'&&(S.fv==='now'||asLargeFolderBlock);
+  const largeTiles=S.mode==='feed'&&(S.fv==='now'||S.fv==='graphics'||asLargeFolderBlock);
   const largeInline=S.mode==='feed'&&S.fv==='large';
   const folderPath=cr.filter(parent=>parent.id!=='root');
   const folderCrumbs=folderPath.length?crumbMarkup(folderPath,'crumbs-top'):'';
@@ -1952,6 +1966,7 @@ function renderContent(){
   $('.content').classList.toggle('folder-large-only', S.mode==='feed'&&S.fv==='large');
   $('.content').classList.toggle('folder-large-color', S.mode==='feed'&&S.fv==='large'&&largeFolderColor);
   $('.content').classList.toggle('folder-now-color', S.mode==='feed'&&S.fv==='now'&&nowFolderColor);
+  $('.content').classList.toggle('folder-graphics', S.mode==='feed'&&S.fv==='graphics');
   $('.content').classList.toggle('feed-start-indent', S.feedStartIndent);
   syncFreshHints();
   if(S.fresh){ scroller.innerHTML = cardHTML('root'); syncIndexGroups(scroller); layoutAllCrumbs(); observeDocumentOutlines(); syncDocumentOutline(); updateSticky(); return; }
