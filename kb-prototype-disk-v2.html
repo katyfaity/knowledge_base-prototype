@@ -286,7 +286,15 @@ svg{display:block}
 .doc-folder-actions .doc-folder-icon-glyph{font-size:24px;line-height:24px}
 .card{background:#fff;border-radius:12px;margin:0 0 6px;position:relative;box-shadow:0 0 8px rgba(0,0,0,.06)}
 .card.is-article .copts{top:10px;right:6px}
-.card.root-level-article .cbody{padding-top:32px}
+.card.root-level-article .cbody{padding-top:40px}
+.card.is-article:not([data-id="root"]) .cbody>h1,
+.card.is-article:not([data-id="root"]) .large-article-content>:not(.crumbs-top):not(.doc-page-layout),
+.card.is-article:not([data-id="root"]) .doc-article-content>h1,
+.card.is-article:not([data-id="root"]) .doc-article-content>p,
+.card.is-article:not([data-id="root"]) .doc-article-content>h2,
+.card.is-article:not([data-id="root"]) .doc-article-content>h3,
+.card.is-article:not([data-id="root"]) .doc-article-content>ul,
+.card.is-article:not([data-id="root"]) .doc-article-content>ol{max-width:calc(100% - 52px)!important}
 .card.is-article .crumbs-top{transform:translateY(-6px);margin-bottom:8px}
 
 .large-folder-context{box-sizing:border-box;width:calc(100% + 2 * var(--pad));max-width:none!important;margin:0 calc(-1 * var(--pad)) 24px;padding:0 var(--pad) 24px}
