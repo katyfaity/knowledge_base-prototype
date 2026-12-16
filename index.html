@@ -2089,7 +2089,7 @@ function syncArticleOptionPositions(){
     if(context){
       const cardRect=card.getBoundingClientRect();
       const contextRect=context.getBoundingClientRect();
-      options.style.top=`${Math.max(10,contextRect.bottom-cardRect.top+8)}px`;
+      options.style.top=`${Math.max(10,contextRect.bottom-cardRect.top+14)}px`;
       card.classList.add('options-over-article');
     }else{
       options.style.top='';
