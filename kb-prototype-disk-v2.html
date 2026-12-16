@@ -227,6 +227,7 @@ svg{display:block}
 .tact span[title="Действия"]{position:relative;overflow:visible}
 .trow .tact span[title="Действия"] .clk{left:auto;right:0}
 .trow .tree-hdot{position:absolute;top:15.5px;transform:translateY(-50%);z-index:4}
+.trow .tree-arrow-hint{left:var(--tree-arrow-left)}
 .tact span:hover{color:#313e78}
 
 
@@ -1558,7 +1559,7 @@ const TREE = N('Стандарты интерфейса',{id:'root',open:true,h1
     N('Экраны-заставки: правила проектирования стартовых, загрузочных, приветственных и информационных экранов для веб- и мобильных приложений Saby',{id:'splash',outline:true}),
     N('Компоновочные решения',{id:'layout',folder:true},kids('Сетка','Карточки')),
     N('Элементы навигации',{},kids('Вкладки','Хлебные крошки')),
-    N('Окна и диалоги',{folder:true},[
+    N('Окна и диалоги',{id:'dialogs',folder:true},[
       ...kids('Диалоги','Всплывающие панели'),
       N('Модальные окна',{id:'modal_windows',folder:true},[
         N('Подтверждение действий',{id:'action_confirmation'})
@@ -1839,9 +1840,10 @@ function renderToc(){
     const tx = isRoot ? 32 : 32 + 19.5*(depth-1);
     const ic = n.folder ? (n.open?ARR.triD:ARR.triR) : ARR.chev;
     const arrow = isRoot||!expandable ? '' : `<span class="tw${!n.folder&&!n.open?' closed':''}" data-tw="${n.id}" style="left:${tx-20}px">${ic}</span>`;
+    const arrowHint = ['dialogs','demo_uneven'].includes(n.id) && expandable ? `<i class="clk tree-arrow-hint" style="--tree-arrow-left:${tx-23}px">${CLICK_IC}</i>` : '';
     return `<div class="tnode">
       <div class="trow${isRoot?' root':''}${n.dim?' dim':''}${S.current===n.id?' active':''}" data-id="${n.id}" style="padding-left:${tx}px" title="${n.title}">
-        ${isRoot?(kbLook().logo===false?`<span class="rbk">${BOOK}</span>`:`<img src="${ASSET.root}">`):arrow}
+        ${isRoot?(kbLook().logo===false?`<span class="rbk">${BOOK}</span>`:`<img src="${ASSET.root}">`):arrow}${arrowHint}
         <span class="tt">${n.title}</span>
         <span class="tact"><span title="Создать"><svg width="12" height="12" viewBox="0 0 12 12" fill="none" xmlns="http://www.w3.org/2000/svg">
 <path d="M12 6.98438H6.98438V12H5.01562V6.98438H0V4.96875H5.01562V0H6.98438V4.96875H12V6.98438Z" fill="currentColor"/>
