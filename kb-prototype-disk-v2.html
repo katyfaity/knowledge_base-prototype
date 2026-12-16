@@ -2037,7 +2037,9 @@ function cardHTML(id,{showFolderContext=true,asLargeFolderBlock=false}={}){
   const hierarchyRoot=largeInline&&!n.folder&&id!=='root'?hierarchyRootFolderOf(id):null;
   const contextFolder=largeInline&&showFolderContext?hierarchyRoot:null;
   const showContext=!!contextFolder;
-  const articlePath=hierarchyRoot?hierarchyCrumbsOf(id,hierarchyRoot):cr;
+  // У первой статьи после «уровня перелома» крошки продолжаются от этого уровня.
+  // Для следующих карточек крупный контекст уже скрыт, поэтому показываем полный путь от корня.
+  const articlePath=hierarchyRoot?(showFolderContext?hierarchyCrumbsOf(id,hierarchyRoot):cr):cr;
   const articleCrumbs=articlePath.length?crumbMarkup(articlePath,'crumbs-top'):'';
   const articleHead=id==='root'?kheadHTML():n.folder?`${largeTiles?folderCrumbs:''}<h1>${n.h1||n.title}</h1>`:`${articleCrumbs}<h1${largeInline?` data-article-context="${id}"`:''}>${n.h1||n.title}</h1>`;
   const documentFolderTable=n.folder&&S.mode==='doc'?documentFolderTableHTML(id):'';
