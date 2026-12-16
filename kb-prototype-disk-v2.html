@@ -1561,7 +1561,7 @@ const TREE = N('Стандарты интерфейса',{id:'root',open:true,h1
     N('Экраны-заставки: правила проектирования стартовых, загрузочных, приветственных и информационных экранов для веб- и мобильных приложений Saby',{id:'splash',outline:true}),
     N('Компоновочные решения',{id:'layout',folder:true},kids('Сетка','Карточки')),
     N('Элементы навигации',{},kids('Вкладки','Хлебные крошки')),
-    N('Окна и диалоги',{id:'dialogs',folder:true},[
+    N('Окна и диалоги',{id:'dialogs',folder:true,break:true},[
       ...kids('Диалоги','Всплывающие панели'),
       N('Модальные окна',{id:'modal_windows',folder:true},[
         N('Подтверждение действий',{id:'action_confirmation'})
@@ -2508,17 +2508,13 @@ function elFor(id){
 function feedHTML(){
   if(S.fv==='large'){
     const articles=ORDER.filter(id=>id==='root'||!BY[id].folder);
-    const shownLargeFolders=new Set();
-    const hasShownDescendant=folderId=>[...shownLargeFolders].some(shownId=>{
-      let p=PARENT[shownId];while(p){if(p.id===folderId)return true;p=PARENT[p.id];}
-      return false;
-    });
+    const shownBreakFolders=new Set();
     return articles.map(id=>{
       if(id==='root')return cardHTML(id,{showFolderContext:false});
-      let parent=PARENT[id];while(parent&&!parent.folder)parent=PARENT[parent.id];
-      const folderId=parent?.id||null;
-      const showFolderContext=!!folderId&&!shownLargeFolders.has(folderId)&&!hasShownDescendant(folderId);
-      if(showFolderContext)shownLargeFolders.add(folderId);
+      const breakFolder=hierarchyRootFolderOf(id);
+      const breakFolderId=breakFolder?.id||null;
+      const showFolderContext=!!breakFolderId&&!shownBreakFolders.has(breakFolderId);
+      if(showFolderContext)shownBreakFolders.add(breakFolderId);
       return cardHTML(id,{showFolderContext});
     }).join('');
   }
