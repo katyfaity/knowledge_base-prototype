@@ -1544,12 +1544,12 @@ ${P('Если стандартного решения недостаточно, 
 }
 
 let uid=0;
-const N = (title, opts={}, children=[]) => ({id:opts.id||('n'+(++uid)), title, children, open:!!opts.open, html:opts.html, h1:opts.h1, dim:opts.dim, folder:!!opts.folder, pure:!!opts.folder && !opts.html, outline:!!opts.outline});
+const N = (title, opts={}, children=[]) => ({id:opts.id||('n'+(++uid)), title, children, open:!!opts.open, html:opts.html, h1:opts.h1, dim:opts.dim, folder:!!opts.folder, pure:!!opts.folder && !opts.html, outline:!!opts.outline, break:!!opts.break});
 const kids = (...t) => t.map(x=>N(x));
 
 const TREE = N('Стандарты интерфейса',{id:'root',open:true,h1:'О базе знаний'},[
   N('Интерфейсный фреймворк. Контролы',{id:'fw',folder:true,open:true,html:FRAMEWORK_TEXT},[
-    N('Переменные и палитры',{id:'vars',folder:true,open:true,html:VARS_TEXT,dim:true},[
+    N('Переменные и палитры',{id:'vars',folder:true,open:true,html:VARS_TEXT,dim:true,break:true},[
       N('Глобальные переменные',{id:'globals',open:true,html:GLOBALS_TEXT,outline:true},[
         N('Отступы',{id:'offsets'}), N('Размеры изображений')
       ]),
@@ -1655,7 +1655,7 @@ const TREE = N('Стандарты интерфейса',{id:'root',open:true,h1
     ]),
     N('Проверка навигации',{id:'demo_mixed_article3',html:`<p class="lead">Дополнительные рекомендации по проверке навигации.</p>${P('Проверьте порядок элементов и убедитесь, что путь остаётся понятным в каждом разделе.')}`})
   ]),
-  N('Документы',{id:'docs',folder:true},[
+  N('Документы',{id:'docs',folder:true,break:true},[
     N('Руководства по публикации',{id:'demo_article_1',folder:true},[
       N('Подготовка материалов',{id:'demo_article_2',folder:true},[
         N('Проверка содержания',{id:'demo_article_3',folder:true},[
@@ -1717,9 +1717,10 @@ function syncIndexGroups(root=document){
 const crumbsOf = id => { const r=[]; let p=PARENT[id]; while(p){ r.unshift(p); p=PARENT[p.id]; } return r; };
 const cardCrumbsOf = id => crumbsOf(id).filter(node=>node.id!=='root');
 const folderParentsOf = id => cardCrumbsOf(id).filter(node=>node.folder);
-// Внутри категории первый вложенный раздел — это «уровень перелома»:
-// его заголовок показывается крупно, а более глубокие папки остаются в крошках.
-const hierarchyRootFolderOf = id => { const folders=folderParentsOf(id); return folders[1]||folders[0]||null; };
+// У каждой иерархии может быть явная «точка перелома». Её заголовок показывается
+// крупно, а более глубокие папки остаются в крошках. Для старых веток без явной
+// настройки сохраняем прежний fallback — второй уровень.
+const hierarchyRootFolderOf = id => { const folders=folderParentsOf(id); return folders.find(node=>node.break)||folders[1]||folders[0]||null; };
 const hierarchyCrumbsOf = (id,rootFolder) => { const path=cardCrumbsOf(id), i=rootFolder?path.findIndex(node=>node.id===rootFolder.id):-1; return i>=0?path.slice(i+1):path; };
 
 function crumbMarkup(path, cls){
