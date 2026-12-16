@@ -1743,31 +1743,16 @@ function layoutCrumb(el){
   const screenRoot=el.classList.contains('screen-crumbs')&&path[0]?.id==='root';
   const widths=path.map((p,i)=>crumbTextWidth(p.title,font)+(screenRoot&&i===0?25:0)), sep=16, ell=18, available=track.clientWidth;
   const show=new Set(path.map((_,i)=>i));
-  // Сначала стараемся оставить весь путь. Длинные отдельные крошки могут
-  // сжаться и показать собственное троеточие, поэтому не удаляем их раньше
-  // времени ради общей кнопки «…».
-  const minWidths=path.map((_,i)=>screenRoot&&i===0?44:32);
-  const minRequired=hidden=>[...show].reduce((sum,i)=>sum+minWidths[i],0)+Math.max(0,show.size-1)*sep+(hidden?ell+sep:0);
-  if(path.length>2&&minRequired(false)>available){
-    for(let i=path.length-2;i>0;i--){
-      show.delete(i);
-      if(minRequired(true)<=available) break;
-    }
+  // Средние крошки могут ужаться и показать собственное троеточие. Поэтому
+  // не считаем их всегда по полной ширине: иначе путь сокращается слишком рано.
+  const layoutWidth=i=>i===0||i===path.length-1?widths[i]:Math.min(widths[i],180);
+  const fits=()=>[...show].reduce((sum,i)=>sum+layoutWidth(i),0)+Math.max(0,show.size-1)*sep+(show.size<path.length?ell:0)<=available;
+  let shortened=false;
+  if(!fits()&&path.length>2){
+    shortened=true;
+    for(let i=path.length-2;i>0&&!fits();i--) show.delete(i);
   }
   const visible=[...show].sort((a,b)=>a-b), hasHidden=visible.length<path.length;
-  const linkBudget=Math.max(0,available-Math.max(0,visible.length-1)*sep-(hasHidden?ell+sep:0));
-  const naturalWidth=visible.reduce((sum,i)=>sum+widths[i],0);
-  const compressed=naturalWidth>linkBudget;
-  const targetWidths=new Map();
-  if(compressed){
-    const mins=visible.map(i=>Math.min(minWidths[i],widths[i]));
-    const shrinkable=visible.map((i,pos)=>Math.max(0,widths[i]-mins[pos]));
-    const totalShrinkable=shrinkable.reduce((sum,w)=>sum+w,0);
-    visible.forEach((i,pos)=>{
-      const target=totalShrinkable?widths[i]-(naturalWidth-linkBudget)*shrinkable[pos]/totalShrinkable:mins[pos];
-      targetWidths.set(i,Math.max(mins[pos],target));
-    });
-  }
   track.replaceChildren();
   const addSep=()=>{const s=document.createElementNS('http://www.w3.org/2000/svg','svg');s.setAttribute('class','ico s cr-sep');s.setAttribute('viewBox','0 0 20 20');s.setAttribute('aria-hidden','true');s.innerHTML='<use href="#i-chev"/>';track.append(s);};
   let ellipsisInserted=false;
@@ -1778,7 +1763,6 @@ function layoutCrumb(el){
       track.append(b); addSep(); ellipsisInserted=true;
     }
     const a=document.createElement('a'); a.className='cr-link'+(i===0?' first':'')+(i===path.length-1?' last':''); a.dataset.go=path[i].id; a.title=path[i].title;
-    if(compressed){ a.style.width=`${targetWidths.get(i)}px`; a.style.flex='0 0 auto'; a.style.minWidth='0'; }
     if(screenRoot&&i===0){
       a.classList.add('kb-root-crumb');
       const icon=document.createElementNS('http://www.w3.org/2000/svg','svg'); icon.setAttribute('viewBox','0 0 20 15'); icon.setAttribute('fill','none'); icon.setAttribute('aria-hidden','true');
