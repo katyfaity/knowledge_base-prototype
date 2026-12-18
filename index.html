@@ -465,6 +465,7 @@ table.vt{border-collapse:collapse;width:100%;font-size:14px;margin:8px 0 20px}
 .card[data-id="root"] .root-body-actions{position:absolute;top:6px;right:calc(6px - var(--pad));float:none;width:auto;height:32px;margin:0;opacity:0;pointer-events:none;z-index:20}
 .card[data-id="root"]:hover .root-body-actions{opacity:1;pointer-events:auto}
 .card[data-id="root"] .root-body-zone:hover .root-body-actions{opacity:1;pointer-events:auto}
+.card[data-id="root"] .khead:hover ~ .root-body-zone .root-body-actions{opacity:0!important;pointer-events:none!important}
 .root-head-settings{position:absolute;top:6px;right:12px;width:24px;height:24px;display:grid;place-items:center;color:#656c87;opacity:0;transition:opacity .12s,color .1s;z-index:3}
 .root-head-settings:hover{color:#1e5391}
 .root-head-settings svg{width:19px;height:20px}
@@ -2274,7 +2275,7 @@ function updateSticky(){
       const nextHeading=headingOf(cards[i+1]);
       if(!nextHeading||nextHeading.getBoundingClientRect().top>sb.bottom){ footerGap=true; break; }
     }
-    $('#sbar').classList.toggle('notitle', (!!h&&h.getBoundingClientRect().bottom>sb.top+1)||footerPassed||footerGap); }
+    $('#sbar').classList.toggle('notitle', (!!h&&h.getBoundingClientRect().top>sb.bottom)||footerPassed||footerGap); }
   const n=BY[tid]; const t=tid==='root'?rootH1():(n.h1||n.title);
   if($('#sbarTitle').textContent!==t) $('#sbarTitle').textContent=t;
   const path=crumbsOf(tid), key=path.map(p=>p.id).join(',');
