@@ -297,7 +297,12 @@ svg{display:block}
 .card.is-article:not([data-id="root"]) .doc-article-content>ol{max-width:calc(100% - 52px)!important}
 .card.is-article .crumbs-top{transform:translateY(-6px);margin-bottom:8px}
 
-.large-folder-context{box-sizing:border-box;width:calc(100% + 2 * var(--pad));max-width:none!important;margin:0 calc(-1 * var(--pad)) 24px;padding:0 var(--pad) 24px}
+.large-folder-context{box-sizing:border-box;width:calc(100% + 2 * var(--pad));max-width:none!important;margin:0 calc(-1 * var(--pad)) 24px;padding:0 var(--pad) 24px;position:relative}
+.folder-head-settings{position:absolute;top:6px;right:12px;width:24px;height:24px;display:grid;place-items:center;color:#656c87;opacity:0;transition:opacity .12s,color .1s;z-index:3}
+.folder-head-settings:hover{color:#1e5391}
+.folder-head-settings svg{width:19px;height:20px}
+.large-folder-context:hover .folder-head-settings{opacity:1}
+.card:has(>.cbody > .large-folder-context:hover)>.copts{opacity:0!important;pointer-events:none}
 .content.folder-large-only .large-folder-context{margin-bottom:12px;padding-bottom:12px}
 .large-folder-context .crumbs-top{height:20px;max-width:none;margin-bottom:4px;padding-right:112px}
 .card .large-folder-context h1{max-width:none;margin:0;font-size:40px;line-height:1.1}
@@ -2060,7 +2065,7 @@ function cardHTML(id,{showFolderContext=true,asLargeFolderBlock=false}={}){
   let articleBody=S.fresh&&id==='root'?freshBody():n.html;
   const rootBodyActions=id==='root'?`<div class="copts root-body-actions"><button title="Ссылка на статью">${ICON.link}</button><button title="Редактировать">${FPEN}</button><button title="Еще"><svg width="5" height="18" viewBox="0 0 5 18" fill="none"><circle cx="2.5" cy="2" r="2" fill="#656C87"/><circle cx="2.5" cy="9" r="2" fill="#656C87"/><circle cx="2.5" cy="16" r="2" fill="#656C87"/></svg></button></div>`:'';
   const contextCrumbs=contextFolder?cardCrumbsOf(contextFolder.id):[];
-  let inlineFolder=contextFolder?`<section class="large-folder-context" data-folder-context="${contextFolder.id}">${contextCrumbs.length?crumbMarkup(contextCrumbs,'crumbs-top'):''}<h1>${contextFolder.h1||contextFolder.title}</h1></section>`:'';
+  let inlineFolder=contextFolder?`<section class="large-folder-context" data-folder-context="${contextFolder.id}">${contextCrumbs.length?crumbMarkup(contextCrumbs,'crumbs-top'):''}<h1>${contextFolder.h1||contextFolder.title}</h1><button class="folder-head-settings" type="button" data-folder-head-settings title="Настройки" aria-label="Настройки">${ICON.settings.replace("#656C87","currentColor")}</button></section>`:'';
   const hasContextLayout=largeInline;
   let pageContent=id==='root'?`${articleHead}<div class="root-body-zone">${rootBodyActions}<h1 class="root-article-title">О базе знаний</h1>${articleBody}</div>`:n.folder?`${articleHead}${documentFolderTable}`:hasContextLayout?`${inlineFolder}<div class="large-article-content">${articleHead}${articleBody}</div>`:`${articleHead}${articleBody}`;
   if(n.outline&&id!=='root'&&!S.fresh){
@@ -2252,7 +2257,7 @@ function updateSticky(){
   if(S.mode==='feed' && on && scroller.scrollTop>0){ const sbB=$('#sbar').getBoundingClientRect().bottom; let fid=null;
     for(const ch of scroller.children){ const r=ch.getBoundingClientRect(); if(r.top<sbB && r.bottom>sbB){ if(ch.matches('.card')) fid = r.top < sbB-8 ? ch.dataset.id : null; break; } }
     if(fid) tid=fid; }
-  { const h=scroller.querySelector(`.card[data-id="${tid}"] h1, .card[data-id="${tid}"] .khead .kt, .large-folder-context[data-folder-context="${tid}"] h1`) || scroller.querySelector(`.card[data-id="${tid}"] h1`), sb=$('#sbar').getBoundingClientRect(), card=scroller.querySelector(`.card[data-id="${tid}"]`), footer=card?.querySelector('.cfoot');
+  { const card=scroller.querySelector(`.card[data-id="${tid}"]`), h=(tid!=='root'&&card?.querySelector(`[data-article-context="${tid}"]`))||scroller.querySelector(`.large-folder-context[data-folder-context="${tid}"] h1`)||card?.querySelector('.khead .kt, h1'), sb=$('#sbar').getBoundingClientRect(), footer=card?.querySelector('.cfoot');
     // У футера есть нижний внутренний отступ. Для sticky-логики важна
     // граница самой строки команд, а не конец всего блока .cfoot.
     const footerRowBottom=ft=>{ if(!ft)return Infinity; const controls=[...ft.children].filter(el=>el.matches('button,.views')); if(!controls.length)return ft.getBoundingClientRect().bottom; return Math.max(...controls.map(el=>el.getBoundingClientRect().bottom)); };
@@ -2269,7 +2274,7 @@ function updateSticky(){
       const nextHeading=headingOf(cards[i+1]);
       if(!nextHeading||nextHeading.getBoundingClientRect().top>sb.bottom){ footerGap=true; break; }
     }
-    $('#sbar').classList.toggle('notitle', (!!h&&h.getBoundingClientRect().top>sb.bottom)||footerPassed||footerGap); }
+    $('#sbar').classList.toggle('notitle', (!!h&&h.getBoundingClientRect().bottom>sb.top+1)||footerPassed||footerGap); }
   const n=BY[tid]; const t=tid==='root'?rootH1():(n.h1||n.title);
   if($('#sbarTitle').textContent!==t) $('#sbarTitle').textContent=t;
   const path=crumbsOf(tid), key=path.map(p=>p.id).join(',');
@@ -2824,6 +2829,7 @@ $('#kbEd').addEventListener('click', e=>{
 document.addEventListener('keydown', e=>{ if(e.key==='Escape' && $('#kbEd').classList.contains('on')) $('#kbEd').classList.remove('on'); });
 $('#tbEdit').addEventListener('click',e=>{ e.stopPropagation(); closeMenus(); if(S.fresh||S.current==='root') return openKbEditor(); toast(`Редактирование: "${titleOf(S.current)}"`); });
 scroller.addEventListener('click',e=>{
+  const folderSettings=e.target.closest('[data-folder-head-settings]'); if(folderSettings){ e.stopPropagation(); return openKBSettings(); }
   const rootSettings=e.target.closest('[data-root-settings]'); if(rootSettings){ e.stopPropagation(); return openKBSettings(); }
   const b=e.target.closest('.copts button'); if(!b) return; e.stopPropagation();
   const id=b.closest('.card').dataset.id;
