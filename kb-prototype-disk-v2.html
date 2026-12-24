@@ -976,8 +976,14 @@ kbd{font:inherit;background:#fff;border:1px solid var(--border);border-radius:4p
 .rpop .mi .clk{left:80px}
 .trow .clk{top:calc(50% - 12px)}
 .clk svg{display:block}
-#proto.folder-display-open:not(.p-reg) .clk:not(.tree-arrow-hint){display:none!important}
+#proto.folder-display-open:not(.p-reg) .clk:not(.tree-arrow-hint,.history-hint){display:none!important}
 #proto:not(.folder-display-open) .tree-arrow-hint{display:none!important}
+/* Пока история пуста, подсказываем, с чего начать переход. */
+.sbar .hgrp button,.pager button,#scroll .idx a[data-go="m1"]{position:relative}
+.history-hint{display:none}
+#proto.history-open:not(.p-reg) #app:not(.fresh) :is(.clk:not(.history-hint),[data-hint="pager"]){display:none!important}
+#proto.history-open:not(.p-reg) #app:not(.fresh) .hgrp.on button:enabled>.history-hint,
+#proto.history-open:not(.p-reg) #app:not(.fresh):not(:has(.hgrp.on button:enabled)) :is(#tocTree .trow,.idx a,#pgNext:enabled)>.history-hint{display:block}
 @keyframes clkp{0%,100%{transform:scale(1)}50%{transform:scale(1.12)}}
 .rtree{flex:1;overflow:auto;padding:12px 6px 16px}
 .rrow{height:30px;display:flex;align-items:center;font-size:15px;border-radius:6px;cursor:pointer;position:relative;white-space:nowrap;padding-right:10px}
@@ -1990,6 +1996,10 @@ document.addEventListener('click',e=>{
 /* Маячок клика: показывает заказчику, куда нажать. CLICK_HINT() - вставить внутрь элемента с position:relative */
 const CLICK_IC=`<svg width="29" height="29" viewBox="0 0 29 29" fill="none" xmlns="http://www.w3.org/2000/svg"><rect opacity="0.5" width="24" height="24" rx="12" fill="#66CCCC"/><path d="M19.3531 27.8899C19.2547 27.8903 19.1586 27.8604 19.0777 27.8045C18.9968 27.7485 18.9349 27.6691 18.9005 27.577L14.259 15.0536C14.2297 14.9691 14.2245 14.8781 14.244 14.7909C14.2635 14.7036 14.3069 14.6234 14.3694 14.5595C14.4319 14.4955 14.511 14.4501 14.5978 14.4286C14.6846 14.407 14.7757 14.41 14.8609 14.4373L27.3794 19.0981C27.4732 19.1333 27.5537 19.1968 27.6097 19.2799C27.6657 19.363 27.6943 19.4615 27.6917 19.5617C27.689 19.6618 27.6552 19.7587 27.5949 19.8387C27.5346 19.9187 27.4509 19.9779 27.3553 20.0081L23.3301 21.2455L27.3264 25.2418C27.4161 25.332 27.4664 25.454 27.4664 25.5812C27.4664 25.7084 27.4161 25.8305 27.3264 25.9207L25.7568 27.4903C25.7118 27.5349 25.6584 27.5702 25.5998 27.5942C25.5411 27.6182 25.4783 27.6303 25.4149 27.6299C25.3516 27.6303 25.2888 27.6182 25.2301 27.5942C25.1714 27.5702 25.1181 27.5349 25.0731 27.4903L21.0623 23.4796L19.8105 27.5481C19.7812 27.6449 19.7222 27.73 19.6418 27.7913C19.5614 27.8527 19.4638 27.8872 19.3627 27.8899H19.3531Z" fill="white"/><path d="M19.3531 27.8899C19.2547 27.8903 19.1586 27.8604 19.0777 27.8045C18.9968 27.7485 18.9349 27.6691 18.9005 27.577L14.259 15.0536C14.2297 14.9691 14.2245 14.8781 14.244 14.7909C14.2635 14.7036 14.3069 14.6234 14.3694 14.5595C14.4319 14.4955 14.511 14.4501 14.5978 14.4286C14.6846 14.407 14.7757 14.41 14.8609 14.4373L27.3794 19.0981C27.4732 19.1333 27.5537 19.1968 27.6097 19.2799C27.6657 19.363 27.6943 19.4615 27.6917 19.5617C27.689 19.6618 27.6552 19.7587 27.5949 19.8387C27.5346 19.9187 27.4509 19.9779 27.3553 20.0081L23.3301 21.2455L27.3264 25.2418C27.4161 25.332 27.4664 25.454 27.4664 25.5812C27.4664 25.7084 27.4161 25.8305 27.3264 25.9207L25.7568 27.4903C25.7118 27.5349 25.6584 27.5702 25.5998 27.5942C25.5411 27.6182 25.4783 27.6303 25.4149 27.6299C25.3516 27.6303 25.2888 27.6182 25.2301 27.5942C25.1714 27.5702 25.1181 27.5349 25.0731 27.4903L21.0623 23.4796L19.8105 27.5481C19.7812 27.6449 19.7222 27.73 19.6418 27.7913C19.5614 27.8527 19.4638 27.8872 19.3627 27.8899H19.3531ZM20.8409 22.1122C20.9042 22.1118 20.967 22.1239 21.0257 22.1479C21.0844 22.1719 21.1377 22.2072 21.1827 22.2518L25.4149 26.484L26.296 25.5788L22.0783 21.361C22.0199 21.3024 21.9776 21.2297 21.9555 21.15C21.9334 21.0703 21.9322 20.9862 21.952 20.9059C21.9718 20.8255 22.0121 20.7517 22.0687 20.6914C22.1254 20.6311 22.1967 20.5865 22.2757 20.5618L25.7086 19.5025L15.5109 15.7036L19.3098 25.911L20.3786 22.4444C20.4026 22.365 20.4467 22.2931 20.5066 22.2358C20.5664 22.1784 20.6401 22.1375 20.7205 22.117L20.8409 22.1122Z" fill="black"/></svg>`;
 const CLICK_HINT=()=>`<i class="clk">${CLICK_IC}</i>`;
+function addHistoryHint(target){
+  target?.insertAdjacentHTML('beforeend','<span class="clk history-hint" aria-hidden="true">'+CLICK_IC+'</span>');
+}
+document.querySelectorAll('#sbar .hgrp button,#tbar .hgrp button,#pager .hgrp button,#pgNext').forEach(addHistoryHint);
 const S = {look:{logo:true,head:true}, fresh:false, mode:'feed', current:'root', acc:true, toc:true, ntf:true, screen:'1600', layout:'default', hist:['root'], hpos:0, feedStartIndent:true, startPublished:true, folderScenario:'mixed-root' };
 const $ = s => document.querySelector(s);
 const scroller = $('#scroll');
@@ -2059,6 +2069,7 @@ function renderToc(){
   };
   setTimeout(placeTreeClicks,0);
   $('#tocTree').innerHTML = S.fresh ? row({id:'root',title:REG.nkb.title,children:[]},0)+`<div class="trow add" id="nAdd" style="padding-left:14px"><svg width="11" height="11" viewBox="0 0 11 11" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M10.5 5.25C10.5 5.46875 10.4297 5.64844 10.2891 5.78906C10.1484 5.92969 9.96875 6 9.75 6H6V9.75C6 9.96875 5.92969 10.1484 5.78906 10.2891C5.64844 10.4297 5.46875 10.5 5.25 10.5C5.03125 10.5 4.85156 10.4297 4.71094 10.2891C4.57031 10.1484 4.5 9.96875 4.5 9.75V6H0.75C0.53125 6 0.351562 5.92969 0.210938 5.78906C0.0703125 5.64844 0 5.46875 0 5.25C0 5.03125 0.0703125 4.85156 0.210938 4.71094C0.351562 4.57031 0.53125 4.5 0.75 4.5H4.5V0.75C4.5 0.53125 4.57031 0.351562 4.71094 0.210938C4.85156 0.0703125 5.03125 0 5.25 0C5.46875 0 5.64844 0.0703125 5.78906 0.210938C5.92969 0.351562 6 0.53125 6 0.75V4.5H9.75C9.96875 4.5 10.1484 4.57031 10.2891 4.71094C10.4297 4.85156 10.5 5.03125 10.5 5.25Z" fill="currentColor"/></svg><span>Добавить</span></div>` : row(TREE,0);
+  addHistoryHint($('#tocTree .trow[data-id="dialogs"]'));
 }
 function placeTreeClicks(){ if(S.fresh) return;
   const root=$('#tocTree .trow.root'), actions=root?.querySelector('.tact span[title="Действия"]');
@@ -2288,6 +2299,7 @@ function renderContent(){
         scroller.innerHTML = cardHTML(S.current);
   }
   syncIndexGroups(scroller);
+  addHistoryHint(scroller.querySelector('.idx a[data-go="m1"]'));
   layoutAllCrumbs(); observeDocumentOutlines(); syncDocumentOutline(); updateSticky();
 }
 function renderFolderViewPreservingPosition(){
@@ -2479,7 +2491,11 @@ document.querySelectorAll('.hb').forEach(b=>b.onclick=()=>histGo(-1));
 document.querySelectorAll('.hf').forEach(b=>b.onclick=()=>histGo(1));
 function syncHist(){ $('#work').classList.toggle('hpage', S.histAt==='page'); $('.content').classList.toggle('hfix', S.histAt==='sbar'); $('#work').classList.toggle('hnone', !S.histAt); updateSticky(); document.querySelectorAll('.hgrp').forEach(g=>g.classList.toggle('on',g.dataset.h===S.histAt)); document.querySelectorAll('[data-hist]').forEach(r=>r.classList.toggle('on',r.dataset.hist===S.histAt)); }
 document.querySelectorAll('[data-hist]').forEach(r=>r.onclick=()=>{ S.histAt = S.histAt===r.dataset.hist ? null : r.dataset.hist; syncHist(); });
-function syncFolderHintScope(){ const sec=$('#folderDisplaySec'); $('#proto').classList.toggle('folder-display-open',!!sec&&!sec.classList.contains('fold')); }
+function syncPanelHints(){
+  const historyOpen=!$('#histSec').classList.contains('fold');
+  $('#proto').classList.toggle('folder-display-open',!$('#folderDisplaySec').classList.contains('fold'));
+  $('#proto').classList.toggle('history-open',historyOpen);
+}
 function initSwitchPanels(){
   const sections=[...document.querySelectorAll('#panel section[data-panel]')];
   const requested=new URLSearchParams(location.search).get('panel');
@@ -2490,10 +2506,14 @@ function initSwitchPanels(){
     if(initial) section.classList.toggle('fold',section!==initial);
     section.querySelector('.ph.exp').onclick=()=>{
       section.classList.toggle('fold');
-      syncFolderHintScope();
+      if(section.dataset.panel==='history' && !section.classList.contains('fold') && !S.histAt){
+        S.histAt='sbar';
+        syncHist();
+      }
+      syncPanelHints();
     };
   }
-  syncFolderHintScope();
+  syncPanelHints();
 }
 initSwitchPanels();
 document.querySelectorAll('[data-folder-scenario]').forEach(option=>option.onclick=()=>{
