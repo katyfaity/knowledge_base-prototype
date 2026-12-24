@@ -686,8 +686,9 @@ table.vt{border-collapse:collapse;width:100%;font-size:14px;margin:8px 0 20px}
 .sbar .sb button{width:32px;height:32px;display:grid;place-items:center;border-radius:50%}
 .sbar .sb button{color:#656c87;transition:color .1s}
 .sbar .sb button:hover{color:#1e5391}
-.pager{position:absolute;right:20px;bottom:14px;display:flex;align-items:center;gap:8px;z-index:10}
-.pager .hgrp.on,.pager-nav{display:flex;align-items:center;height:28px;background:#f8f8f8;border-radius:12px;filter:drop-shadow(0 0 3px rgba(0,0,0,.1))}
+.pager{position:absolute;right:20px;bottom:14px;z-index:10;display:flex;align-items:center;height:28px;background:#f8f8f8;border-radius:12px;filter:drop-shadow(0 0 3px rgba(0,0,0,.1))}
+.pager .hgrp.on,.pager-nav{display:flex;align-items:center}
+.pager .hgrp button:disabled,.pager .hgrp button:disabled+i{display:none}
 .pager button{height:28px;padding:0 8px;display:grid;place-items:center;color:#656c87}
 .pager-nav button>svg{width:16px;height:16px;padding:0 2px;box-sizing:border-box;object-fit:none;overflow:visible}
 .pager button:hover:not([disabled]){color:#313e78}
@@ -1475,7 +1476,7 @@ kbd{font:inherit;background:#fff;border:1px solid var(--border);border-radius:4p
      <div id="scroll"></div>
      <div class="bshadow" id="bshadow"></div>
      <div class="pager" id="pager"><span class="hdot" data-hint="pager" style="position:absolute;right:-3px;top:-4px;z-index:2"></span>
-      <span class="hgrp" data-h="pager" role="group" aria-label="История действий"><button class="hb" title="Назад по истории"><svg width="16" height="12" aria-hidden="true"><use href="#i-history-back"/></svg></button><i></i><button class="hf" title="Вперед по истории"><svg width="16" height="12" aria-hidden="true"><use href="#i-history-forward"/></svg></button></span>
+      <span class="hgrp" data-h="pager" role="group" aria-label="История действий"><button class="hb" title="Назад по истории"><svg width="16" height="12" aria-hidden="true"><use href="#i-history-back"/></svg></button><i></i><button class="hf" title="Вперед по истории"><svg width="16" height="12" aria-hidden="true"><use href="#i-history-forward"/></svg></button><i></i></span>
       <span class="pager-nav" role="group" aria-label="Навигация по статьям">
       <button id="pgTop" title="К началу"><svg width="12" height="9" viewBox="0 0 12 9" fill="none" xmlns="http://www.w3.org/2000/svg">
 <path d="M6 3L12 9H10L6 5L2 9H0L6 3ZM0 1V0H12V1H0Z" fill="currentColor"/>
@@ -1607,10 +1608,10 @@ kbd{font:inherit;background:#fff;border:1px solid var(--border);border-radius:4p
   <section class="pg fold" id="histSec" data-panel="history">
    <div class="ph exp" id="histExp">Кнопки истории действий<svg class="expch" width="10" height="6" viewBox="0 0 10 6" fill="none"><path d="M1 1l4 4 4-4" stroke="#8991A9" stroke-width="1.2"/></svg></div>
    <div class="pb" id="hists">
-    <div class="rad" data-hist="page" hidden>В шапке страницы</div>
+    <div class="rad" data-hist="pager">В пейджинге</div>
     <div class="rad" data-hist="sbar">В шапке контента</div>
     <div class="rad" data-hist="tbar">В тулбаре</div>
-    <div class="rad" data-hist="pager">В пейджинге</div>
+    <div class="rad" data-hist="page" hidden>В шапке страницы</div>
    </div>
   </section>
   
@@ -2510,7 +2511,8 @@ function syncPanelHints(){
 function initSwitchPanels(){
   const sections=[...document.querySelectorAll('#panel section[data-panel]')];
   const requested=new URLSearchParams(location.search).get('panel');
-  S.histAt=requested==='history'?'sbar':null;
+  const firstHistoryOption=$('#hists [data-hist]:not([hidden])').dataset.hist;
+  S.histAt=requested==='history'?firstHistoryOption:null;
   const initial=sections.find(section=>section.dataset.panel===requested);
   // Ссылка задаёт только начальное состояние. Дальше блоки раскрываются независимо.
   for(const section of sections){
@@ -2518,7 +2520,7 @@ function initSwitchPanels(){
     section.querySelector('.ph.exp').onclick=()=>{
       section.classList.toggle('fold');
       if(section.dataset.panel==='history' && !section.classList.contains('fold') && !S.histAt){
-        S.histAt='sbar';
+        S.histAt=firstHistoryOption;
         syncHist();
       }
       syncPanelHints();
