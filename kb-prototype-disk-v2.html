@@ -2477,13 +2477,13 @@ const histGo = d => { const p=S.hpos+d; if(p<0||p>=S.hist.length) return; S.hpos
 $('#btnBack').onclick=()=>setDScreen('reg');
 document.querySelectorAll('.hb').forEach(b=>b.onclick=()=>histGo(-1));
 document.querySelectorAll('.hf').forEach(b=>b.onclick=()=>histGo(1));
-S.histAt=null;
 function syncHist(){ $('#work').classList.toggle('hpage', S.histAt==='page'); $('.content').classList.toggle('hfix', S.histAt==='sbar'); $('#work').classList.toggle('hnone', !S.histAt); updateSticky(); document.querySelectorAll('.hgrp').forEach(g=>g.classList.toggle('on',g.dataset.h===S.histAt)); document.querySelectorAll('[data-hist]').forEach(r=>r.classList.toggle('on',r.dataset.hist===S.histAt)); }
 document.querySelectorAll('[data-hist]').forEach(r=>r.onclick=()=>{ S.histAt = S.histAt===r.dataset.hist ? null : r.dataset.hist; syncHist(); });
 function syncFolderHintScope(){ const sec=$('#folderDisplaySec'); $('#proto').classList.toggle('folder-display-open',!!sec&&!sec.classList.contains('fold')); }
 function initSwitchPanels(){
   const sections=[...document.querySelectorAll('#panel section[data-panel]')];
   const requested=new URLSearchParams(location.search).get('panel');
+  S.histAt=requested==='history'?'sbar':null;
   const initial=sections.find(section=>section.dataset.panel===requested);
   // Ссылка задаёт только начальное состояние. Дальше блоки раскрываются независимо.
   for(const section of sections){
