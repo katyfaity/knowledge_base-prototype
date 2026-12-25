@@ -2519,7 +2519,7 @@ function initSwitchPanels(){
   const initial=sections.find(section=>section.dataset.panel===requested);
   // Ссылка задаёт только начальное состояние. Дальше блоки раскрываются независимо.
   for(const section of sections){
-    if(initial) section.classList.toggle('fold',section!==initial);
+    if(initial || requested==='none') section.classList.toggle('fold',section!==initial);
     section.querySelector('.ph.exp').onclick=()=>{
       section.classList.toggle('fold');
       if(section.dataset.panel==='history' && !section.classList.contains('fold') && !S.histAt){
