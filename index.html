@@ -567,7 +567,7 @@ svg{display:block}
 .screen-crumbs .cr-track{align-items:baseline}
 .screen-crumbs .cr-sep{align-self:center}
 .screen-crumbs .kb-root-crumb>span:last-child{align-self:baseline}
-.screen-crumbs .cr-link.kb-root-crumb{display:inline-flex;align-items:center;gap:5px;color:#000;height:20px;font-size:16px;line-height:16px;font-weight:600;flex:none;min-width:max-content;overflow:visible;text-overflow:clip}
+.screen-crumbs .cr-link.kb-root-crumb{display:inline-flex;align-items:center;gap:5px;color:#313e78;height:20px;font-size:16px;line-height:16px;font-weight:700;font-variation-settings:"wght" 700;flex:none;min-width:max-content;overflow:visible;text-overflow:clip}
 .screen-crumbs .kb-root-crumb img{display:block;align-self:flex-start;flex:none;width:16px;height:16px;border-radius:2px}
 .screen-crumbs .kb-root-crumb .rbk{display:flex;flex:none}
 .cr-link.fade:after{content:"";position:absolute;right:0;top:0;bottom:0;width:12px;background:linear-gradient(90deg,transparent,var(--crumb-bg,#fff));pointer-events:none}
@@ -676,9 +676,9 @@ table.vt{border-collapse:collapse;width:100%;font-size:14px;margin:8px 0 20px}
 .work:not(.hpage) .sbar>.st,.work:not(.hpage) .sbar>.sb{transform:translateY(-4px)}
 .sbar.notitle .stt{visibility:hidden}
 .sbar .stt{font-size:24px;font-weight:600;line-height:28px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;letter-spacing:-.01em}
-.sbar .scrumbs{position:relative;display:none;min-width:0;font-size:12px;line-height:16px;color:var(--label);white-space:nowrap;overflow:visible;align-items:center}
+.sbar .scrumbs{position:relative;display:none;min-width:0;font-size:14px;line-height:16px;color:var(--label);white-space:nowrap;overflow:visible;align-items:center}
 .wtop{container-type:inline-size}
-.wcrumbs{--pad:var(--kpad);position:relative;flex:1 1 auto;min-width:0;margin-left:calc(4px + var(--pad));margin-right:12px;display:flex;align-items:center;font-size:12px;line-height:16px;color:var(--label);white-space:nowrap;overflow:visible;visibility:hidden}
+.wcrumbs{--pad:var(--kpad);position:relative;flex:1 1 auto;min-width:0;margin-left:var(--pad);margin-right:12px;display:flex;align-items:center;font-size:14px;line-height:16px;color:var(--label);white-space:nowrap;overflow:visible;visibility:hidden}
 .wcrumbs>.cr-component{flex:1 1 0;width:100%;min-width:0}
 .toc-collapsed .wcrumbs.show{visibility:visible}
 /* режим документа: крошек в карточке нет никогда (при свернутом оглавлении они в шапке) */
@@ -1953,7 +1953,7 @@ function layoutCrumb(el){
   const screenRoot=el.classList.contains('screen-crumbs')&&path[0]?.id==='root';
   // Сначала резервируем полное название базы, логотип и отступ между ними.
   const widths=path.map((p,i)=>screenRoot&&i===0
-    ? crumbTextWidth(p.title,`600 16px ${cs.fontFamily}`)+16+5
+    ? crumbTextWidth(p.title,`700 16px ${cs.fontFamily}`)+16+5
     : crumbTextWidth(p.title,font));
   const sep=16, ell=18, available=track.clientWidth;
   const show=new Set(path.map((_,i)=>i));
