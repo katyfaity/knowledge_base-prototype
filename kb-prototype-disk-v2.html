@@ -333,7 +333,7 @@ svg{display:block}
 .acc .logowrap{position:absolute;left:4px;top:3px;width:192px;height:40px;overflow:hidden;z-index:1;pointer-events:none}
 .acc .logowrap svg{display:block}
 .acc.collapsed .logowrap{width:48px}
-.burg{position:absolute;left:14px;top:44px;width:28px;height:28px;border-radius:50%;display:grid;place-items:center;z-index:3;cursor:pointer!important}
+.burg{position:absolute;left:14px;top:calc(var(--top-row-height) + var(--sticky-row-height) / 2 - 14px);width:28px;height:28px;border-radius:50%;display:grid;place-items:center;z-index:3;cursor:pointer!important}
 .acc.collapsed .burg{left:14.5px}
 .burg *{cursor:pointer!important}
 .burg>span{grid-area:1/1;display:grid;place-items:center}
@@ -344,7 +344,7 @@ svg{display:block}
 .acc.collapsed .burg:hover .b2{display:grid}
 .acc.collapsed .logowrap path:nth-of-type(3),.acc.collapsed .logowrap rect:nth-of-type(2),.acc.collapsed .logowrap g{display:none}
 .acc .brand{position:absolute;left:52px;top:4px;font-size:22px;line-height:36px;color:#333;letter-spacing:-.02em}
-.acc .org{position:absolute;left:52px;top:53px;display:flex;align-items:center;gap:17px;color:var(--label);font-size:11px;letter-spacing:.14em;text-transform:uppercase;white-space:nowrap}
+.acc .org{position:absolute;left:52px;top:var(--top-row-height);height:var(--sticky-row-height);line-height:14px;padding-top:2px;display:flex;align-items:center;color:var(--label);font-size:11px;letter-spacing:.14em;text-transform:uppercase;white-space:nowrap}
 .acc .selblock{position:absolute;left:4px;top:279px;width:192px;height:79px;border-radius:8px;background:#f2f2f2}
 .acc .marker{position:absolute;left:0;top:324px;width:3px;height:29px;border-radius:0 3px 3px 0;background:var(--primary)}
 .ai{position:absolute;left:0;width:200px;height:40px;display:flex;align-items:center;font-size:16px;color:#000;white-space:nowrap}
@@ -390,7 +390,7 @@ svg{display:block}
 .pill:hover{border-color:#c9cdd4}
 .pill .hint{position:absolute;width:9px;height:9px;border-radius:50%;background:var(--hint);top:-4px;right:-5px}
 .search{flex:0 1 450px;min-width:160px;height:26px;border:1px solid var(--pale);border-radius:13px;background:#fff;display:flex;align-items:center;padding:0 12px;font-size:14px;margin:0 12px 0 auto}
-.search input{border:0;outline:0;font:inherit;flex:1;color:#000;background:none}
+.search input{border:0;outline:0;font:inherit;padding:0 2px 1px;flex:1;color:#000;background:none}
 .search input::placeholder{color:#b5b9c6}
 .wtop .filter{color:var(--label);margin-right:10px}
 .wbody{flex:1;display:flex;min-height:0}
@@ -701,10 +701,11 @@ table.vt{border-collapse:collapse;width:100%;font-size:14px;margin:8px 0 20px}
 .bshadow.on{display:block}
 .sbar .st{min-width:0;display:flex;flex-direction:column;justify-content:center}
 .sbar.notitle .stt{visibility:hidden}
-.sbar .stt{font-size:24px;font-weight:600;line-height:28px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;letter-spacing:-.01em}
+/* Базовые линии Inter от верха страницы: название 30px, поиск 28px, вторая строка 67px. */
+.sbar .stt{font-size:24px;font-weight:600;height:28px;line-height:22px;white-space:nowrap;overflow:hidden;overflow:clip;overflow-clip-margin:5px;text-overflow:ellipsis;letter-spacing:-.01em}
 .sbar .scrumbs{position:relative;display:none;min-width:0;font-size:14px;line-height:16px;color:var(--label);white-space:nowrap;overflow:visible;align-items:center}
 .wtop{container-type:inline-size}
-.wcrumbs{--pad:var(--kpad);position:relative;flex:1 1 auto;min-width:0;margin-left:var(--pad);margin-right:12px;display:flex;align-items:center;font-size:14px;line-height:16px;color:var(--label);white-space:nowrap;overflow:visible;visibility:hidden}
+.wcrumbs{--pad:var(--kpad);position:relative;padding-top:6px;flex:1 1 auto;min-width:0;margin-left:var(--pad);margin-right:12px;display:flex;align-items:center;font-size:14px;line-height:16px;color:var(--label);white-space:nowrap;overflow:visible;visibility:hidden}
 .wcrumbs>.cr-component{flex:1 1 0;width:100%;min-width:0}
 .toc-collapsed .wcrumbs.show{visibility:visible}
 /* режим документа: крошек в карточке нет никогда (при свернутом оглавлении они в шапке) */
