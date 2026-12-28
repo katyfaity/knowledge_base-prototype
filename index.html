@@ -233,13 +233,15 @@ svg{display:block}
 .panel-toggle input:checked::before{transform:translateX(8px)}
 .panel-toggle input:focus-visible{outline:2px solid var(--primary);outline-offset:3px}
 
-.spec-layer{position:absolute;inset:0;z-index:40;pointer-events:none;user-select:none;--spec-top:#1762be;--spec-sticky:#7042bc;--spec-control:#007770;--spec-gap:#b4450d}
+.spec-layer{position:absolute;inset:0;z-index:40;pointer-events:none;user-select:none;--spec-top:#1762be;--spec-sticky:#7042bc;--spec-control:#007770;--spec-gap:#b4450d;--spec-rail:#a53373;--spec-ntf:var(--spec-top)}
 .spec-layer span{position:absolute}
 .spec-box{background:color-mix(in srgb,currentColor 11%,transparent);box-shadow:inset 0 0 0 1px currentColor}
 .spec-box.spec-gap{background:color-mix(in srgb,currentColor 29%,transparent);box-shadow:inset 0 0 0 1px color-mix(in srgb,currentColor 70%,transparent)}
 .spec-rule{background:currentColor}
-.spec-axis{border-top:1.5px dashed var(--spec-sticky);opacity:.8}
+.spec-axis,.spec-baseline{border-top:1.5px dashed currentColor;opacity:.8}
+.spec-axis.spec-top{border-top-style:dotted;opacity:.55}
 .spec-tag{z-index:1;transform:translate(-50%,-50%);white-space:nowrap;line-height:20px;font-size:14px;font-weight:600;font-variant-numeric:tabular-nums;letter-spacing:-.02em;color:white;border-radius:4px;padding:0 5px;box-shadow:0 0 0 1px #fffd}
+.spec-tag.spec-rail{padding:0 3px;letter-spacing:0}
 .spec-tag.spec-gap{padding:0 3px;min-width:18px;text-align:center;line-height:18px}
 .scr{width:40px;height:20px;border-radius:10px;display:grid;place-items:center;color:#8991a9;background:#fff;box-shadow:0 0 6px rgba(0,0,0,.1)}
 .scr:hover{color:#656c87}
@@ -392,7 +394,7 @@ svg{display:block}
 .search{flex:0 1 450px;min-width:160px;height:26px;border:1px solid var(--pale);border-radius:13px;background:#fff;display:flex;align-items:center;padding:0 12px;font-size:14px;margin:0 12px 0 auto}
 .search input{border:0;outline:0;font:inherit;padding:0 2px 1px;flex:1;color:#000;background:none}
 .search input::placeholder{color:#b5b9c6}
-.wtop .filter{color:var(--label);margin-right:10px}
+.wtop .filter{flex:none;display:grid;place-items:center;width:32px;height:32px;color:var(--label);margin-right:4px}
 .wbody{flex:1;display:flex;min-height:0}
 
 /* ===== Оглавление ===== */
@@ -463,7 +465,8 @@ svg{display:block}
 
 /* ===== контент ===== */
 .content{flex:1;min-width:0;min-height:0;position:relative;display:flex;flex-direction:column}
-#scroll{flex:1;overflow:auto;margin-left:-8px;padding:0 8px 80px 8px}
+/* Правый край карточки совпадает с краем тулбара. Дополнительное место нужно только тени. */
+#scroll{--shadow-space:12px;flex:1;overflow:auto;margin:0 calc(-1 * var(--shadow-space)) 0 -8px;padding:0 var(--shadow-space) 80px 8px}
 .content.feed-start-indent #scroll>.card[data-id="root"]{margin-top:var(--sticky-row-height)}
 .content.docmode #scroll{display:flex;flex-direction:column;padding-bottom:0}
 .content.docmode .card{flex:1 0 auto;margin-bottom:0}
@@ -648,7 +651,7 @@ table.vt{border-collapse:collapse;width:100%;font-size:14px;margin:8px 0 20px}
 .docpager button[disabled]{visibility:hidden}
 .feed-end{color:var(--label);text-align:center;font-size:13px;padding:16px}
 
-.sbar{position:absolute;left:0;right:8px;top:0;height:var(--sticky-row-height);z-index:8;background:var(--bg-app);display:none;align-items:center;padding:0;gap:12px;container-type:inline-size}
+.sbar{position:absolute;left:0;right:0;top:0;height:var(--sticky-row-height);z-index:8;background:var(--bg-app);display:none;align-items:center;padding:0;gap:12px;container-type:inline-size}
 .sbar>.st{--pad:var(--kpad);margin-left:var(--pad);max-width:820px}
 .sbar>.sb{margin-right:0}
 .sbar.on{display:flex}
@@ -695,7 +698,7 @@ table.vt{border-collapse:collapse;width:100%;font-size:14px;margin:8px 0 20px}
 .card:hover .copts{opacity:1}
 .card.is-folder .cfoot{display:none}
 .sbar.attop .st{visibility:hidden}
-.sbar:before{content:"";position:absolute;left:-4px;right:-8px;top:-2px;bottom:0;background:inherit;z-index:-1}
+.sbar:before{content:"";position:absolute;left:-4px;right:0;top:-2px;bottom:0;background:inherit;z-index:-1}
 .sbar:after{content:"";position:absolute;left:0;right:0;top:calc(100% - 1px);height:9px;background:linear-gradient(to bottom,rgba(0,0,0,.15),rgba(0,0,0,0));pointer-events:none}
 .bshadow{position:absolute;left:0;right:0;bottom:-1px;height:9px;background:linear-gradient(to bottom,rgba(0,0,0,0),rgba(0,0,0,.15));pointer-events:none;z-index:7;display:none}
 .bshadow.on{display:block}
@@ -710,8 +713,8 @@ table.vt{border-collapse:collapse;width:100%;font-size:14px;margin:8px 0 20px}
 .toc-collapsed .wcrumbs.show{visibility:visible}
 /* режим документа: крошек в карточке нет никогда (при свернутом оглавлении они в шапке) */
 .content.docmode .card .crumbs-top{visibility:hidden}
-.work .search{flex:0 0 calc(var(--rowW,1000px) * .3);min-width:0;max-width:450px}
-.work.toc-collapsed.roomy .search{flex-basis:calc(var(--rowW,1000px) * .5)}
+.work:not(.toc-collapsed) .wcrumbs{display:none}
+.wtop .search{flex:0 0 400px}
 .sbar .sb{margin-left:auto;display:flex;gap:4px;align-items:center}
 .sbar .sb button{width:32px;height:32px;display:grid;place-items:center;border-radius:50%}
 .sbar .sb button{color:#656c87;transition:color .1s}
@@ -724,9 +727,9 @@ table.vt{border-collapse:collapse;width:100%;font-size:14px;margin:8px 0 20px}
 .pager button:hover:not([disabled]){color:#313e78}
 .pager button[disabled]{color:#ccc;cursor:default}
 .pager i{width:1px;height:16px;background:rgba(0,0,0,.04)}
-.ntfpill{position:relative;width:14px;height:30px;border-radius:7px;background:#eee;color:#8991a9;display:grid;place-items:center;opacity:0;pointer-events:none;transition:opacity .15s}
+.ntfpill{position:relative;width:14px;height:30px;border:1px solid var(--pale);border-radius:8px;background:#3333330d;color:var(--label);display:grid;place-items:center;opacity:0;pointer-events:none;transition:opacity .15s}
 .tbar:hover .ntfpill{opacity:1;pointer-events:auto}
-.ntfpill:hover{background:#e4e4e4;color:#333}
+.ntfpill:hover{background:#3333331a;color:#153f6f}
 .ntfpill.closed svg{transform:scaleX(-1)}
 .hdot{width:9px;height:9px;border-radius:50%;background:var(--hint);pointer-events:none;flex:none;display:block}
 .hdot.hin{display:inline-block;position:relative;top:-9px;margin-left:1px;vertical-align:baseline}
@@ -754,11 +757,13 @@ table.vt{border-collapse:collapse;width:100%;font-size:14px;margin:8px 0 20px}
 /* ===== Тулбар ===== */
 .tbar{
   --tool-size:32px;--tool-gap:6px;
-  flex:none;width:52px;position:relative;background:var(--bg-app);
+  flex:none;width:52px;position:relative;background:transparent;
   display:flex;flex-direction:column;align-items:center;gap:var(--tool-gap);padding-bottom:6px;
-  /* Центр второй кнопки (+) совпадает с серединой строки заголовка. */
-  padding-top:calc(var(--top-row-height) + var(--sticky-row-height) / 2 - 1.5 * var(--tool-size) - var(--tool-gap));
+  /* Первая кнопка по центру строки 46 px, вторая начинается со следующей строки. */
+  --tool-head-gap:calc((var(--top-row-height) - var(--tool-size)) / 2);
+  padding-top:var(--tool-head-gap);
 }
+#tbNtf{margin-bottom:calc(var(--tool-head-gap) - var(--tool-gap))}
 .tbar .hgrp.on,.tbar-bottom{display:flex;flex-direction:column;align-items:center;gap:inherit;position:relative;width:100%}
 .tbar .tsep{position:absolute;top:calc(var(--tool-gap) / -2);width:20px;height:1px;background:rgba(0,0,0,.1)}
 .tbar-bottom{margin-top:auto;order:1}
@@ -779,11 +784,12 @@ table.vt{border-collapse:collapse;width:100%;font-size:14px;margin:8px 0 20px}
 #modeIco .cbuc-icon{width:24px;height:24px;font-size:24px;line-height:24px;color:inherit}
 
 /* ===== ЦУ ===== */
-.ntf{flex:none;width:300px;background:#ecedee;position:relative;transition:width .2s;overflow:hidden}
-.ntf.collapsed{width:0}
-.ntf.overlay{position:absolute;right:52px;top:0;bottom:0;z-index:30;box-shadow:-6px 0 20px rgba(0,0,0,.12)}
+.ntf{--ntf-gap:8px;flex:none;width:calc(300px - var(--ntf-gap));margin-left:var(--ntf-gap);background:#ecedee;position:relative;transition:width .2s,margin-left .2s;overflow:hidden}
+.ntf.collapsed{width:0;margin-left:0}
+.ntf.overlay{position:absolute;width:300px;margin-left:0;right:52px;top:0;bottom:0;z-index:30;box-shadow:-6px 0 20px rgba(0,0,0,.12)}
 .ntf.overlay.collapsed{display:none}
-.ntf-card{position:absolute;left:8px;top:10px;width:284px;background:#fff;border-radius:12px;padding:0 12px 14px 20px}
+.ntf.overlay .ntf-card,#proto.s1024 .ntf-card{left:var(--ntf-gap)}
+.ntf-card{position:absolute;left:0;top:10px;width:284px;background:#fff;border-radius:12px;padding:0 12px 14px 20px}
 .ntf h3{margin:0;font-size:20px;font-weight:600;line-height:24px;padding:23px 0 0}
 .ngrp{font-size:16px;color:#e55b77;margin:17px 0 0;line-height:20px;cursor:pointer;user-select:none}
 .ngrp i{font-style:normal;color:#999;margin-left:4px}
@@ -950,7 +956,7 @@ kbd{font:inherit;background:#fff;border:1px solid var(--border);border-radius:4p
 .m-emp a{color:#2562aa;cursor:pointer}
 .m-na{position:absolute;inset:0;background:#e3e3e6;display:grid;place-items:center;text-align:center;color:#8991a9;font-size:19px;line-height:24px}
 #proto.s1024:not(.ntfopen) #ntf{display:none!important}
-#proto.s1024.ntfopen #ntf{display:block!important;position:absolute;right:52px;top:0;bottom:0;width:300px!important;z-index:30;box-shadow:-8px 0 24px rgba(0,0,0,.14)}
+#proto.s1024.ntfopen #ntf{display:block!important;position:absolute;margin-left:0;right:52px;top:0;bottom:0;width:300px!important;z-index:30;box-shadow:-8px 0 24px rgba(0,0,0,.14)}
 #tbNtf .tbx{display:none}
 #proto.s1024.ntfopen #tbNtf{background:#eeeff2;opacity:1}
 #proto.s1024.ntfopen #tbNtf img{display:none}
@@ -1554,7 +1560,7 @@ kbd{font:inherit;background:#fff;border:1px solid var(--border);border-radius:4p
    <span class="hgrp" data-h="tbar"><i class="tsep"></i><button class="hb tb plain" title="Назад по истории"><svg width="16" height="12" aria-hidden="true"><use href="#i-history-back"/></svg></button><button class="hf tb plain" title="Вперед по истории"><svg width="16" height="12" aria-hidden="true"><use href="#i-history-forward"/></svg></button></span>
    <div class="tbar-bottom">
     <span class="hdot" data-hint="ntf" style="position:absolute;top:-4px;left:29px;z-index:3" id="ntfHint"></span>
-   <button class="ntfpill" id="ntfPill" title="Свернуть центр уведомлений"><svg width="5" height="11" viewBox="0 0 5 11" fill="none"><path d="M0.5 0.5L4.3 5.5 0.5 10.5" stroke="currentColor" stroke-width="1"/></svg></button>
+   <button class="ntfpill" id="ntfPill" title="Свернуть центр уведомлений"><svg width="3" height="10.5" viewBox="0 0 3 10.5" fill="none"><path d="M.5 .5L2.5 5.25 .5 10" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
    <button class="tb circ cal" title="Календарь"><svg width="12" height="9.4" viewBox="0 0 14 11" fill="none" xmlns="http://www.w3.org/2000/svg">
 <path d="M3.77805 0.138494V10.3203H2.5451V1.43111H2.48544L-0.000355124 3.08168V1.82883L2.5451 0.138494H3.77805ZM9.8896 10.4595C9.47199 10.4529 9.05438 10.3733 8.63676 10.2209C8.21915 10.0684 7.83799 9.81155 7.4933 9.45028C7.1486 9.0857 6.87185 8.59351 6.66304 7.97372C6.45423 7.35062 6.34983 6.56842 6.34983 5.62713C6.34983 4.72562 6.43435 3.92685 6.60338 3.23082C6.77242 2.53149 7.01768 1.94318 7.33918 1.46591C7.66067 0.985322 8.04846 0.620739 8.50253 0.372159C8.95992 0.123579 9.4753 -0.000710487 10.0487 -0.000710487C10.6188 -0.000710487 11.1259 0.113636 11.57 0.34233C12.0174 0.567708 12.382 0.882576 12.6638 1.28693C12.9455 1.69129 13.1278 2.15696 13.2106 2.68395H11.9976C11.8849 2.22656 11.6661 1.84706 11.3413 1.54545C11.0165 1.24384 10.5856 1.09304 10.0487 1.09304C9.25987 1.09304 8.63842 1.43608 8.18435 2.12216C7.73359 2.80824 7.50655 3.77107 7.50324 5.01065H7.58278C7.76839 4.72893 7.9888 4.48864 8.24401 4.28977C8.50253 4.08759 8.78757 3.93182 9.09912 3.82244C9.41067 3.71307 9.74046 3.65838 10.0885 3.65838C10.6718 3.65838 11.2054 3.80421 11.6893 4.09588C12.1732 4.38423 12.561 4.78362 12.8527 5.29403C13.1443 5.80114 13.2902 6.38281 13.2902 7.03906C13.2902 7.6688 13.1493 8.2455 12.8676 8.76918C12.5859 9.28954 12.1898 9.70384 11.6794 10.0121C11.1723 10.317 10.5757 10.4661 9.8896 10.4595ZM9.8896 9.36577C10.3072 9.36577 10.6817 9.26136 11.0132 9.05256C11.3479 8.84375 11.6114 8.56368 11.8037 8.21236C11.9992 7.86103 12.097 7.46993 12.097 7.03906C12.097 6.61813 12.0025 6.23532 11.8136 5.89062C11.628 5.54261 11.3711 5.26586 11.043 5.06037C10.7182 4.85488 10.347 4.75213 9.92938 4.75213C9.61451 4.75213 9.32118 4.8151 9.0494 4.94105C8.77762 5.06368 8.53899 5.23272 8.3335 5.44815C8.13132 5.66359 7.97223 5.91051 7.85622 6.18892C7.74022 6.46402 7.68222 6.75402 7.68222 7.05895C7.68222 7.4633 7.77668 7.84115 7.9656 8.19247C8.15783 8.5438 8.41967 8.82718 8.75111 9.04261C9.08586 9.25805 9.46536 9.36577 9.8896 9.36577Z" fill="black"/>
 </svg><svg width="9" height="5.7" viewBox="0 0 11 7" fill="none" xmlns="http://www.w3.org/2000/svg">
@@ -2711,7 +2717,6 @@ function fit(){
   setTimeout(updateSticky,250);
 }
 window.addEventListener('resize', fit);
-new ResizeObserver(()=>{ const w=$('#work'), rw=w.offsetWidth + $('#tbar').offsetWidth; w.style.setProperty('--rowW', rw+'px'); w.classList.toggle('roomy', rw >= 1400); }).observe($('#work'));
 
 
 /* ================= ПАПКИ В ЛЕНТЕ ================= */
@@ -2813,7 +2818,7 @@ function feedHTML(){
     return cardHTML(id,{path,sectionIndex});
   }).join('');
 }
-const contentWidth = () => Math.max(0,scroller.clientWidth-12);
+const contentWidth = () => scroller.parentElement.clientWidth;
 const kpadOf = w => (w>1400?112:w>1200?88:w>1000?72:24)+'px';
 new ResizeObserver(()=>{ const v=kpadOf(contentWidth()); $('#app').style.setProperty('--kpad', v); scroller.style.setProperty('--fpad', v); }).observe(scroller);
 
@@ -3541,7 +3546,7 @@ document.addEventListener('keydown',e=>{ if(e.key==='Escape' && RPOP) closeRegPo
 // Размеры шапки в пикселях макета, независимо от масштаба прототипа.
 function initHeaderSpec(){
   const toggle=$('#specToggle'), layer=$('#headerSpec'), work=$('#work');
-  const topBar=$('#work .wtop'), sticky=$('#sbar'), toolbar=$('#tbar');
+  const topBar=$('#work .wtop'), sticky=$('#sbar'), toolbar=$('#tbar'), notifications=$('#ntf');
   const buttons=[...toolbar.querySelectorAll('#tbNtf,.tb.plus,#tbMode,#tbLink,#tbEdit,#tbDownload,#tbMore,.hgrp .tb')];
   function rect(el){
     if(!el.offsetWidth || !el.offsetHeight || getComputedStyle(el).visibility!=='visible') return null;
@@ -3590,7 +3595,15 @@ function initHeaderSpec(){
     }
     row('top',top.t,top.b,52);
     row('sticky',top.b,bottom,166);
+    // Оси кнопок и фиксированные базовые линии текста относительно верха шапки.
+    const acc=rect($('#acc')), master=mini?null:rect($('#tocwrap'));
+    item('axis','top',acc.l,top.y,bar.r-acc.l,0);
     item('axis','sticky',area.l,plus.y,plus.r-area.l,0);
+    item('baseline','top',acc.l,top.t+30,search.l-acc.l,0);
+    item('baseline','top',search.l,top.t+28,bar.r-search.l,0);
+    const start=$('#acc').classList.contains('collapsed')?acc.r:acc.l;
+    const endOfMaster=master?master.r:acc.r;
+    if(endOfMaster>start) item('baseline','control',start,top.t+104,endOfMaster-start,0);
 
     // Кнопки навигации и внутренние отступы первой строки.
     const end=menu||back;
@@ -3626,19 +3639,33 @@ function initHeaderSpec(){
       gap(prev.r,next.l,prev.y,prev.h);
     }
 
+    // Общая полоса ЦУ и её ширина. Кнопки отмечаются поверх полосы.
+    item('box','rail',bar.l,bar.t,bar.w,bar.h);
+    item('rule','rail',bar.l,bar.y,bar.w,1);
+    label('rail',bar.x,bar.y+16,Math.round(bar.w)+' px');
+
+    // У боковой панели ЦУ есть отступ. У всплывающей панели его нет.
+    const panel=rect(notifications);
+    if(panel && panel.l>bar.r && !notifications.classList.contains('collapsed')){
+      const inset=panel.l-bar.r;
+      item('box','ntf',bar.r,bar.t,inset,bar.h);
+      label('ntf',bar.r+inset/2,bar.y-18,Math.round(inset));
+    }
+
     // Узкие промежутки между кнопками подписываем сбоку.
-    let last=null;
+    let previousBottom=bar.t;
     for(const button of buttons){
       const r=rect(button);
       if(!r) continue;
       mark(r);
-      if(last && r.t>last.b){
-        const y=(last.b+r.t)/2;
-        item('box','gap',r.l,last.b,r.w,r.t-last.b);
+      const space=r.t-previousBottom;
+      if(space>0){
+        const y=previousBottom+space/2;
+        item('box','gap',r.l,previousBottom,r.w,space);
         item('rule','gap',r.r,y,bar.r-r.r+10,1);
-        label('gap',bar.r+10,y,Math.round(r.t-last.b));
+        label('gap',bar.r+10,Math.max(bar.t+10,y),Math.round(space));
       }
-      last=r;
+      previousBottom=r.b;
     }
     layer.replaceChildren(parts);
   }
@@ -3654,8 +3681,8 @@ function initHeaderSpec(){
     cancelAnimationFrame(frame);
     frame=0;
     if(!toggle.checked){ layer.replaceChildren(); return; }
-    for(const el of [work,topBar,sticky,$('#sbarTitle'),$('#work .search'),...sticky.querySelectorAll('button'),...buttons]) resize.observe(el);
-    for(const el of [work,sticky,$('.content')]) changes.observe(el,{attributes:true,attributeFilter:['class']});
+    for(const el of [work,toolbar,notifications,topBar,sticky,$('#acc'),$('#tocwrap'),$('#sbarTitle'),$('#work .search'),...sticky.querySelectorAll('button'),...buttons]) resize.observe(el);
+    for(const el of [work,sticky,notifications,$('.content')]) changes.observe(el,{attributes:true,attributeFilter:['class']});
     refresh();
   }
   toggle.addEventListener('change',sync);
