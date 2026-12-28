@@ -222,6 +222,12 @@ svg{display:block}
 .sw{position:relative;z-index:12;background:#fff;padding:8px 6px;display:flex;flex-direction:column;gap:6px}
 #dStateSec{position:relative;top:auto;z-index:11}
 .swbtns{display:flex;gap:2px}
+.points-toggle{display:flex;align-items:center;gap:6px;height:28px;margin:-4px 6px -4px auto;cursor:pointer;user-select:none}
+#pointsToggle{appearance:none;display:block;width:30px;height:18px;border:0;border-radius:10px;margin:0;padding:2px;background:var(--label);cursor:pointer;transition:background-color .15s}
+#pointsToggle::before{content:"";display:block;width:14px;height:14px;border-radius:50%;background:#fff;transition:transform .15s}
+#pointsToggle:checked{background:var(--orange)}
+#pointsToggle:checked::before{transform:translateX(12px)}
+#pointsToggle:focus-visible{outline:2px solid var(--primary);outline-offset:2px}
 .scr{width:40px;height:20px;border-radius:10px;display:grid;place-items:center;color:#8991a9;background:#fff;box-shadow:0 0 6px rgba(0,0,0,.1)}
 .scr:hover{color:#656c87}
 .scr.on{background:#05121e;color:#fff}
@@ -243,12 +249,17 @@ svg{display:block}
 .pb#kbHeaderOptions{display:flex;align-items:center;gap:12px}
 .rad{display:flex;align-items:flex-start;height:24px;font-size:14px;line-height:1.4;cursor:pointer;color:#8991a9;white-space:nowrap}
 .rad[hidden]{display:none}
-.rad:before{content:"";width:12px;height:12px;margin:0 4px;border-radius:50%;border:1px solid #d2d6da;background:#fff;flex:none;box-sizing:border-box}
+.rad:before,.pager-options input{content:"";width:12px;height:12px;margin:0 4px;border-radius:50%;border:1px solid #d2d6da;background:#fff;flex:none;box-sizing:border-box}
 .rad{padding-top:0}
 .rad{align-items:center}
-.rad:not(.ro):not(.on):hover:before{border-color:#f6733c}
-.rad.on{color:#000}
-.rad.on:before{border-color:#f6733c;background:radial-gradient(circle,#f6733c 0 3.2px,#fff 3.7px)}
+.rad:not(.ro):not(.on):hover:before,.pager-options label:hover input{border-color:#f6733c}
+.rad.on,.pager-options label:has(:checked){color:#000}
+.rad.on:before,.pager-options input:checked{border-color:#f6733c;background:radial-gradient(circle,#f6733c 0 3.2px,#fff 3.7px)}
+.pager-options{margin-left:20px}
+[data-hist="pager"]:not(.on)+.pager-options{display:none}
+.pager-options label{display:flex;align-items:center;min-height:24px;color:var(--label);cursor:pointer}
+.pager-options input{appearance:none;flex:none;cursor:pointer}
+.pager-options input:focus-visible{outline:2px solid var(--primary);outline-offset:2px}
 .rad.ro{color:#ccc;cursor:default}
 .rad.ro:before{border-color:#e6e6e6;background:#f5f5f5}
 .folder-display-options{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:6px;align-items:stretch}
@@ -691,7 +702,7 @@ table.vt{border-collapse:collapse;width:100%;font-size:14px;margin:8px 0 20px}
 .sbar .sb button:hover{color:#1e5391}
 .pager{position:absolute;right:20px;bottom:14px;z-index:10;display:flex;align-items:center;height:28px;background:#f8f8f8;border-radius:12px;filter:drop-shadow(0 0 3px rgba(0,0,0,.1))}
 .pager .hgrp.on,.pager-nav{display:flex;align-items:center}
-.pager .hgrp button:disabled,.pager .hgrp button:disabled+i{display:none}
+.pager:not(.show-both) .hgrp :is(button:disabled,button:disabled+i){display:none}
 .pager button{height:28px;padding:0 8px;display:grid;place-items:center;color:#656c87}
 .pager-nav button>svg{width:16px;height:16px;padding:0 2px;box-sizing:border-box;object-fit:none;overflow:visible}
 .pager button:hover:not([disabled]){color:#313e78}
@@ -980,6 +991,7 @@ kbd{font:inherit;background:#fff;border:1px solid var(--border);border-radius:4p
 .rpop .mi .clk{left:80px}
 .trow .clk{top:calc(50% - 12px)}
 .clk svg{display:block}
+#proto:has(#pointsToggle:not(:checked)) :is(.hdot,.pill .hint,.clk){display:none!important}
 #proto.folder-display-open:not(.p-reg) .clk:not(.tree-arrow-hint,.history-hint){display:none!important}
 #proto:not(.folder-display-open) .tree-arrow-hint{display:none!important}
 /* Пока история пуста, подсказываем, с чего начать переход. */
@@ -1568,6 +1580,7 @@ kbd{font:inherit;background:#fff;border:1px solid var(--border);border-radius:4p
 <path d="M0 0L16 0V9C16 10.6569 14.6569 12 13 12H3C1.34315 12 0 10.6569 0 9L0 0ZM1 1H15V9C15 10.1046 14.1046 11 13 11H3C1.89543 11 1 10.1046 1 9V1Z" fill-rule="evenodd" clip-rule="evenodd" fill="currentColor"/>
 <path d="M5.70313 13.4453C5.8886 13.1671 6.20083 13 6.53518 13H9.46482C9.79917 13 10.1114 13.1671 10.2969 13.4453L10.9635 14.4453C11.4066 15.1099 10.9302 16 10.1315 16H5.86852C5.06982 16 4.59343 15.1099 5.03647 14.4453L5.70313 13.4453ZM6.53518 14H9.46482L10.1315 15H5.86852L6.53518 14Z" fill-rule="evenodd" clip-rule="evenodd" fill="currentColor"/>
 </svg></button>
+    <label class="points-toggle">Точки<input id="pointsToggle" type="checkbox" role="switch" checked></label>
    </div>
    <div class="swcap" id="swcap"></div>
   </div>
@@ -1612,6 +1625,10 @@ kbd{font:inherit;background:#fff;border:1px solid var(--border);border-radius:4p
    <div class="ph exp" id="histExp">Кнопки истории действий<svg class="expch" width="10" height="6" viewBox="0 0 10 6" fill="none"><path d="M1 1l4 4 4-4" stroke="#8991A9" stroke-width="1.2"/></svg></div>
    <div class="pb" id="hists">
     <div class="rad" data-hist="pager">В пейджинге</div>
+    <div class="pager-options" id="pagerOptions" role="radiogroup" aria-label="Стрелки истории в пейджинге">
+     <label title="После первого перехода видны обе стрелки. Недоступная стрелка показана серым."><input type="radio" name="pagerArrows" value="both" id="pagerBoth">Обе стрелки после перехода</label>
+     <label title="Видны только стрелки, по которым можно перейти."><input type="radio" name="pagerArrows" value="available" checked>Только доступные стрелки</label>
+    </div>
     <div class="rad" data-hist="sbar">В шапке контента</div>
     <div class="rad" data-hist="tbar">В тулбаре</div>
     <div class="rad" data-hist="page" hidden>В шапке страницы</div>
@@ -2493,10 +2510,12 @@ scroller.addEventListener('scroll', onScroll, {passive:true});
 function updatePager(){
   const i=ORDER.indexOf(S.current);
   document.querySelectorAll('.hb').forEach(b=>b.disabled=S.hpos<=0); document.querySelectorAll('.hf').forEach(b=>b.disabled=S.hpos>=S.hist.length-1);
+  $('#pager').classList.toggle('show-both', S.hist.length>1 && $('#pagerBoth').checked);
   $('#pgPrev').disabled = i<=0; $('#pgNext').disabled = i>=ORDER.length-1;
   $('#pgTop').disabled = i<=0;
 }
 const step = d => { const i=ORDER.indexOf(S.current)+d; if(i>=0 && i<ORDER.length) go(ORDER[i]); };
+$('#pagerOptions').onchange=updatePager;
 $('#pgPrev').onclick=()=>step(-1);
 $('#pgNext').onclick=()=>step(1);
 $('#pgTop').onclick=()=>go(ORDER[0]);
