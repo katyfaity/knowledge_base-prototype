@@ -640,7 +640,10 @@ table.vt{border-collapse:collapse;width:100%;font-size:14px;margin:8px 0 20px}
 .sbar>.sb{margin-right:0}
 .sbar.on{display:flex}
 .sbar.attop:after{display:none}
-.content.hfix .sbar.attop{background:transparent}
+/* В начале ленты панель истории не перекрывает графическую шапку и её настройки. */
+.content.hfix .sbar.attop{background:transparent;pointer-events:none}
+.content.hfix .sbar.attop .sb{pointer-events:auto}
+.content.hfix:not(.feed-start-indent) .sbar.attop:has(+ #scroll .root-head-settings) .sb{margin-right:44px}
 .copts{position:absolute;right:0;top:6px;height:32px;display:flex;gap:4px;align-items:center;opacity:0;transition:opacity .12s;z-index:2}
 .card.is-folder>.copts{top:10px;right:6px}
 /* Без заголовка раздела опции стоят у правого края на уровне крошек. */
@@ -679,7 +682,7 @@ table.vt{border-collapse:collapse;width:100%;font-size:14px;margin:8px 0 20px}
 .card:hover .copts{opacity:1}
 .card.is-folder .cfoot{display:none}
 .sbar.attop .st{visibility:hidden}
-.sbar:before{content:"";position:absolute;left:-4px;right:-8px;top:0;bottom:0;background:var(--bg-app);z-index:-1}
+.sbar:before{content:"";position:absolute;left:-4px;right:-8px;top:0;bottom:0;background:inherit;z-index:-1}
 .sbar:after{content:"";position:absolute;left:0;right:0;top:calc(100% - 1px);height:9px;background:linear-gradient(to bottom,rgba(0,0,0,.15),rgba(0,0,0,0));pointer-events:none}
 .bshadow{position:absolute;left:0;right:0;bottom:-1px;height:9px;background:linear-gradient(to bottom,rgba(0,0,0,0),rgba(0,0,0,.15));pointer-events:none;z-index:7;display:none}
 .bshadow.on{display:block}
@@ -2533,9 +2536,11 @@ function syncPanelHints(){
 }
 function initSwitchPanels(){
   const sections=[...document.querySelectorAll('#panel section[data-panel]')];
-  const requested=new URLSearchParams(location.search).get('panel');
+  const params=new URLSearchParams(location.search);
+  const requested=params.get('panel');
   const firstHistoryOption=$('#hists [data-hist]:not([hidden])').dataset.hist;
-  S.histAt=requested==='history'?firstHistoryOption:null;
+  const placement=params.get('placement')==='content'?'sbar':firstHistoryOption;
+  S.histAt=requested==='history'?placement:null;
   const initial=sections.find(section=>section.dataset.panel===requested);
   // Ссылка задаёт только начальное состояние. Дальше блоки раскрываются независимо.
   for(const section of sections){
