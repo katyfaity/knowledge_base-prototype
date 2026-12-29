@@ -464,9 +464,9 @@ svg{display:block}
 
 
 /* ===== контент ===== */
-.content{flex:1;min-width:0;min-height:0;position:relative;display:flex;flex-direction:column}
-/* Правый край карточки совпадает с краем тулбара. Дополнительное место нужно только тени. */
-#scroll{--shadow-space:12px;flex:1;overflow:auto;margin:0 calc(-1 * var(--shadow-space)) 0 -8px;padding:0 var(--shadow-space) 80px 8px}
+/* Шапка перекрывает поля для теней карточек с обеих сторон ленты. */
+.content{--shadow-left:8px;--shadow-right:12px;flex:1;min-width:0;min-height:0;position:relative;display:flex;flex-direction:column}
+#scroll{flex:1;overflow:auto;margin:0 calc(-1 * var(--shadow-right)) 0 calc(-1 * var(--shadow-left));padding:0 var(--shadow-right) 80px var(--shadow-left)}
 .content.feed-start-indent #scroll>.card[data-id="root"]{margin-top:var(--sticky-row-height)}
 .content.docmode #scroll{display:flex;flex-direction:column;padding-bottom:0}
 .content.docmode .card{flex:1 0 auto;margin-bottom:0}
@@ -698,7 +698,7 @@ table.vt{border-collapse:collapse;width:100%;font-size:14px;margin:8px 0 20px}
 .card:hover .copts{opacity:1}
 .card.is-folder .cfoot{display:none}
 .sbar.attop .st{visibility:hidden}
-.sbar:before{content:"";position:absolute;left:-4px;right:0;top:-2px;bottom:0;background:inherit;z-index:-1}
+.sbar:before{content:"";position:absolute;left:calc(-1 * var(--shadow-left));right:calc(-1 * var(--shadow-right));top:-2px;bottom:0;background:inherit;z-index:-1;pointer-events:none}
 .sbar:after{content:"";position:absolute;left:0;right:0;top:calc(100% - 1px);height:9px;background:linear-gradient(to bottom,rgba(0,0,0,.15),rgba(0,0,0,0));pointer-events:none}
 .bshadow{position:absolute;left:0;right:0;bottom:-1px;height:9px;background:linear-gradient(to bottom,rgba(0,0,0,0),rgba(0,0,0,.15));pointer-events:none;z-index:7;display:none}
 .bshadow.on{display:block}
@@ -784,12 +784,11 @@ table.vt{border-collapse:collapse;width:100%;font-size:14px;margin:8px 0 20px}
 #modeIco .cbuc-icon{width:24px;height:24px;font-size:24px;line-height:24px;color:inherit}
 
 /* ===== ЦУ ===== */
-.ntf{--ntf-gap:8px;flex:none;width:calc(300px - var(--ntf-gap));margin-left:var(--ntf-gap);background:#ecedee;position:relative;transition:width .2s,margin-left .2s;overflow:hidden}
-.ntf.collapsed{width:0;margin-left:0}
-.ntf.overlay{position:absolute;width:300px;margin-left:0;right:52px;top:0;bottom:0;z-index:30;box-shadow:-6px 0 20px rgba(0,0,0,.12)}
+.ntf{--ntf-gap:8px;flex:none;width:300px;background:#ecedee;position:relative;transition:width .2s;overflow:hidden}
+.ntf.collapsed{width:0}
+.ntf.overlay{position:absolute;right:52px;top:0;bottom:0;z-index:30;box-shadow:-6px 0 20px rgba(0,0,0,.12)}
 .ntf.overlay.collapsed{display:none}
-.ntf.overlay .ntf-card,#proto.s1024 .ntf-card{left:var(--ntf-gap)}
-.ntf-card{position:absolute;left:0;top:10px;width:284px;background:#fff;border-radius:12px;padding:0 12px 14px 20px}
+.ntf-card{position:absolute;left:var(--ntf-gap);top:10px;width:284px;background:#fff;border-radius:12px;padding:0 12px 14px 20px}
 .ntf h3{margin:0;font-size:20px;font-weight:600;line-height:24px;padding:23px 0 0}
 .ngrp{font-size:16px;color:#e55b77;margin:17px 0 0;line-height:20px;cursor:pointer;user-select:none}
 .ngrp i{font-style:normal;color:#999;margin-left:4px}
@@ -956,7 +955,7 @@ kbd{font:inherit;background:#fff;border:1px solid var(--border);border-radius:4p
 .m-emp a{color:#2562aa;cursor:pointer}
 .m-na{position:absolute;inset:0;background:#e3e3e6;display:grid;place-items:center;text-align:center;color:#8991a9;font-size:19px;line-height:24px}
 #proto.s1024:not(.ntfopen) #ntf{display:none!important}
-#proto.s1024.ntfopen #ntf{display:block!important;position:absolute;margin-left:0;right:52px;top:0;bottom:0;width:300px!important;z-index:30;box-shadow:-8px 0 24px rgba(0,0,0,.14)}
+#proto.s1024.ntfopen #ntf{display:block!important;position:absolute;right:52px;top:0;bottom:0;width:300px!important;z-index:30;box-shadow:-8px 0 24px rgba(0,0,0,.14)}
 #tbNtf .tbx{display:none}
 #proto.s1024.ntfopen #tbNtf{background:#eeeff2;opacity:1}
 #proto.s1024.ntfopen #tbNtf img{display:none}
@@ -3644,10 +3643,10 @@ function initHeaderSpec(){
     item('rule','rail',bar.l,bar.y,bar.w,1);
     label('rail',bar.x,bar.y+16,Math.round(bar.w)+' px');
 
-    // У боковой панели ЦУ есть отступ. У всплывающей панели его нет.
-    const panel=rect(notifications);
-    if(panel && panel.l>bar.r && !notifications.classList.contains('collapsed')){
-      const inset=panel.l-bar.r;
+    // Измеряем серый промежуток от тулбара до белой карточки бокового ЦУ.
+    const ntfCard=rect(notifications.querySelector('.ntf-card'));
+    if(ntfCard && ntfCard.l>bar.r && !notifications.classList.contains('collapsed')){
+      const inset=ntfCard.l-bar.r;
       item('box','ntf',bar.r,bar.t,inset,bar.h);
       label('ntf',bar.r+inset/2,bar.y-18,Math.round(inset));
     }
