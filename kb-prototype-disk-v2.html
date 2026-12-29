@@ -705,7 +705,7 @@ table.vt{border-collapse:collapse;width:100%;font-size:14px;margin:8px 0 20px}
 .sbar .st{min-width:0;display:flex;flex-direction:column;justify-content:center}
 .sbar.notitle .stt{visibility:hidden}
 /* Базовые линии Inter от верха страницы: название 30px, поиск 28px, вторая строка 67px. */
-.sbar .stt{font-size:24px;font-weight:600;height:28px;line-height:22px;white-space:nowrap;overflow:hidden;overflow:clip;overflow-clip-margin:5px;text-overflow:ellipsis;letter-spacing:-.01em}
+.sbar .stt{font-size:24px;font-weight:600;height:1em;line-height:18px;white-space:nowrap;overflow:hidden;overflow:clip;overflow-clip-margin:7px;text-overflow:ellipsis;letter-spacing:-.01em}
 .sbar .scrumbs{position:relative;display:none;min-width:0;font-size:14px;line-height:16px;color:var(--label);white-space:nowrap;overflow:visible;align-items:center}
 .wtop{container-type:inline-size}
 .wcrumbs{--pad:var(--kpad);position:relative;padding-top:6px;flex:1 1 auto;min-width:0;margin-left:var(--pad);margin-right:12px;display:flex;align-items:center;font-size:14px;line-height:16px;color:var(--label);white-space:nowrap;overflow:visible;visibility:hidden}
@@ -3629,8 +3629,7 @@ function initHeaderSpec(){
       item('rule','control',title.l,title.b,1,below-title.b);
       const x=Math.max(title.l+48,mini?area.l+279:0);
       item('rule','control',title.l,below,x-title.l,1);
-      label('control',x,below,size(title.w,title.h));
-      label('gap',x+90,below,'↑ '+Math.round(above)+'  ↓ '+Math.round(under)+' px');
+      label('gap',x,below,'↑ '+Math.round(above)+'  ↓ '+Math.round(under)+' px');
     }
     if(arrows.length===2){
       arrows.forEach(mark);
